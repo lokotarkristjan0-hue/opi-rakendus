@@ -1,11 +1,13 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { StyleSheet, View } from "react-native";
 
 import { ExamCard } from "@/components/ExamCard";
 import { AppText, Button, EmptyState, Input, Pill, Screen, Sticker } from "@/components/ui";
 import { colorOf, useNow } from "@/data/selectors";
 import { useStore } from "@/data/store";
-import { parseDateTime } from "@/features/exams/parseDate";
+import { DateTimeFields } from "@/components/form/DateTimeFields";
+import { parseDateTime, toDateText } from "@/features/exams/parseDate";
+import { addDays } from "@/features/progress/days";
 import { t } from "@/i18n";
 import { colors, space } from "@/theme";
 
@@ -20,9 +22,12 @@ export default function ToodScreen() {
   const [title, setTitle] = useState("");
   const [subjectId, setSubjectId] = useState<string | null>(null);
   const [dateText, setDateText] = useState("");
-  const [timeText, setTimeText] = useState("");
+  const [timeText, setTimeText] = useState("08:00");
   const [topicIds, setTopicIds] = useState<string[]>([]);
   const [error, setError] = useState("");
+
+  // Kui kasutaja midagi muudab, peida vana veateade.
+  useEffect(() => setError(""), [title, subjectId, dateText, timeText]);
 
   const sorted = [...exams].sort((a, b) => a.date.localeCompare(b.date));
   const upcoming = sorted.filter((e) => new Date(e.date) >= now);
@@ -33,18 +38,18 @@ export default function ToodScreen() {
   const reset = () => {
     setTitle("");
     setDateText("");
-    setTimeText("");
+    setTimeText("08:00");
     setTopicIds([]);
     setError("");
     setOpen(false);
   };
 
   const save = () => {
+    if (!title.trim()) return setError(t.exams.missingName);
+    if (!subjectId) return setError(t.exams.missingSubject);
+    if (!dateText.trim()) return setError(t.exams.missingDate);
     const date = parseDateTime(dateText, timeText);
-    if (!date || !subjectId || !title.trim()) {
-      setError(t.exams.invalidDate);
-      return;
-    }
+    if (!date) return setError(t.exams.invalidDate);
     addExam({ title: title.trim(), subjectId, date: date.toISOString(), topicIds });
     reset();
   };
@@ -80,13 +85,17 @@ export default function ToodScreen() {
                 />
               ))}
             </View>
-            <View style={styles.row}>
-              <View style={{ flex: 3 }}>
-                <Input label={t.exams.date} value={dateText} onChangeText={setDateText} placeholder={t.exams.datePlaceholder} />
-              </View>
-              <View style={{ flex: 2 }}>
-                <Input label={t.exams.time} value={timeText} onChangeText={setTimeText} placeholder={t.exams.timePlaceholder} />
-              </View>
+            <DateTimeFields date={dateText} time={timeText} onDate={setDateText} onTime={setTimeText} />
+            <View style={styles.pills}>
+              {(
+                [
+                  [t.exams.quick.tomorrow, 1],
+                  [t.exams.quick.week, 7],
+                  [t.exams.quick.twoWeeks, 14],
+                ] as const
+              ).map(([label, days]) => (
+                <Pill key={label} label={label} onPress={() => setDateText(toDateText(addDays(new Date(), days)))} />
+              ))}
             </View>
             {subjectTopics.length > 0 ? (
               <>
@@ -110,7 +119,7 @@ export default function ToodScreen() {
                 <Button title={t.common.cancel} kind="secondary" onPress={reset} />
               </View>
               <View style={{ flex: 1 }}>
-                <Button title={t.common.save} icon="checkmark" onPress={save} disabled={!title.trim() || !subjectId} />
+                <Button title={t.common.save} icon="checkmark" onPress={save} />
               </View>
             </View>
           </Sticker>
