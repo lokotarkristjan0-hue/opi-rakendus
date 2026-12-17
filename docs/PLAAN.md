@@ -13,7 +13,7 @@ Rakendus, kuhu õpilane lisab pärast kooli või vahetunnis tunnimaterjali, saab
 
 ### MVP ehk esimene versioon (eesmärk: kasutad ise hiljemalt ~31.12.2026)
 
-1. **Sisselogimine** (e-post või Google). **OLETUS:** sobib, sest seda me ei arutanud.
+1. **Sisselogimine ja konto loomine** e-posti või Google'iga (kinnitatud).
 2. **Ained → teemad → konspekt.** Iga teema all on konspekt, mida saab täiendada.
 3. **Faktikaardid.** Õpilane lisab ise fakte, mõisteid, valemeid, sõnu.
 4. **AI faktisoovitused.** AI loeb konspekti ja pakub kaarte; õpilane kinnitab, muudab või viskab ära.
@@ -98,5 +98,4 @@ Iga etapi lõpus kirjutan lühidalt, mida tegin ja kuidas seda proovida.
 
 ## 6. Lahtised küsimused
 - AI kuueelarve alguses (OLETUS: kuni 20 €).
-- Sisselogimise viis (OLETUS: e-post + Google).
 - Rakenduse nimi ja visuaalne stiil (värvid, maskott?).

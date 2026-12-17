@@ -17,6 +17,7 @@
 - Kontrolltööd sisestab õpilane ise; Stuudium hiljem.
 - Materjalid vaikimisi privaatsed. Alla 18: ainult oma kooli/kutsega gruppides.
 - Ärimudel: tasuta + tasuline pakett (nt pildid). Peab olema kasumlik.
+- Sisselogimine: e-post või Google.
 - MVP tähtaeg: ~31.12.2026.
 
 ## Turvalisus
