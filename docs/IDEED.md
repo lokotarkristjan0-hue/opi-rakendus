@@ -5,8 +5,8 @@ Põhiplaan: [PLAAN.md](PLAAN.md).
 
 | Idee | Lisatud | Olek |
 |---|---|---|
-| Sooritusprognoos: „kui teeksid töö praegu, saaksid X%" | 17.12.2026 | plaanis (MVP) |
-| Countdown kontrolltööni ekraanil | 17.12.2026 | plaanis (MVP) |
+| Sooritusprognoos: „kui teeksid töö praegu, saaksid X%" + „töö päeval, kui enam ei korda" | 17.12.2026 | tehtud |
+| Countdown kontrolltööni ekraanil | 17.12.2026 | tehtud |
 | AI soovitab progressi põhjal, milliseid fakte juurde õppida | 17.12.2026 | uus |
 | Pildist küsimine + sarnased ülesanded + kokkuvõte | 17.12.2026 | plaanis (etapp 2) |
 | Häälega küsimine ja keeleõppe hääldusharjutused | 17.12.2026 | plaanis (etapp 2) |
@@ -14,3 +14,6 @@ Põhiplaan: [PLAAN.md](PLAAN.md).
 | Olümpiaadilaste kogukond (ka rahvusvaheline) ja häälkõned | 17.12.2026 | plaanis (etapp 4) |
 | Stuudiumi liidestus kontrolltööde automaatseks lisamiseks | 17.12.2026 | uus (vajab juriidilist uurimist) |
 | Koostöö koolidega | 17.12.2026 | uus |
+| Kontrolltöö kuupäev kalendrist valides (praegu tekstina PP.KK.AAAA) | 17.12.2026 | uus |
+| Kaartide muutmine (praegu saab lisada ja kustutada) | 17.12.2026 | uus |
+| Tume režiim | 17.12.2026 | uus |

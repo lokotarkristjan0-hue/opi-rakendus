@@ -1,0 +1,173 @@
+// Kõik rakenduse andmed ühes „poes" (store).
+// Praegu salvestatakse need seadmesse (brauseris localStorage).
+// Hiljem vahetame salvestuse Supabase'i vastu, ekraanid jäävad samaks.
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { create } from "zustand";
+import { createJSONStorage, persist } from "zustand/middleware";
+
+import { newId } from "./id";
+import type { CardKind, Exam, Id, Progress, StudyCard, Subject, Topic } from "./types";
+import { dayKey } from "@/features/progress/days";
+import { pointsFor } from "@/features/progress/points";
+import { newFsrsCard, reviewCard, type Grade } from "@/features/review/scheduler";
+
+type State = {
+  subjects: Subject[];
+  topics: Topic[];
+  cards: StudyCard[];
+  exams: Exam[];
+  progress: Progress;
+};
+
+type Actions = {
+  addSubject: (name: string) => Id;
+  renameSubject: (id: Id, name: string) => void;
+  deleteSubject: (id: Id) => void;
+
+  addTopic: (subjectId: Id, name: string) => Id;
+  renameTopic: (id: Id, name: string) => void;
+  updateNotes: (id: Id, notes: string) => void;
+  deleteTopic: (id: Id) => void;
+
+  addCard: (topicId: Id, kind: CardKind, front: string, back: string) => Id;
+  updateCard: (id: Id, front: string, back: string) => void;
+  deleteCard: (id: Id) => void;
+  answerCard: (id: Id, grade: Grade) => number; // tagastab saadud punktid
+
+  addExam: (exam: Omit<Exam, "id" | "createdAt">) => Id;
+  deleteExam: (id: Id) => void;
+};
+
+const now = () => new Date().toISOString();
+
+const emptyProgress: Progress = {
+  points: 0,
+  activeDays: [],
+  reviewsToday: { day: "", count: 0 },
+};
+
+export const useStore = create<State & Actions>()(
+  persist(
+    (set, get) => ({
+      subjects: [],
+      topics: [],
+      cards: [],
+      exams: [],
+      progress: emptyProgress,
+
+      addSubject: (name) => {
+        const id = newId();
+        set((s) => ({
+          subjects: [
+            ...s.subjects,
+            { id, name: name.trim(), colorIndex: s.subjects.length, createdAt: now() },
+          ],
+        }));
+        return id;
+      },
+      renameSubject: (id, name) =>
+        set((s) => ({
+          subjects: s.subjects.map((x) => (x.id === id ? { ...x, name: name.trim() } : x)),
+        })),
+      deleteSubject: (id) =>
+        set((s) => {
+          const topicIds = new Set(s.topics.filter((t) => t.subjectId === id).map((t) => t.id));
+          return {
+            subjects: s.subjects.filter((x) => x.id !== id),
+            topics: s.topics.filter((t) => t.subjectId !== id),
+            cards: s.cards.filter((c) => !topicIds.has(c.topicId)),
+            exams: s.exams.filter((e) => e.subjectId !== id),
+          };
+        }),
+
+      addTopic: (subjectId, name) => {
+        const id = newId();
+        set((s) => ({
+          topics: [
+            ...s.topics,
+            { id, subjectId, name: name.trim(), notes: "", createdAt: now(), updatedAt: now() },
+          ],
+        }));
+        return id;
+      },
+      renameTopic: (id, name) =>
+        set((s) => ({
+          topics: s.topics.map((t) => (t.id === id ? { ...t, name: name.trim(), updatedAt: now() } : t)),
+        })),
+      updateNotes: (id, notes) =>
+        set((s) => ({
+          topics: s.topics.map((t) => (t.id === id ? { ...t, notes, updatedAt: now() } : t)),
+        })),
+      deleteTopic: (id) =>
+        set((s) => ({
+          topics: s.topics.filter((t) => t.id !== id),
+          cards: s.cards.filter((c) => c.topicId !== id),
+          exams: s.exams.map((e) => ({ ...e, topicIds: e.topicIds.filter((t) => t !== id) })),
+        })),
+
+      addCard: (topicId, kind, front, back) => {
+        const id = newId();
+        set((s) => ({
+          cards: [
+            ...s.cards,
+            {
+              id,
+              topicId,
+              kind,
+              front: front.trim(),
+              back: back.trim(),
+              createdAt: now(),
+              fsrs: newFsrsCard(),
+            },
+          ],
+        }));
+        return id;
+      },
+      updateCard: (id, front, back) =>
+        set((s) => ({
+          cards: s.cards.map((c) => (c.id === id ? { ...c, front: front.trim(), back: back.trim() } : c)),
+        })),
+      deleteCard: (id) => set((s) => ({ cards: s.cards.filter((c) => c.id !== id) })),
+      answerCard: (id, grade) => {
+        const points = pointsFor(grade);
+        const today = dayKey();
+        const { progress } = get();
+        const activeDays = progress.activeDays.includes(today)
+          ? progress.activeDays
+          : [...progress.activeDays, today];
+        const reviewsToday =
+          progress.reviewsToday.day === today
+            ? { day: today, count: progress.reviewsToday.count + 1 }
+            : { day: today, count: 1 };
+        set((s) => ({
+          cards: s.cards.map((c) => (c.id === id ? { ...c, fsrs: reviewCard(c.fsrs, grade) } : c)),
+          progress: { points: progress.points + points, activeDays, reviewsToday },
+        }));
+        return points;
+      },
+
+      addExam: (exam) => {
+        const id = newId();
+        set((s) => ({ exams: [...s.exams, { ...exam, id, createdAt: now() }] }));
+        return id;
+      },
+      deleteExam: (id) => set((s) => ({ exams: s.exams.filter((e) => e.id !== id) })),
+    }),
+    {
+      name: "opi-andmed",
+      version: 1,
+      storage: createJSONStorage(() => AsyncStorage),
+      partialize: ({ subjects, topics, cards, exams, progress }) => ({
+        subjects,
+        topics,
+        cards,
+        exams,
+        progress,
+      }),
+    },
+  ),
+);
+
+export function reviewsTodayCount(progress: Progress): number {
+  return progress.reviewsToday.day === dayKey() ? progress.reviewsToday.count : 0;
+}

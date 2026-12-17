@@ -1,8 +1,18 @@
-# Kuidas rakendus oma arvutis käima panna (Windows)
+# Kuidas rakendust proovida
 
-Seda on vaja teha ainult üks kord.
+## Kõige lihtsam: veebilehel
 
-## 1. Paigalda kolm tööriista
+Ava **https://lokotarkristjan0-hue.github.io/opi-rakendus/** arvutis või telefonis.
+Iga kord, kui main harusse tuleb uus kood, uueneb leht paari minutiga ise.
+
+Telefonis saad selle lisada avaekraanile nagu äpi: Chrome'i menüü → „Lisa avaekraanile".
+
+> Andmed (ained, kaardid, tööd) on praegu salvestatud ainult selles brauseris.
+> Kui avad lehe teises seadmes, on see tühi. Sisselogimise ja pilve lisame järgmises etapis.
+
+## Arendamiseks oma arvutis (Windows)
+
+### 1. Paigalda kolm tööriista
 
 | Tööriist | Milleks | Kust |
 |---|---|---|
@@ -12,7 +22,7 @@ Seda on vaja teha ainult üks kord.
 
 Paigaldamisel võid kõikjal vajutada „Next", vaikimisi valikud sobivad.
 
-## 2. Too kood oma arvutisse
+### 2. Too kood oma arvutisse
 
 1. Ava **Command Prompt** (Start-menüüs kirjuta `cmd`).
 2. Kirjuta ükshaaval need käsud ja vajuta iga järel Enter:
@@ -25,7 +35,7 @@ npm install
 
 `npm install` laadib alla kõik vajalikud lisapaketid. See võtab paar minutit.
 
-## 3. Käivita rakendus
+### 3. Käivita rakendus
 
 ```
 npx expo start
@@ -36,7 +46,7 @@ npx expo start
 
 Peatamiseks vajuta terminalis `Ctrl + C`.
 
-## Kui midagi ei tööta
+### Kui midagi ei tööta
 
 - **„npm ei ole tuntud käsk"**: sulge Command Prompt ja ava uuesti (pärast Node.js paigaldamist).
 - **PowerShell ütleb „running scripts is disabled"**: kasuta PowerShelli asemel Command Prompti (`cmd`).

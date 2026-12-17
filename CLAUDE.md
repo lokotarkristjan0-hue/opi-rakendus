@@ -20,6 +20,15 @@
 - Sisselogimine: e-post või Google.
 - MVP tähtaeg: ~31.12.2026.
 
+## Koodi ülesehitus
+- `src/app/` – ekraanid (Expo Router). `(tabs)/` = alumise menüü ekraanid: Täna, Ained, Tööd.
+- `src/components/ui/` – kujunduse põhiosad (Sticker, Button, Input, ProgressRing …). Kujundus: `src/theme`.
+- `src/data/store.ts` – kõik andmed (zustand). Praegu salvestus seadmesse (AsyncStorage/localStorage); hiljem Supabase.
+- `src/features/` – loogika funktsioonide kaupa: `review` (FSRS), `exams` (valmisolek, countdown), `progress` (seeria, punktid).
+- Tekstid: `src/i18n/et.ts`. Ära kirjuta teksti otse ekraanile.
+- React Compiler on sees: ära kutsu `new Date()` otse ekraani renderis ega kasuta `useMemo(..., [])` püsiväärtuseks. Kasuta `useNow()` ja `useState`.
+- Kontroll enne commiti: `npx tsc --noEmit` ja `npx expo export --platform web`.
+
 ## Turvalisus
 - API võtmeid ei tohi kunagi panna äpi koodi ega Giti. Need on ainult serveris (Supabase secrets).
 - Igal tabelil peab olema Supabase RLS reegel: kasutaja näeb ainult oma andmeid.

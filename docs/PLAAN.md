@@ -61,6 +61,8 @@ Uued ideed lähevad faili [IDEED.md](IDEED.md).
 
 ## 4. Etapiplaan (iga samm on eraldi testitav)
 
+**Seis 17.12.2026:** etapid 0, 1, 3, 4, 5 ja osa 8-st on tehtud (veebis, andmed seadmes). Järgmised: 2 (Supabase + sisselogimine), 6 ja 7 (AI). Otsus: arendame veebi-esimesena.
+
 | # | Samm | Kuidas ise proovid | ~Päev |
 |---|---|---|---|
 | 0 | Tööriistad + tühi Expo projekt | Näed „Tere!" ekraani brauseris ja telefonis | 1 |
