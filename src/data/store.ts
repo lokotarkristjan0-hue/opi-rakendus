@@ -11,7 +11,7 @@ import { dayKey } from "@/features/progress/days";
 import { pointsFor } from "@/features/progress/points";
 import { newFsrsCard, recallChance, reviewCard, type Grade } from "@/features/review/scheduler";
 
-type State = {
+export type State = {
   subjects: Subject[];
   topics: Topic[];
   cards: StudyCard[];
@@ -38,6 +38,9 @@ type Actions = {
 
   addExam: (exam: Omit<Exam, "id" | "createdAt">) => Id;
   deleteExam: (id: Id) => void;
+
+  replaceAll: (data: State) => void; // pilvest laaditud andmed
+  resetAll: () => void; // väljalogimisel
 };
 
 const now = () => new Date().toISOString();
@@ -151,6 +154,7 @@ export const useStore = create<State & Actions>()(
         if (!card || !topic) return 0;
         const cards = state.cards.map((c) => (c.id === id ? { ...c, fsrs: reviewCard(c.fsrs, grade) } : c));
         const entry: ReviewEntry = {
+          id: newId(),
           at: now(),
           day: today,
           cardId: id,
@@ -173,14 +177,21 @@ export const useStore = create<State & Actions>()(
         return id;
       },
       deleteExam: (id) => set((s) => ({ exams: s.exams.filter((e) => e.id !== id) })),
+
+      replaceAll: (data) => set({ ...data }),
+      resetAll: () =>
+        set({ subjects: [], topics: [], cards: [], exams: [], progress: emptyProgress, reviewLog: [], snapshots: [] }),
     }),
     {
       name: "opi-andmed",
-      version: 2,
+      version: 3,
       // Vanemad salvestused (versioon 1) said ajaloo väljad juurde.
       migrate: (persisted, version) => {
         const old = persisted as Partial<State>;
         if (version < 2) return { ...old, reviewLog: [], snapshots: [] } as State;
+        if (version < 3) {
+          return { ...old, reviewLog: (old.reviewLog ?? []).map((r) => ({ ...r, id: r.id ?? newId() })) } as State;
+        }
         return old as State;
       },
       storage: createJSONStorage(() => AsyncStorage),

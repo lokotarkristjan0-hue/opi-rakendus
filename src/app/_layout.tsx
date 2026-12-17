@@ -8,6 +8,9 @@ import { BricolageGrotesque_600SemiBold } from "@expo-google-fonts/bricolage-gro
 import { BricolageGrotesque_800ExtraBold } from "@expo-google-fonts/bricolage-grotesque/800ExtraBold";
 import { PlusJakartaSans_500Medium } from "@expo-google-fonts/plus-jakarta-sans/500Medium";
 import { PlusJakartaSans_700Bold } from "@expo-google-fonts/plus-jakarta-sans/700Bold";
+import { useSession } from "@/features/auth/session";
+import { startSync, stopSync } from "@/features/sync/sync";
+import { cloudEnabled } from "@/lib/supabase";
 import { colors } from "@/theme";
 
 SplashScreen.preventAutoHideAsync();
@@ -19,12 +22,26 @@ export default function RootLayout() {
     PlusJakartaSans_500Medium,
     PlusJakartaSans_700Bold,
   });
+  const { session, loading } = useSession();
+  const userId = session?.user.id;
 
+  // Sisse logides alusta sünkroonimist, välja logides lõpeta ja puhasta seade.
   useEffect(() => {
-    if (loaded || error) SplashScreen.hideAsync();
-  }, [loaded, error]);
+    if (!cloudEnabled || loading) return;
+    if (userId) {
+      startSync();
+      return () => stopSync();
+    }
+  }, [userId, loading]);
 
-  if (!loaded && !error) return null;
+  const ready = (loaded || error) && !loading;
+  useEffect(() => {
+    if (ready) SplashScreen.hideAsync();
+  }, [ready]);
+
+  if (!ready) return null;
+
+  const loggedIn = !cloudEnabled || Boolean(userId);
 
   return (
     <SafeAreaProvider>
@@ -34,8 +51,15 @@ export default function RootLayout() {
           contentStyle: { backgroundColor: colors.background },
         }}
       >
-        <Stack.Screen name="(tabs)" />
-        <Stack.Screen name="kordamine" options={{ presentation: "fullScreenModal", animation: "slide_from_bottom" }} />
+        <Stack.Protected guard={loggedIn}>
+          <Stack.Screen name="(tabs)" />
+          <Stack.Screen name="aine/[id]" />
+          <Stack.Screen name="teema/[id]" />
+          <Stack.Screen name="kordamine" options={{ presentation: "fullScreenModal", animation: "slide_from_bottom" }} />
+        </Stack.Protected>
+        <Stack.Protected guard={!loggedIn}>
+          <Stack.Screen name="login" />
+        </Stack.Protected>
       </Stack>
     </SafeAreaProvider>
   );

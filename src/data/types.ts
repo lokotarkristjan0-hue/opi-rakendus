@@ -53,6 +53,7 @@ export type Progress = {
 
 // Üks kordamise vastus. Selle põhjal näitame aine ülevaadet.
 export type ReviewEntry = {
+  id: Id;
   at: string; // ISO aeg
   day: string; // "2026-12-17"
   cardId: Id;

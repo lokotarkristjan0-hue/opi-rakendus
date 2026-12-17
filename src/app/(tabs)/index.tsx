@@ -3,6 +3,7 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import { router } from "expo-router";
 import { StyleSheet, View } from "react-native";
 
+import { AccountBar } from "@/components/AccountBar";
 import { ExamCard } from "@/components/ExamCard";
 import { AppText, Button, Screen, Sticker } from "@/components/ui";
 import { dueCards, SESSION_SIZE, useNow } from "@/data/selectors";
@@ -42,6 +43,7 @@ export default function TanaScreen() {
 
   return (
     <Screen>
+      <AccountBar />
       <View style={{ gap: space.xs }}>
         <AppText variant="hero">{greeting(now)}</AppText>
         <AppText variant="body" color={colors.inkSoft}>
