@@ -1,0 +1,25 @@
+# Õpi rakendus
+
+## Eesmärk
+Õpirakendus (veeb + Android + iPhone, üks koodibaas), mis aitab gümnaasiumi- ja ülikooliõpilastel õppida igapäevaselt ~5 minutit ja hajutatult, et vältida stressi enne kontrolltöid. Täisplaan: [docs/PLAAN.md](docs/PLAAN.md). Ideed: [docs/IDEED.md](docs/IDEED.md).
+
+## Tööreeglid
+- Arendaja Kristjan on programmeerimises algaja. Räägi eesti keeles ja selgita lihtsalt.
+- Tee väikeste sammudena. Pärast iga etappi selgita lühidalt, mida tegid ja kuidas seda ise proovida.
+- Kui Kristjanil pole arvamust, paku 2–3 varianti plusside, miinuste ja soovitusega.
+- Uued ideed kirjuta faili docs/IDEED.md, mitte kohe koodi.
+- Ehita nii, et uusi funktsioone saab hiljem lisada: iga funktsioon oma kaustas, tekstid tõlkefailis (et, hiljem en, ru).
+
+## Tehtud otsused (17.12.2026)
+- Tehnoloogia: Expo (React Native) + TypeScript, Supabase (andmebaas, sisselogimine, failid, Edge Functions), Claude API ainult serveri kaudu, FSRS (`ts-fsrs`).
+- Sihtgrupp: gümnaasium + ülikool, kogu Eesti. Keeled: eesti, inglise, vene. Alguses rõhk reaalainetel.
+- AI: õpilane valib „vihje" või „vastus". AI pakub fakte, õpilane kinnitab.
+- Kontrolltööd sisestab õpilane ise; Stuudium hiljem.
+- Materjalid vaikimisi privaatsed. Alla 18: ainult oma kooli/kutsega gruppides.
+- Ärimudel: tasuta + tasuline pakett (nt pildid). Peab olema kasumlik.
+- MVP tähtaeg: ~31.12.2026.
+
+## Turvalisus
+- API võtmeid ei tohi kunagi panna äpi koodi ega Giti. Need on ainult serveris (Supabase secrets).
+- Igal tabelil peab olema Supabase RLS reegel: kasutaja näeb ainult oma andmeid.
+- AI päringutel on kasutajapõhine päevalimiit.
