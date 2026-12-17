@@ -64,3 +64,42 @@ export type ReviewEntry = {
 
 // Aine „meeles %" ühe päeva lõpu seisuga (viimane väärtus päeval).
 export type MasterySnapshot = { subjectId: Id; day: string; mastery: number; cards: number };
+
+// Õppematerjal (fail). Fail ise on pilves (Supabase Storage), siin on selle info.
+export type Material = {
+  id: Id;
+  topicId: Id;
+  name: string;
+  path: string;
+  mime: string;
+  size: number;
+  createdAt: string;
+};
+
+// AI loodud harjutustesti küsimus.
+export type QuestionType = "valik" | "lyhike" | "ylesanne";
+export type TestQuestion = {
+  tyyp: QuestionType;
+  kysimus: string;
+  valikud: string[]; // ainult valikvastusel
+  oige: string;
+  vihje: string;
+  selgitus: string;
+};
+
+export type PracticeTest = {
+  id: Id;
+  topicId: Id;
+  title: string;
+  data: { kysimused: TestQuestion[]; kokkuvote: string[]; basis?: "faktid" | "ylesanded" };
+  createdAt: string;
+};
+
+// AI ülevaade teema materjalist.
+export type AiReview = {
+  kokkuvote: string;
+  tugevused: string[];
+  soovitused: string[];
+  puudu: string[];
+  faktid: { kind: CardKind; front: string; back: string }[];
+};

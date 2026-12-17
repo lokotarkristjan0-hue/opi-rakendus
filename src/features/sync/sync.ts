@@ -131,3 +131,14 @@ export function stopSync() {
   lastProgress = "";
   setStatus("off");
 }
+
+// Saada ootel muudatused kohe pilve (nt enne AI päringut või faili lisamist,
+// et server näeks uusimat konspekti ja teemat).
+export async function flushSync() {
+  if (!supabase || !last) return;
+  if (timer) {
+    clearTimeout(timer);
+    timer = null;
+  }
+  await push();
+}

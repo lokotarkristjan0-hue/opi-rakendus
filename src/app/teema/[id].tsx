@@ -3,11 +3,14 @@ import { router, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 
+import { AiHelperSection } from "@/components/ai/AiHelperSection";
 import { confirmDelete } from "@/components/confirm";
+import { MaterialsSection } from "@/components/materials/MaterialsSection";
 import { AppText, Button, EmptyState, Input, Pill, Screen, Sticker } from "@/components/ui";
 import { colorOf, useNow } from "@/data/selectors";
 import { useStore } from "@/data/store";
 import type { CardKind } from "@/data/types";
+import { useMaterials } from "@/features/materials/api";
 import { recallChance } from "@/features/review/scheduler";
 import { t } from "@/i18n";
 import { colors, radius, space } from "@/theme";
@@ -24,6 +27,7 @@ export default function TeemaScreen() {
   const deleteCard = useStore((s) => s.deleteCard);
   const deleteTopic = useStore((s) => s.deleteTopic);
   const now = useNow();
+  const materials = useMaterials(id);
 
   const [kind, setKind] = useState<CardKind>("fakt");
   const [front, setFront] = useState("");
@@ -67,6 +71,10 @@ export default function TeemaScreen() {
           style={styles.notes}
         />
       </Sticker>
+
+      {/* Failid ja AI abiline */}
+      <MaterialsSection topicId={topic.id} color={color.main} {...materials} />
+      <AiHelperSection topicId={topic.id} color={color.main} soft={color.soft} materials={materials.items} />
 
       {/* Uus kaart */}
       <View style={{ gap: space.sm }}>
