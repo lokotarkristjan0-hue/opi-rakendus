@@ -24,7 +24,7 @@
 - `src/app/` – ekraanid (Expo Router). `(tabs)/` = alumise menüü ekraanid: Täna, Ained, Tööd.
 - `src/components/ui/` – kujunduse põhiosad (Sticker, Button, Input, ProgressRing …). Kujundus: `src/theme`.
 - `src/data/store.ts` – kõik andmed (zustand). Praegu salvestus seadmesse (AsyncStorage/localStorage); hiljem Supabase.
-- `src/features/` – loogika funktsioonide kaupa: `review` (FSRS), `exams` (valmisolek, countdown), `progress` (seeria, punktid).
+- `src/features/` – loogika funktsioonide kaupa: `review` (FSRS), `exams` (valmisolek, countdown), `progress` (seeria, punktid), `overview` (aine ülevaade). Kordamiste ajalugu: `reviewLog` ja `snapshots` poes.
 - Tekstid: `src/i18n/et.ts`. Ära kirjuta teksti otse ekraanile.
 - React Compiler on sees: ära kutsu `new Date()` otse ekraani renderis ega kasuta `useMemo(..., [])` püsiväärtuseks. Kasuta `useNow()` ja `useState`.
 - Kontroll enne commiti: `npx tsc --noEmit` ja `npx expo export --platform web`.

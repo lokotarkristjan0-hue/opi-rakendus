@@ -50,3 +50,16 @@ export type Progress = {
   activeDays: string[]; // "2026-12-17" kujul päevad, mil õpiti
   reviewsToday: { day: string; count: number };
 };
+
+// Üks kordamise vastus. Selle põhjal näitame aine ülevaadet.
+export type ReviewEntry = {
+  at: string; // ISO aeg
+  day: string; // "2026-12-17"
+  cardId: Id;
+  topicId: Id;
+  subjectId: Id;
+  grade: number; // 1 unustasin, 2 raske, 3 hea, 4 lihtne
+};
+
+// Aine „meeles %" ühe päeva lõpu seisuga (viimane väärtus päeval).
+export type MasterySnapshot = { subjectId: Id; day: string; mastery: number; cards: number };

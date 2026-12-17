@@ -4,6 +4,7 @@ import { useState } from "react";
 import { StyleSheet, View } from "react-native";
 
 import { confirmDelete } from "@/components/confirm";
+import { SubjectOverview } from "@/components/overview/SubjectOverview";
 import { AppText, Button, EmptyState, Input, Screen, Sticker } from "@/components/ui";
 import { colorOf, mastery, useNow } from "@/data/selectors";
 import { useStore } from "@/data/store";
@@ -85,6 +86,10 @@ export default function AineScreen() {
           })}
         </View>
       )}
+
+      <View style={{ marginTop: space.lg }}>
+        <SubjectOverview subject={subject} accent={color} now={now} />
+      </View>
 
       <View style={{ marginTop: space.xl }}>
         <Button

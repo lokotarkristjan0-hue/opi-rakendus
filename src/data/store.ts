@@ -6,10 +6,10 @@ import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 
 import { newId } from "./id";
-import type { CardKind, Exam, Id, Progress, StudyCard, Subject, Topic } from "./types";
+import type { CardKind, Exam, Id, MasterySnapshot, Progress, ReviewEntry, StudyCard, Subject, Topic } from "./types";
 import { dayKey } from "@/features/progress/days";
 import { pointsFor } from "@/features/progress/points";
-import { newFsrsCard, reviewCard, type Grade } from "@/features/review/scheduler";
+import { newFsrsCard, recallChance, reviewCard, type Grade } from "@/features/review/scheduler";
 
 type State = {
   subjects: Subject[];
@@ -17,6 +17,8 @@ type State = {
   cards: StudyCard[];
   exams: Exam[];
   progress: Progress;
+  reviewLog: ReviewEntry[];
+  snapshots: MasterySnapshot[];
 };
 
 type Actions = {
@@ -54,6 +56,8 @@ export const useStore = create<State & Actions>()(
       cards: [],
       exams: [],
       progress: emptyProgress,
+      reviewLog: [],
+      snapshots: [],
 
       addSubject: (name) => {
         const id = newId();
@@ -73,6 +77,8 @@ export const useStore = create<State & Actions>()(
         set((s) => {
           const topicIds = new Set(s.topics.filter((t) => t.subjectId === id).map((t) => t.id));
           return {
+            reviewLog: s.reviewLog.filter((r) => r.subjectId !== id),
+            snapshots: s.snapshots.filter((x) => x.subjectId !== id),
             subjects: s.subjects.filter((x) => x.id !== id),
             topics: s.topics.filter((t) => t.subjectId !== id),
             cards: s.cards.filter((c) => !topicIds.has(c.topicId)),
@@ -139,9 +145,24 @@ export const useStore = create<State & Actions>()(
           progress.reviewsToday.day === today
             ? { day: today, count: progress.reviewsToday.count + 1 }
             : { day: today, count: 1 };
+        const state = get();
+        const card = state.cards.find((c) => c.id === id);
+        const topic = state.topics.find((t) => t.id === card?.topicId);
+        if (!card || !topic) return 0;
+        const cards = state.cards.map((c) => (c.id === id ? { ...c, fsrs: reviewCard(c.fsrs, grade) } : c));
+        const entry: ReviewEntry = {
+          at: now(),
+          day: today,
+          cardId: id,
+          topicId: topic.id,
+          subjectId: topic.subjectId,
+          grade,
+        };
         set((s) => ({
-          cards: s.cards.map((c) => (c.id === id ? { ...c, fsrs: reviewCard(c.fsrs, grade) } : c)),
+          cards,
           progress: { points: progress.points + points, activeDays, reviewsToday },
+          reviewLog: [...s.reviewLog, entry],
+          snapshots: upsertSnapshot(s.snapshots, snapshotFor(topic.subjectId, today, s.topics, cards)),
         }));
         return points;
       },
@@ -155,14 +176,22 @@ export const useStore = create<State & Actions>()(
     }),
     {
       name: "opi-andmed",
-      version: 1,
+      version: 2,
+      // Vanemad salvestused (versioon 1) said ajaloo väljad juurde.
+      migrate: (persisted, version) => {
+        const old = persisted as Partial<State>;
+        if (version < 2) return { ...old, reviewLog: [], snapshots: [] } as State;
+        return old as State;
+      },
       storage: createJSONStorage(() => AsyncStorage),
-      partialize: ({ subjects, topics, cards, exams, progress }) => ({
+      partialize: ({ subjects, topics, cards, exams, progress, reviewLog, snapshots }) => ({
         subjects,
         topics,
         cards,
         exams,
         progress,
+        reviewLog,
+        snapshots,
       }),
     },
   ),
@@ -170,4 +199,18 @@ export const useStore = create<State & Actions>()(
 
 export function reviewsTodayCount(progress: Progress): number {
   return progress.reviewsToday.day === dayKey() ? progress.reviewsToday.count : 0;
+}
+
+function snapshotFor(subjectId: Id, day: string, topics: Topic[], cards: StudyCard[]): MasterySnapshot {
+  const topicIds = new Set(topics.filter((t) => t.subjectId === subjectId).map((t) => t.id));
+  const subjectCards = cards.filter((c) => topicIds.has(c.topicId));
+  const at = new Date();
+  const sum = subjectCards.reduce((acc, c) => acc + recallChance(c, at), 0);
+  const mastery = subjectCards.length ? Math.round((sum / subjectCards.length) * 100) : 0;
+  return { subjectId, day, mastery, cards: subjectCards.length };
+}
+
+function upsertSnapshot(list: MasterySnapshot[], snap: MasterySnapshot): MasterySnapshot[] {
+  const rest = list.filter((x) => !(x.subjectId === snap.subjectId && x.day === snap.day));
+  return [...rest, snap];
 }

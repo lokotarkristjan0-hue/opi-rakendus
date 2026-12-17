@@ -17,3 +17,4 @@ Põhiplaan: [PLAAN.md](PLAAN.md).
 | Kontrolltöö kuupäev kalendrist valides (praegu tekstina PP.KK.AAAA) | 17.12.2026 | uus |
 | Kaartide muutmine (praegu saab lisada ja kustutada) | 17.12.2026 | uus |
 | Tume režiim | 17.12.2026 | uus |
+| Aine ülevaade („kogumik"): meeles %, areng ajas, kordamised päevade kaupa, nõrgimad teemad | 17.12.2026 | tehtud |
