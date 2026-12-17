@@ -42,7 +42,7 @@ create table if not exists public.exams (
 );
 
 create table if not exists public.review_log (
-  id bigint generated always as identity primary key,
+  id text primary key,
   user_id uuid not null default auth.uid() references auth.users on delete cascade,
   at timestamptz not null,
   day text not null,
