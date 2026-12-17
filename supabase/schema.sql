@@ -76,8 +76,18 @@ begin
     execute format('alter table public.%I enable row level security', t);
     execute format('drop policy if exists "oma andmed" on public.%I', t);
     execute format(
-      'create policy "oma andmed" on public.%I for all to authenticated using (user_id = auth.uid()) with check (user_id = auth.uid())',
+      'create policy "oma andmed" on public.%I for all to authenticated using (user_id = (select auth.uid())) with check (user_id = (select auth.uid()))',
       t
     );
   end loop;
 end $$;
+
+-- Indeksid, et päringud (nt „kõik selle teema kaardid") oleksid kiired
+create index if not exists subjects_user_id_idx on public.subjects (user_id);
+create index if not exists topics_user_id_idx on public.topics (user_id);
+create index if not exists topics_subject_id_idx on public.topics (subject_id);
+create index if not exists cards_user_id_idx on public.cards (user_id);
+create index if not exists cards_topic_id_idx on public.cards (topic_id);
+create index if not exists exams_user_id_idx on public.exams (user_id);
+create index if not exists exams_subject_id_idx on public.exams (subject_id);
+create index if not exists review_log_user_id_idx on public.review_log (user_id);
