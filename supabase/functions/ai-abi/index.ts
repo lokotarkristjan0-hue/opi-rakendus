@@ -1,5 +1,10 @@
 // AI abiline (Supabase Edge Function).
-// Siin, serveris, on Claude API võti (secret ANTHROPIC_API_KEY). Äpp ise võtit kunagi ei näe.
+// AI võti on ainult siin serveris (Supabase secret). Äpp ise võtit kunagi ei näe.
+// AI pakkujat saab vahetada ilma äppi muutmata:
+//   GEMINI_API_KEY    – Google Gemini (tasuta kvoot, sobib testimiseks)
+//   ANTHROPIC_API_KEY – Claude
+//   AI_PROVIDER       – "gemini" või "claude" (kui pole, valitakse see, mille võti on olemas; Gemini eelisena)
+//   GEMINI_MODEL      – soovi korral muu Gemini mudel
 // Toimingud:
 //   "ulevaade" – vaatab teema konspekti, kaardid ja failid üle, annab soovitusi ja pakub fakte.
 //   "test"     – loob harjutustesti (küsimused + vihje + vastus + selgitus) ja salvestab selle.
@@ -8,7 +13,8 @@ import Anthropic from "npm:@anthropic-ai/sdk";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { encodeBase64 } from "jsr:@std/encoding@1/base64";
 
-const MODEL = "claude-opus-5-5";
+const CLAUDE_MODEL = "claude-opus-5-5";
+const GEMINI_MODEL = Deno.env.get("GEMINI_MODEL") || "gemini-3.5-flash-lite";
 const DAILY_LIMIT = 20; // AI päringuid ühe kasutaja kohta päevas
 const MAX_FILES = 5;
 const MAX_FILE_BYTES = 10 * 1024 * 1024;
@@ -92,8 +98,8 @@ Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   if (req.method !== "POST") return fail("Ainult POST", 405);
 
-  const apiKey = Deno.env.get("ANTHROPIC_API_KEY");
-  if (!apiKey) return fail("AI pole veel seadistatud (serveris puudub API võti).", 503);
+  const provider = pickProvider();
+  if (!provider) return fail("AI pole veel seadistatud (serveris puudub API võti).", 503);
 
   // Kasutaja nimel töötav ühendus: andmebaasi reeglid (RLS) lubavad näha ainult tema andmeid.
   const auth = req.headers.get("Authorization") ?? "";
@@ -132,30 +138,19 @@ Deno.serve(async (req) => {
   if (!allowed) return fail(`Tänane AI limiit (${DAILY_LIMIT} päringut) on täis. Proovi homme uuesti.`, 429);
 
   // Sisu AI jaoks
-  const content: Anthropic.Beta.BetaContentBlockParam[] = [];
+  const content: Part[] = [];
   for (const m of materials ?? []) {
     if (m.size > MAX_FILE_BYTES) continue;
     const { data: file } = await db.storage.from("materjalid").download(m.path);
     if (!file) continue;
     const bytes = new Uint8Array(await file.arrayBuffer());
     if (m.mime.startsWith("image/")) {
-      content.push({
-        type: "image",
-        source: { type: "base64", media_type: m.mime as "image/png", data: encodeBase64(bytes) },
-      });
+      content.push({ type: "file", mime: m.mime, name: m.name, data: encodeBase64(bytes) });
       content.push({ type: "text", text: `(Pilt ülal: fail „${m.name}")` });
     } else if (m.mime === "application/pdf") {
-      content.push({
-        type: "document",
-        source: { type: "base64", media_type: "application/pdf", data: encodeBase64(bytes) },
-        title: m.name,
-      });
+      content.push({ type: "file", mime: "application/pdf", name: m.name, data: encodeBase64(bytes) });
     } else {
-      content.push({
-        type: "document",
-        source: { type: "text", media_type: "text/plain", data: new TextDecoder().decode(bytes) },
-        title: m.name,
-      });
+      content.push({ type: "text", text: `<fail nimi="${m.name}">\n${new TextDecoder().decode(bytes)}\n</fail>` });
     }
   }
 
@@ -201,35 +196,9 @@ pealkiri: lühike testi nimi. kokkuvote: 2–4 punkti „mida sellest testist ka
   }
   content.push({ type: "text", text: task });
 
-  const client = new Anthropic({ apiKey });
-  let response: Anthropic.Beta.BetaMessage;
-  try {
-    response = await client.beta.messages.create({
-      model: MODEL,
-      max_tokens: 16000,
-      betas: ["server-side-fallback-2026-07-01"],
-      fallbacks: "default",
-      system: SYSTEM,
-      output_config: { effort: "medium", format: { type: "json_schema", schema } },
-      messages: [{ role: "user", content }],
-    });
-  } catch (e) {
-    if (e instanceof Anthropic.RateLimitError) return fail("AI on hetkel ülekoormatud. Proovi minuti pärast uuesti.", 429);
-    if (e instanceof Anthropic.AuthenticationError) return fail("Serveri AI võti ei kehti.", 500);
-    if (e instanceof Anthropic.BadRequestError) return fail("AI ei saanud faile lugeda (liiga suur või vigane fail?).", 400);
-    console.error(e);
-    return fail("AI päring ebaõnnestus. Proovi uuesti.", 502);
-  }
-
-  if (response.stop_reason === "refusal") return fail("AI ei saanud sellele materjalile vastata.", 422);
-  const text = response.content.find((b) => b.type === "text");
-  if (!text || text.type !== "text") return fail("AI vastus oli tühi. Proovi uuesti.", 502);
-  let result: Record<string, unknown>;
-  try {
-    result = JSON.parse(text.text);
-  } catch {
-    return fail("AI vastus jäi pooleli. Proovi uuesti.", 502);
-  }
+  const answer = provider === "gemini" ? await askGemini(content, schema) : await askClaude(content, schema);
+  if ("error" in answer) return fail(answer.error, answer.status);
+  const result = answer.result;
 
   if (body.action === "ulevaade") return json({ ulevaade: result });
 
@@ -243,3 +212,95 @@ pealkiri: lühike testi nimi. kokkuvote: 2–4 punkti „mida sellest testist ka
   if (saveError) console.error(saveError);
   return json({ test: { id, topicId: topic.id, title, data, createdAt: new Date().toISOString() } });
 });
+
+// ---------------- AI pakkujad ----------------
+// Neutraalne sisu: tekst või fail (pilt/PDF base64 kujul). Iga pakkuja teeb sellest oma kuju.
+type Part = { type: "text"; text: string } | { type: "file"; mime: string; name: string; data: string };
+type Answer = { result: Record<string, unknown> } | { error: string; status: number };
+
+function pickProvider(): "gemini" | "claude" | null {
+  const wanted = Deno.env.get("AI_PROVIDER");
+  const hasGemini = Boolean(Deno.env.get("GEMINI_API_KEY"));
+  const hasClaude = Boolean(Deno.env.get("ANTHROPIC_API_KEY"));
+  if (wanted === "gemini" && hasGemini) return "gemini";
+  if (wanted === "claude" && hasClaude) return "claude";
+  if (hasGemini) return "gemini";
+  if (hasClaude) return "claude";
+  return null;
+}
+
+function parseJson(text: string | undefined): Answer {
+  if (!text) return { error: "AI vastus oli tühi. Proovi uuesti.", status: 502 };
+  try {
+    return { result: JSON.parse(text) };
+  } catch {
+    return { error: "AI vastus jäi pooleli. Proovi uuesti.", status: 502 };
+  }
+}
+
+async function askGemini(parts: Part[], schema: Record<string, unknown>): Promise<Answer> {
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`;
+  const res = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "x-goog-api-key": Deno.env.get("GEMINI_API_KEY")! },
+    body: JSON.stringify({
+      systemInstruction: { parts: [{ text: SYSTEM }] },
+      contents: [
+        {
+          role: "user",
+          parts: parts.map((p) =>
+            p.type === "text" ? { text: p.text } : { inlineData: { mimeType: p.mime, data: p.data } },
+          ),
+        },
+      ],
+      generationConfig: { responseMimeType: "application/json", responseJsonSchema: schema, maxOutputTokens: 16000 },
+    }),
+  });
+  if (res.status === 429) return { error: "Tasuta AI kvoot on hetkel täis. Proovi mõne minuti pärast uuesti.", status: 429 };
+  if (res.status === 400 || res.status === 403) {
+    console.error("Gemini", res.status, await res.text());
+    return { error: "AI ei saanud päringut töödelda (vale võti või liiga suur fail?).", status: 400 };
+  }
+  if (!res.ok) {
+    console.error("Gemini", res.status, await res.text());
+    return { error: "AI päring ebaõnnestus. Proovi uuesti.", status: 502 };
+  }
+  const data = await res.json();
+  if (data.promptFeedback?.blockReason) return { error: "AI ei saanud sellele materjalile vastata.", status: 422 };
+  const candidate = data.candidates?.[0];
+  if (candidate?.finishReason === "SAFETY") return { error: "AI ei saanud sellele materjalile vastata.", status: 422 };
+  const text = (candidate?.content?.parts ?? []).map((p: { text?: string }) => p.text ?? "").join("");
+  return parseJson(text);
+}
+
+async function askClaude(parts: Part[], schema: Record<string, unknown>): Promise<Answer> {
+  const client = new Anthropic({ apiKey: Deno.env.get("ANTHROPIC_API_KEY")! });
+  const content: Anthropic.Beta.BetaContentBlockParam[] = parts.map((p) =>
+    p.type === "text"
+      ? { type: "text", text: p.text }
+      : p.mime === "application/pdf"
+        ? { type: "document", source: { type: "base64", media_type: "application/pdf", data: p.data }, title: p.name }
+        : { type: "image", source: { type: "base64", media_type: p.mime as "image/png", data: p.data } },
+  );
+  let response: Anthropic.Beta.BetaMessage;
+  try {
+    response = await client.beta.messages.create({
+      model: CLAUDE_MODEL,
+      max_tokens: 16000,
+      betas: ["server-side-fallback-2026-07-01"],
+      fallbacks: "default",
+      system: SYSTEM,
+      output_config: { effort: "medium", format: { type: "json_schema", schema } },
+      messages: [{ role: "user", content }],
+    });
+  } catch (e) {
+    if (e instanceof Anthropic.RateLimitError) return { error: "AI on hetkel ülekoormatud. Proovi minuti pärast uuesti.", status: 429 };
+    if (e instanceof Anthropic.AuthenticationError) return { error: "Serveri AI võti ei kehti.", status: 500 };
+    if (e instanceof Anthropic.BadRequestError) return { error: "AI ei saanud faile lugeda (liiga suur või vigane fail?).", status: 400 };
+    console.error(e);
+    return { error: "AI päring ebaõnnestus. Proovi uuesti.", status: 502 };
+  }
+  if (response.stop_reason === "refusal") return { error: "AI ei saanud sellele materjalile vastata.", status: 422 };
+  const text = response.content.find((b) => b.type === "text");
+  return parseJson(text && text.type === "text" ? text.text : undefined);
+}

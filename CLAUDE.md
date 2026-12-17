@@ -25,7 +25,7 @@
 - `src/components/ui/` – kujunduse põhiosad (Sticker, Button, Input, ProgressRing …). Kujundus: `src/theme`.
 - `src/data/store.ts` – kõik andmed (zustand). Praegu salvestus seadmesse (AsyncStorage/localStorage); hiljem Supabase.
 - `src/features/` – loogika funktsioonide kaupa: `review` (FSRS), `exams` (valmisolek, countdown), `progress` (seeria, punktid), `overview` (aine ülevaade). Kordamiste ajalugu: `reviewLog` ja `snapshots` poes.
-- Failid ja AI: `src/features/materials` (Storage kaust `materjalid`, tabel `materials`), `src/features/ai` (kutsub Edge Functionit `supabase/functions/ai-abi`; harjutustestid tabelis `practice_tests`, päevalimiit `ai_usage` + `ai_kasuta()`). SQL: `supabase/02_materjalid_ja_ai.sql`. Claude võti on ainult Supabase secretis `ANTHROPIC_API_KEY`.
+- Failid ja AI: `src/features/materials` (Storage kaust `materjalid`, tabel `materials`), `src/features/ai` (kutsub Edge Functionit `supabase/functions/ai-abi`; harjutustestid tabelis `practice_tests`, päevalimiit `ai_usage` + `ai_kasuta()`). SQL: `supabase/02_materjalid_ja_ai.sql`. AI pakkuja on vahetatav: Supabase secret `GEMINI_API_KEY` (Google, tasuta kvoot, ainult testimiseks) või `ANTHROPIC_API_KEY` (Claude); valik `AI_PROVIDER`. Võtmed ainult secretites.
 - Tekstid: `src/i18n/et.ts`. Ära kirjuta teksti otse ekraanile.
 - React Compiler on sees: ära kutsu `new Date()` otse ekraani renderis ega kasuta `useMemo(..., [])` püsiväärtuseks. Kasuta `useNow()` ja `useState`.
 - Kontroll enne commiti: `npx tsc --noEmit` ja `npx expo export --platform web`.
