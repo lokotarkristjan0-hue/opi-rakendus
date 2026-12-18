@@ -1,4 +1,5 @@
 // Sisselogimise seis: kes on sisse logitud.
+import { useExamChecks } from "@/features/exams/check";
 import type { Session } from "@supabase/supabase-js";
 import { useEffect, useState } from "react";
 
@@ -44,6 +45,7 @@ export async function signOut() {
   await supabase?.auth.signOut();
   // Seadmesse ei jää eelmise kasutaja andmeid.
   useStore.getState().resetAll();
+  useExamChecks.getState().clear();
 }
 
 function translateError(message: string): string {

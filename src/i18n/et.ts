@@ -214,6 +214,7 @@ export const et = {
     empty: "Töid pole lisatud",
     emptyText: "Lisa kontrolltöö kuupäev, et näha countdowni ja oma valmisolekut.",
     readinessNow: "Kui teeksid töö praegu",
+    readinessByCheck: "Kiirtesti põhjal saaksid praegu",
     readinessAtExam: "Töö päeval, kui enam ei korda",
     readinessNoCards: "Lisa selle töö teemadele kaarte, siis näed prognoosi.",
     estimate: "See on hinnang sinu kordamise põhjal, mitte garantii.",
@@ -226,6 +227,40 @@ export const et = {
     countdownMinutes: "min",
     past: "Toimunud",
     cardsInExam: (n: number) => (n === 1 ? "1 kaart" : `${n} kaarti`),
+    checkButton: "Kontrolli, kui valmis oled",
+    lastCheck: (date: string, percent: number, grade: number) => `Viimane kiirtest ${date}: ~${percent}% (hinne ${grade})`,
+  },
+  check: {
+    title: "Kui valmis ma olen?",
+    intro: (n: number) =>
+      `Küsin sult ${n === 1 ? "1 küsimuse" : `${n} küsimust`} selle töö teemadest (umbes ${Math.max(1, Math.round(n / 4))} min). Vasta enne mõttes, siis vaata vastust ja ütle ausalt, kas teadsid.`,
+    introNote: "Tulemuse põhjal näed, mitu protsenti saaksid, kui töö oleks praegu.",
+    start: "Alusta",
+    noCards: "Selle töö teemadel pole veel kaarte",
+    noCardsText: "Lisa teemadele fakte või mõisteid, siis saan sind testida.",
+    notFound: "Tööd ei leitud",
+    showAnswer: "Näita vastust",
+    tip: "Meenuta vastus enne ise.",
+    no: "Ei teadnud",
+    partly: "Osaliselt",
+    yes: "Teadsin",
+    resultEyebrow: "Arvatav tulemus",
+    resultTitle: (percent: number) => `Kui töö oleks praegu, saaksid umbes ${percent}%`,
+    grade: (g: number) => `Arvatav hinne: ${g}`,
+    known: (k: number, n: number) => `Testis teadsid ${k} / ${n}`,
+    verdict: (percent: number) =>
+      percent >= 90
+        ? "Oled väga hästi valmis! Korda edasi tavapäraselt."
+        : percent >= 75
+          ? "Hea seis. Korda allolevaid kaarte ja oled kindlalt valmis."
+          : percent >= 50
+            ? "Põhiasjad on olemas, aga mõned teemad vajavad kordamist."
+            : "Praegu oleks raske. Alusta allolevatest kaartidest – iga päev natuke.",
+    weakTitle: "Neid tasub korrata",
+    estimate: "See on hinnang, mitte garantii. Testi küsimused läksid ka sinu kordamisse kirja.",
+    retry: "Tee uuesti",
+    done: "Valmis",
+    close: "Sulge",
   },
 };
 
