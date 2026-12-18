@@ -4,9 +4,11 @@ import { router } from "expo-router";
 import { useState } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 
+import { LevelCard } from "@/components/LevelCard";
 import { AppText, Button, EmptyState, Screen, Sticker } from "@/components/ui";
 import { colorOf, dueCards, SESSION_SIZE } from "@/data/selectors";
 import { useStore } from "@/data/store";
+import { levelInfo } from "@/features/progress/levels";
 import { previewIntervals, Rating, type Grade } from "@/features/review/scheduler";
 import { t } from "@/i18n";
 import { colors, radius, space } from "@/theme";
@@ -23,6 +25,9 @@ export default function KordamineScreen() {
   const topics = useStore((s) => s.topics);
   const subjects = useStore((s) => s.subjects);
   const answerCard = useStore((s) => s.answerCard);
+  const points = useStore((s) => s.progress.points);
+  // Tase sessiooni alguses, et lõpus näha, kas tuli uus tase.
+  const [startLevel] = useState(() => levelInfo(useStore.getState().progress.points).level);
 
   // Sessiooni kaardid valitakse üks kord, kui ekraan avatakse.
   const [initial] = useState<string[]>(() =>
@@ -63,6 +68,14 @@ export default function KordamineScreen() {
             <Ionicons name="star" size={28} color={colors.sun} />
             <AppText variant="title">+{earned}</AppText>
           </Sticker>
+          {levelInfo(points).level > startLevel ? (
+            <AppText variant="heading" center color={colors.primary}>
+              {t.levels.levelUp(levelInfo(points).level)}
+            </AppText>
+          ) : null}
+          <View style={{ alignSelf: "stretch" }}>
+            <LevelCard points={points} />
+          </View>
           <Button title={t.review.backHome} icon="home" onPress={close} />
         </View>
       </Screen>

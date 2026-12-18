@@ -5,6 +5,7 @@ import { StyleSheet, View } from "react-native";
 
 import { AccountBar } from "@/components/AccountBar";
 import { ExamCard } from "@/components/ExamCard";
+import { LevelCard } from "@/components/LevelCard";
 import { AppText, Button, Screen, Sticker } from "@/components/ui";
 import { dueCards, SESSION_SIZE, useNow } from "@/data/selectors";
 import { reviewsTodayCount, useStore } from "@/data/store";
@@ -90,6 +91,9 @@ export default function TanaScreen() {
           </View>
         </Sticker>
       </View>
+
+      {/* Tase */}
+      <LevelCard points={progress.points} />
 
       {/* Tänane kordamine */}
       <Sticker color={colors.primary} shadow={6} style={styles.review}>

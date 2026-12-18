@@ -8,6 +8,7 @@ import { SubjectOverview } from "@/components/overview/SubjectOverview";
 import { AppText, Button, EmptyState, Input, Screen, Sticker } from "@/components/ui";
 import { colorOf, mastery, useNow } from "@/data/selectors";
 import { useStore } from "@/data/store";
+import { topicStars } from "@/features/progress/levels";
 import { t } from "@/i18n";
 import { colors, radius, space } from "@/theme";
 
@@ -58,6 +59,7 @@ export default function AineScreen() {
           {topics.map((topic, index) => {
             const topicCards = cards.filter((c) => c.topicId === topic.id);
             const m = mastery(topicCards, now);
+            const stars = topicStars(m, topicCards.length);
             return (
               <Sticker
                 key={topic.id}
@@ -77,8 +79,15 @@ export default function AineScreen() {
                     {m != null ? ` · ${m}% ${t.subject.mastery}` : ""}
                   </AppText>
                 </View>
-                <View style={styles.bar}>
-                  <View style={[styles.barFill, { width: `${m ?? 0}%`, backgroundColor: color.main }]} />
+                <View style={styles.stars} accessibilityLabel={t.levels.stars(stars)}>
+                  {[1, 2, 3].map((n) => (
+                    <Ionicons
+                      key={n}
+                      name={n <= stars ? "star" : "star-outline"}
+                      size={18}
+                      color={n <= stars ? colors.sun : colors.inkFaint}
+                    />
+                  ))}
                 </View>
                 <Ionicons name="chevron-forward" size={18} color={colors.inkSoft} />
               </Sticker>
@@ -130,6 +139,5 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  bar: { width: 64, height: 8, borderRadius: 4, backgroundColor: colors.line, overflow: "hidden" },
-  barFill: { height: "100%" },
+  stars: { flexDirection: "row", gap: 1 },
 });
