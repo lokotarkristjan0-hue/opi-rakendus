@@ -27,6 +27,9 @@ export default function TabsLayout() {
             <TabTrigger name="tood" href="/tood" asChild>
               <TabButton icon="calendar" label={t.tabs.exams} />
             </TabTrigger>
+            <TabTrigger name="grupid" href="/grupid" asChild>
+              <TabButton icon="people" label={t.tabs.groups} />
+            </TabTrigger>
         </View>
       </TabList>
     </Tabs>
@@ -38,9 +41,10 @@ type TabButtonProps = Omit<TabTriggerSlotProps, "ref"> &
 
 function TabButton({ icon, label, isFocused, ...props }: TabButtonProps) {
   return (
-    <Pressable {...props} style={[styles.tab, isFocused && styles.tabActive]}>
+    // Kitsal ekraanil mahuvad neli nuppu ära, kui silti näitame ainult valitud nupul.
+    <Pressable {...props} accessibilityLabel={label} style={[styles.tab, isFocused && styles.tabActive]}>
       <Ionicons name={isFocused ? icon : (`${icon}-outline` as IconName)} size={20} color={isFocused ? "#FFFFFF" : colors.ink} />
-      <AppText style={[styles.tabText, { color: isFocused ? "#FFFFFF" : colors.ink }]}>{label}</AppText>
+      {isFocused ? <AppText style={[styles.tabText, { color: "#FFFFFF" }]}>{label}</AppText> : null}
     </Pressable>
   );
 }
