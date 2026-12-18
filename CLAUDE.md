@@ -21,11 +21,12 @@
 - MVP tähtaeg: ~31.12.2026.
 
 ## Koodi ülesehitus
-- `src/app/` – ekraanid (Expo Router). `(tabs)/` = alumise menüü ekraanid: Täna, Ained, Tööd.
+- `src/app/` – ekraanid (Expo Router). `(tabs)/` = alumise menüü ekraanid: Täna, Ained, Tööd, Grupid.
 - `src/components/ui/` – kujunduse põhiosad (Sticker, Button, Input, ProgressRing …). Kujundus: `src/theme`.
 - `src/data/store.ts` – kõik andmed (zustand). Praegu salvestus seadmesse (AsyncStorage/localStorage); hiljem Supabase.
-- `src/features/` – loogika funktsioonide kaupa: `review` (FSRS), `exams` (valmisolek, countdown, kiirtest `check.ts` + ekraan `src/app/valmis/[id].tsx`), `progress` (seeria, punktid), `overview` (aine ülevaade). Kordamiste ajalugu: `reviewLog` ja `snapshots` poes.
+- `src/features/` – loogika funktsioonide kaupa: `review` (FSRS), `exams` (valmisolek, countdown, kiirtest `check.ts` + ekraan `src/app/valmis/[id].tsx`), `progress` (seeria, punktid, tasemed `levels.ts`), `overview` (aine ülevaade). Kordamiste ajalugu: `reviewLog` ja `snapshots` poes.
 - Failid ja AI: `src/features/materials` (Storage kaust `materjalid`, tabel `materials`), `src/features/ai` (kutsub Edge Functionit `supabase/functions/ai-abi`; harjutustestid tabelis `practice_tests`, päevalimiit `ai_usage` + `ai_kasuta()`). SQL: `supabase/02_materjalid_ja_ai.sql`. AI pakkuja on vahetatav: Supabase secret `GEMINI_API_KEY` (Google, tasuta kvoot, ainult testimiseks) või `ANTHROPIC_API_KEY` (Claude); valik `AI_PROVIDER`. Võtmed ainult secretites.
+- Õpiruumid (grupid): `src/features/rooms`, ekraanid `src/app/(tabs)/grupid.tsx`, `src/app/ruum/`. Ainult pilves; liitumine kutsekoodiga (`loo_ruum()`, `liitu_ruumiga()`), sisu näevad ainult liikmed (`on_ruumi_liige()`). SQL: `supabase/03_oppegrupid.sql`.
 - Tekstid: `src/i18n/et.ts`. Ära kirjuta teksti otse ekraanile.
 - React Compiler on sees: ära kutsu `new Date()` otse ekraani renderis ega kasuta `useMemo(..., [])` püsiväärtuseks. Kasuta `useNow()` ja `useState`.
 - Kontroll enne commiti: `npx tsc --noEmit` ja `npx expo export --platform web`.

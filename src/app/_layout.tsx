@@ -57,6 +57,8 @@ export default function RootLayout() {
           <Stack.Screen name="teema/[id]" />
           <Stack.Screen name="test/[id]" />
           <Stack.Screen name="valmis/[id]" options={{ presentation: "fullScreenModal", animation: "slide_from_bottom" }} />
+          <Stack.Screen name="ruum/[id]" />
+          <Stack.Screen name="ruum/probleem/[id]" />
           <Stack.Screen name="kordamine" options={{ presentation: "fullScreenModal", animation: "slide_from_bottom" }} />
         </Stack.Protected>
         <Stack.Protected guard={!loggedIn}>
