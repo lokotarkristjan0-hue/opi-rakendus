@@ -1,13 +1,15 @@
 // Ühe kontrolltöö kaart: countdown, valmisoleku protsent ja plaan.
 import Ionicons from "@expo/vector-icons/Ionicons";
+import { router } from "expo-router";
 import { Pressable, StyleSheet, View } from "react-native";
 
 import { confirmDelete } from "./confirm";
-import { AppText, ProgressRing, Sticker } from "./ui";
+import { AppText, Button, ProgressRing, Sticker } from "./ui";
 import { colorOf } from "@/data/selectors";
 import { useStore } from "@/data/store";
 import type { Exam } from "@/data/types";
-import { formatDateTime } from "@/features/exams/parseDate";
+import { gradeFor, useExamChecks } from "@/features/exams/check";
+import { formatDateTime, toDateText } from "@/features/exams/parseDate";
 import { countdown, examCards, readiness } from "@/features/exams/readiness";
 import { t } from "@/i18n";
 import { colors, radius, space } from "@/theme";
@@ -19,12 +21,17 @@ export function ExamCard({ exam, now, compact }: Props) {
   const topics = useStore((s) => s.topics);
   const cards = useStore((s) => s.cards);
   const deleteExam = useStore((s) => s.deleteExam);
+  const check = useExamChecks((s) => s.results[exam.id]);
 
   const color = colorOf(subject);
   const subjectTopicIds = topics.filter((x) => x.subjectId === exam.subjectId).map((x) => x.id);
   const r = readiness(exam, examCards(exam, cards, subjectTopicIds), now);
   const cd = countdown(exam.date, now);
-  const ringColor = r.percent == null ? colors.inkFaint : r.percent >= 80 ? colors.mint : r.percent >= 50 ? "#E0A100" : colors.coral;
+  // Värske kiirtest (viimased 2 päeva) on ausam kui kordamise prognoos, sest vahetult
+  // pärast kordamist näitab FSRS peaaegu 100%. Siis näitame ringis testi tulemust.
+  const freshCheck = check && now.getTime() - new Date(check.at).getTime() < 2 * 86_400_000 ? check : null;
+  const shown = freshCheck ? freshCheck.percent : r.percent;
+  const ringColor = shown == null ? colors.inkFaint : shown >= 80 ? colors.mint : shown >= 50 ? "#E0A100" : colors.coral;
   const urgent = !cd.past && cd.days < 3;
 
   return (
@@ -44,7 +51,7 @@ export function ExamCard({ exam, now, compact }: Props) {
       <AppText variant="small">{formatDateTime(exam.date)}</AppText>
 
       <View style={styles.body}>
-        <ProgressRing value={r.percent} size={compact ? 76 : 96} color={ringColor} />
+        <ProgressRing value={shown} size={compact ? 76 : 96} color={ringColor} />
         <View style={{ flex: 1, gap: space.sm }}>
           {cd.past ? (
             <AppText variant="bodyBold">{t.exams.past}</AppText>
@@ -67,9 +74,9 @@ export function ExamCard({ exam, now, compact }: Props) {
           ) : (
             <View style={{ gap: 2 }}>
               <AppText variant="small" color={colors.ink}>
-                {t.exams.readinessNow}: <AppText variant="bodyBold">~{r.percent}%</AppText>
+                {freshCheck ? t.exams.readinessByCheck : t.exams.readinessNow}: <AppText variant="bodyBold">~{shown}%</AppText>
               </AppText>
-              {!cd.past ? (
+              {!cd.past && !freshCheck ? (
                 <AppText variant="small">
                   {t.exams.readinessAtExam}: ~{r.percentAtExam}%
                 </AppText>
@@ -86,6 +93,20 @@ export function ExamCard({ exam, now, compact }: Props) {
             {t.exams.plan(r.perDay, r.daysLeft)}
           </AppText>
         </View>
+      ) : null}
+      {check && !freshCheck ? (
+        <AppText variant="small" color={colors.ink}>
+          {t.exams.lastCheck(toDateText(new Date(check.at)), check.percent, gradeFor(check.percent))}
+        </AppText>
+      ) : null}
+      {!cd.past && r.cardCount > 0 ? (
+        <Button
+          title={t.exams.checkButton}
+          icon="help-circle"
+          kind="secondary"
+          small
+          onPress={() => router.push(`/valmis/${exam.id}`)}
+        />
       ) : null}
       {!compact && r.percent != null ? (
         <AppText variant="small" color={colors.inkFaint}>
