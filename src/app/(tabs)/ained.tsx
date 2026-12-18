@@ -49,6 +49,18 @@ export default function AinedScreen() {
         </View>
       ) : null}
 
+      {cards.length > 0 ? (
+        <Sticker color={colors.sunSoft} onPress={() => router.push("/faktid")} style={styles.factsLink}>
+          <Ionicons name="albums" size={24} color={colors.ink} />
+          <View style={{ flex: 1 }}>
+            <AppText variant="bodyBold">{t.facts.open}</AppText>
+            <AppText variant="small">{t.facts.openHint}</AppText>
+          </View>
+          <AppText variant="small">{t.facts.count(cards.length)}</AppText>
+          <Ionicons name="chevron-forward" size={18} color={colors.inkSoft} />
+        </Sticker>
+      ) : null}
+
       {subjects.length === 0 ? (
         <EmptyState emoji="📚" title={t.subjects.empty} text={t.subjects.emptyText} />
       ) : (
@@ -105,5 +117,6 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
+  factsLink: { flexDirection: "row", alignItems: "center", gap: space.md },
   meta: { flexDirection: "row", gap: space.xs, alignItems: "center" },
 });

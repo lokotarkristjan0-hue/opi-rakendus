@@ -87,6 +87,15 @@ export default function AineScreen() {
         </View>
       )}
 
+      {topics.some((tp) => cards.some((c) => c.topicId === tp.id)) ? (
+        <Button
+          kind="secondary"
+          icon="albums-outline"
+          title={t.facts.subjectLink}
+          onPress={() => router.push({ pathname: "/faktid", params: { aine: subject.id } })}
+        />
+      ) : null}
+
       <View style={{ marginTop: space.lg }}>
         <SubjectOverview subject={subject} accent={color} now={now} />
       </View>
