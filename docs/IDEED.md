@@ -18,3 +18,11 @@ Põhiplaan: [PLAAN.md](PLAAN.md).
 | Kaartide muutmine (praegu saab lisada ja kustutada) | 17.12.2026 | uus |
 | Tume režiim | 17.12.2026 | uus |
 | Aine ülevaade („kogumik"): meeles %, areng ajas, kordamised päevade kaupa, nõrgimad teemad | 17.12.2026 | tehtud |
+| Tasemed (levelid) punktide põhjal + teema tähed (0–3) meelespüsimise järgi | 18.12.2026 | tehtud |
+| Õpiruumid: kutsekoodiga grupp, kus pannakse kirja probleem ja teised kirjutavad mõtteid/vihjeid | 18.12.2026 | tehtud (esimene versioon) |
+| Õpiruumis AI kui üks vastajatest (vihje või vastus) | 18.12.2026 | uus |
+| Õpiruumis pildi lisamine probleemi juurde | 18.12.2026 | uus |
+| Õpiruumis postituse teatamine (report) ja moderaatori vaade | 18.12.2026 | uus |
+| Brilliant-stiilis „õpitee": teemad rajana, iga teema avab järgmise | 18.12.2026 | uus |
+| Klassi edetabel tasemete/punktide järgi | 18.12.2026 | uus |
+| Avalikud ruumid täisealistele (nt olümpiaadilased üle Eesti) | 18.12.2026 | uus |
