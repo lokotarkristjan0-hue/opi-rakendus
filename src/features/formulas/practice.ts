@@ -1,8 +1,8 @@
 // Valemite harjutamine: mida küsida, kuidas küsida ja kuidas vastust kontrollida.
 import { findFormula, sheets } from "./content";
 import type { FormulaStat, OwnFormula } from "./store";
-import { filterOf } from "./stages";
-import type { Calc, Formula, SheetId, StageFilter } from "./types";
+import { inTrack, matchesFilter, stageOf } from "./stages";
+import type { Calc, Formula, SheetId, SheetTrack, StageFilter } from "./types";
 
 export const SESSION_LENGTH = 10;
 
@@ -15,7 +15,7 @@ export type Question =
   | (Base & { kind: "valiNimi"; options: string[]; correct: number })
   | (Base & { kind: "meenuta" });
 
-export type Scope = { sheet: SheetId; sectionId?: string; formulaId?: string; stage?: StageFilter };
+export type Scope = { sheet: SheetId; track: SheetTrack; sectionId?: string; formulaId?: string; stage?: StageFilter };
 
 type Item = Base & { formula?: Formula };
 
@@ -42,10 +42,10 @@ function itemsIn(scope: Scope, own: OwnFormula[]): Item[] {
   const builtIn = sheets[scope.sheet].sections
     .filter((s) => !scope.sectionId || s.id === scope.sectionId)
     .flatMap((s) => s.formulas)
-    .filter((x) => !scope.stage || filterOf(x) === scope.stage)
+    .filter((x) => inTrack(x, scope.track) && (!scope.stage || matchesFilter(x, scope.stage)))
     .map((formula) => ({ formulaId: formula.id, name: formula.name, tex: formula.tex, formula }));
   const mine =
-    scope.sectionId || scope.stage
+    scope.sectionId || scope.track === "olump" || (scope.stage && scope.stage !== "kool")
       ? []
       : own.filter((o) => o.sheet === scope.sheet).map((o) => ({ formulaId: o.id, name: o.name, tex: o.tex }));
   return [...mine, ...builtIn];
@@ -108,9 +108,13 @@ function makeQuestion(item: Item, mode: PracticeMode): Question {
 }
 
 // Valed variandid samast jaotisest, et valik poleks liiga lihtne.
+// Koolivalemi juures on ka valed variandid koolivalemid, mitte olümpiaadi või ülikooli omad.
 function distractors(formula: Formula): Formula[] {
   const place = findFormula(formula.id)!;
-  const differs = (x: Formula) => x.tex !== formula.tex && x.name !== formula.name;
+  const isOlympiad = stageOf(formula) === "olümp";
+  const sameLevel = (x: Formula) =>
+    formula.level === 1 ? x.level === 1 : isOlympiad ? x.level <= 2 : inTrack(x, "tava");
+  const differs = (x: Formula) => sameLevel(x) && x.tex !== formula.tex && x.name !== formula.name;
   const near = shuffle(place.section.formulas.filter(differs));
   if (near.length >= 3) return near.slice(0, 3);
   const far = shuffle(

@@ -9,15 +9,17 @@ import { RichText } from "@/components/formulas/RichText";
 import { Thoughts } from "@/components/formulas/Thoughts";
 import { AppText, Button, EmptyState, Screen, Sticker } from "@/components/ui";
 import { findFormula } from "@/features/formulas/content";
+import { olympiadHints, type OlympiadHint } from "@/features/formulas/content/olympiad";
 import { sheetLook } from "@/features/formulas/look";
 import { stageOf } from "@/features/formulas/stages";
 import { useFormulas } from "@/features/formulas/store";
-import type { DeriveStep } from "@/features/formulas/types";
+import type { DeriveStep, SheetTrack } from "@/features/formulas/types";
 import { t } from "@/i18n";
 import { colors, radius, space } from "@/theme";
 
 export default function ValemScreen() {
-  const { id } = useLocalSearchParams<{ id: string }>();
+  const { id, rada } = useLocalSearchParams<{ id: string; rada?: string }>();
+  const track: SheetTrack = rada === "olump" ? "olump" : "tava";
   const place = findFormula(id);
   const mine = useFormulas((s) => s.own.find((o) => o.id === id));
   const deleteOwn = useFormulas((s) => s.deleteOwn);
@@ -33,7 +35,8 @@ export default function ValemScreen() {
   const sheet = place ? place.sheet : mine!.sheet;
   const look = sheetLook[sheet];
   const { name, tex, where } = place ? place.formula : mine!;
-  const eyebrow = place ? `${place.section.name} · ${t.formulas.stage(stageOf(place.formula))}` : t.formulas.tabs.omad;
+  const hint = olympiadHints[id];
+  const eyebrow = place ? `${place.section.name} · ${t.formulas.stage(stageOf(place.formula, track))}` : t.formulas.tabs.omad;
 
   return (
     <Screen back eyebrow={eyebrow} title={name}>
@@ -64,10 +67,12 @@ export default function ValemScreen() {
         title={t.formulas.practiceThis}
         icon="barbell"
         color={look.main}
-        onPress={() => router.push({ pathname: "/valemid/harjuta/[leht]", params: { leht: sheet, valem: id } })}
+        onPress={() => router.push({ pathname: "/valemid/harjuta/[leht]", params: { leht: sheet, valem: id, ...(track === "olump" ? { rada: track } : {}) } })}
       />
 
       {place?.formula.derive ? <Derivation key={id} steps={place.formula.derive} accent={look.main} /> : null}
+
+      {hint ? <OlympiadHintCard key={`vihje-${id}`} hint={hint} /> : null}
 
       <View style={{ gap: space.sm, marginTop: space.md }}>
         <AppText variant="heading">{t.formulas.thoughts}</AppText>
@@ -99,6 +104,41 @@ export default function ValemScreen() {
         </View>
       ) : null}
     </Screen>
+  );
+}
+
+// Olümpiaadivihje on kinni, kuni õpilane selle ise avab.
+function OlympiadHintCard({ hint }: { hint: OlympiadHint }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <Sticker shadow={2} style={{ gap: space.sm }}>
+      <AppText variant="label">🏆 {t.formulas.olympiad.hint}</AppText>
+      {open ? (
+        <>
+          <RichText text={hint.text} />
+          <AppText variant="small">{t.formulas.olympiad.next}</AppText>
+          <View style={styles.row}>
+            {hint.to.map((to) => (
+              <Button
+                key={to}
+                small
+                kind="secondary"
+                icon="arrow-forward"
+                title={findFormula(to)?.formula.name ?? to}
+                onPress={() => router.push({ pathname: "/valemid/valem/[id]", params: { id: to, rada: "olump" } })}
+              />
+            ))}
+          </View>
+        </>
+      ) : (
+        <>
+          <AppText variant="small">{t.formulas.olympiad.hintText}</AppText>
+          <View style={styles.row}>
+            <Button small kind="ghost" icon="bulb" title={t.formulas.olympiad.showHint} onPress={() => setOpen(true)} />
+          </View>
+        </>
+      )}
+    </Sticker>
   );
 }
 

@@ -25,7 +25,7 @@ export const physics1 = [
       c: { q: "Auto läbib kurvi raadiusega {r} m kiirusega {v} m/s. Leia kesktõmbekiirendus.", v: { r: [20, 150, 10], v: [8, 25, 1] }, f: (v) => v.v ** 2 / v.r, u: "m/s²" },
     }),
     f("kogukiir", 2, "Kiirenduse komponendid", r`a=\sqrt{a_t^2+a_n^2},\qquad a_t=\frac{d|v|}{dt},\qquad a_n=\frac{v^2}\rho`, r`$a_t$ – tangentsiaal-, $a_n$ – normaalkiirendus, $\rho$ – trajektoori kõverusraadius`, "Kõverjooneline liikumine, trajektoori kõverusraadius."),
-    f("suhteline", 1, "Kiiruste liitmine", r`\vec v=\vec v\,'+\vec u`, r`$\vec v\,'$ – kiirus liikuvas süsteemis, $\vec u$ – süsteemi kiirus`, "Paat jões, lennuk tuules. Olümpiaadil vali taustsüsteem, kus ülesanne lihtsustub."),
+    f("suhteline", 1, "Kiiruste liitmine", r`\vec v=\vec v\,'+\vec u`, r`$\vec v\,'$ – kiirus liikuvas süsteemis, $\vec u$ – süsteemi kiirus`, "Paat jões, lennuk tuules. Vali taustsüsteem, kus ülesanne lihtsustub."),
     f("polaark", 3, "Kiirendus polaarkoordinaatides", r`\vec a=(\ddot r-r\dot\varphi^2)\,\hat r+(r\ddot\varphi+2\dot r\dot\varphi)\,\hat\varphi`, r`$\hat r,\hat\varphi$ – ühikvektorid`, "Planeetide liikumine, keha pöörleval vardal."),
   ]),
 
@@ -139,7 +139,7 @@ export const physics1 = [
       c: { q: "Leia {l} cm pikkuse matemaatilise pendli periood (g = 9,81).", v: { l: [20, 200, 10] }, f: (v) => 2 * Math.PI * Math.sqrt(v.l / 100 / G), u: "s" },
     }),
     f("fpendel", 2, "Füüsikaline pendel", r`T=2\pi\sqrt{\frac I{mgl}}`, r`$I$ – inertsimoment telje suhtes, $l$ – telje kaugus massikeskmest`, "Võnkuv varras, keha riputatuna. Taandatud pikkus on I/(ml)."),
-    f("vaike", 2, "Väikesed võnkumised potentsiaaliaugus", r`\omega=\sqrt{\frac{U''(x_0)}{m}}`, r`$x_0$ – potentsiaalse energia miinimum, $U''$ – teine tuletis`, "Olümpiaadide üldine võte: arenda energia miinimumi ümber ritta.", {
+    f("vaike", 2, "Väikesed võnkumised potentsiaaliaugus", r`\omega=\sqrt{\frac{U''(x_0)}{m}}`, r`$x_0$ – potentsiaalse energia miinimum, $U''$ – teine tuletis`, "Üldine võte: arenda energia miinimumi ümber ritta.", {
       d: [["Arenda energia Taylori ritta. Miinimumis on esimene tuletis null.", r`U(x)\approx U(x_0)+\frac12U''(x_0)(x-x_0)^2`], ["See on vedru energia jäikusega $k=U''(x_0)$."]],
     }),
     f("sumbuv", 3, "Sumbuv võnkumine", r`\ddot x+2\beta\dot x+\omega_0^2x=0,\quad x=A_0e^{-\beta t}\cos(\omega t+\varphi),\quad\omega=\sqrt{\omega_0^2-\beta^2}`, r`$\beta=\frac{b}{2m}$ – sumbuvustegur, takistusjõud $F=-bv$. Hüvetegur $Q=\frac{\omega_0}{2\beta}$`, "Amortisaatorid, RLC-ahel."),
