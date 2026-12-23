@@ -26,3 +26,6 @@ Põhiplaan: [PLAAN.md](PLAAN.md).
 | Brilliant-stiilis „õpitee": teemad rajana, iga teema avab järgmise | 18.12.2026 | uus |
 | Klassi edetabel tasemete/punktide järgi | 18.12.2026 | uus |
 | Avalikud ruumid täisealistele (nt olümpiaadilased üle Eesti) | 18.12.2026 | uus |
+| Olümpiaadinurk: arengurada sagedastest võtetest eriteemadeni, vihjed, näidislahendused, lahenduste võrdlemine õpiruumis | 23.12.2026 | tehtud (esimene versioon) |
+| Olümpiaadinurka juurde: eksperimendiülesanded, informaatika ja bioloogia rada | 23.12.2026 | uus |
+| AI annab tagasisidet õpilase olümpiaadilahendusele (kus on põhjenduses auk) | 23.12.2026 | uus |

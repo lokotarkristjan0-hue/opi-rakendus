@@ -1,8 +1,8 @@
-// Alumine menüü kolme põhiekraaniga.
+// Alumine menüü viie põhiekraaniga.
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { TabList, Tabs, TabSlot, TabTrigger, type TabTriggerSlotProps } from "expo-router/ui";
 import type { ComponentProps } from "react";
-import { Pressable, StyleSheet, View } from "react-native";
+import { Pressable, StyleSheet, useWindowDimensions, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { AppText } from "@/components/ui";
@@ -30,6 +30,9 @@ export default function TabsLayout() {
             <TabTrigger name="grupid" href="/grupid" asChild>
               <TabButton icon="people" label={t.tabs.groups} />
             </TabTrigger>
+            <TabTrigger name="olumpiaad" href="/olumpiaad" asChild>
+              <TabButton icon="trophy" label={t.tabs.olympiad} />
+            </TabTrigger>
         </View>
       </TabList>
     </Tabs>
@@ -40,9 +43,10 @@ type TabButtonProps = Omit<TabTriggerSlotProps, "ref"> &
   Pick<ComponentProps<typeof Pressable>, "ref"> & { icon: IconName; label: string };
 
 function TabButton({ icon, label, isFocused, ...props }: TabButtonProps) {
+  const narrow = useWindowDimensions().width < 350; // väga väikesed telefonid
   return (
-    // Kitsal ekraanil mahuvad neli nuppu ära, kui silti näitame ainult valitud nupul.
-    <Pressable {...props} accessibilityLabel={label} style={[styles.tab, isFocused && styles.tabActive]}>
+    // Kitsal ekraanil mahuvad viis nuppu ära, kui silti näitame ainult valitud nupul.
+    <Pressable {...props} accessibilityLabel={label} style={[styles.tab, isFocused && styles.tabActive, narrow && styles.tabNarrow]}>
       <Ionicons name={isFocused ? icon : (`${icon}-outline` as IconName)} size={20} color={isFocused ? "#FFFFFF" : colors.ink} />
       {isFocused ? <AppText style={[styles.tabText, { color: "#FFFFFF" }]}>{label}</AppText> : null}
     </Pressable>
@@ -67,9 +71,10 @@ const styles = StyleSheet.create({
     alignItems: "center",
     gap: 6,
     paddingVertical: 10,
-    paddingHorizontal: space.lg,
+    paddingHorizontal: space.md,
     borderRadius: radius.pill,
   },
-  tabActive: { backgroundColor: colors.primary },
+  tabActive: { backgroundColor: colors.primary, paddingHorizontal: space.lg },
+  tabNarrow: { paddingHorizontal: space.sm },
   tabText: { fontFamily: fonts.bodyBold, fontSize: 14 },
 });
