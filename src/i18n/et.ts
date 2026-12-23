@@ -130,11 +130,15 @@ export const et = {
       3: { title: "Tugev", text: "Võtete ühendamine" },
       4: { title: "Tipp", text: "Keerukad eriteemad" },
     },
+    grade: (g: number | "gümn" | "üle") =>
+      g === "üle" ? "Koolist edasi" : g === "gümn" ? "Gümnaasium" : `${g}. klass`,
+    gradeNote: "Klass näitab, millal on vajalikud eelteadmised koolis läbitud. Ülesanded ise on raskemad kui tunnis. Koolid võivad teemade järjekorda muuta.",
     resources: "Loe ja lahenda juurde",
     resourcesHint: "Need materjalid kuuluvad nende autoritele. Lingid avanevad nende enda lehel.",
     step: {
       idea: "Põhiloogika",
       when: "Millal seda kasutada?",
+      needs: "Mida enne oskama peab?",
       example: "Lühike näide",
       showExample: "Näita näite lahendust",
       problems: "Ülesanded",

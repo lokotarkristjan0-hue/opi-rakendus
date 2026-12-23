@@ -41,6 +41,8 @@ export default function OlumpiaadScreen() {
         {next ? <Ionicons name="arrow-forward" size={22} color={colors.ink} /> : null}
       </Sticker>
 
+      <AppText variant="small">🎒 {t.olympiad.gradeNote}</AppText>
+
       {LEVELS.map((level) => {
         const steps = track.steps.filter((s) => s.level === level);
         if (steps.length === 0) return null;
@@ -108,6 +110,9 @@ function StepRow({ step, done, isNext }: { step: PathStep; done: number; isNext:
           {step.problems.map((p, i) => (
             <View key={p.id} style={[styles.dot, i < done && { backgroundColor: color.main, borderColor: color.main }]} />
           ))}
+          <AppText variant="small" style={{ marginLeft: space.xs }}>
+            {t.olympiad.grade(step.grade)}
+          </AppText>
         </View>
       </View>
       <Ionicons name="chevron-forward" size={18} color={colors.inkSoft} />
@@ -142,7 +147,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   emoji: { fontSize: 22, lineHeight: 28 },
-  dots: { flexDirection: "row", gap: 6 },
+  dots: { flexDirection: "row", alignItems: "center", gap: 6 },
   dot: { width: 18, height: 6, borderRadius: 3, backgroundColor: colors.line },
   resource: { flexDirection: "row", alignItems: "center", gap: space.md, paddingTop: space.md, borderTopWidth: 2, borderTopColor: colors.line },
 });

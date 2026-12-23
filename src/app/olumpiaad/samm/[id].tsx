@@ -49,6 +49,12 @@ function Step({ track, step, index }: StepRef) {
           <AppText variant="label">{t.olympiad.step.when}</AppText>
           <AppText variant="body">{step.when}</AppText>
         </View>
+        <View style={{ gap: space.xs }}>
+          <AppText variant="label">{t.olympiad.step.needs}</AppText>
+          <AppText variant="body">
+            🎒 {t.olympiad.grade(step.grade)}: {step.needs}.
+          </AppText>
+        </View>
         {step.frequency ? <AppText variant="small">📊 {step.frequency}</AppText> : null}
       </Sticker>
 

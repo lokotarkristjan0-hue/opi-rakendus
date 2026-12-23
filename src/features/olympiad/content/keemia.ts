@@ -10,6 +10,8 @@ export const keemia: Track = {
     {
       id: "k-stohhiomeetria",
       level: 1,
+      grade: 9,
+      needs: "mool, molaarmass, gaasi molaarruumala, reaktsioonivõrrandid",
       emoji: "🧪",
       title: "Moolid ja segud",
       idea: "Teisenda kõik moolideks, kasuta reaktsioonivõrrandi suhteid ja teisenda tagasi. Segu korral võta tundmatuteks ainete moolide arvud ja kirjuta igast andmest üks võrrand.",
@@ -51,6 +53,8 @@ export const keemia: Track = {
     {
       id: "k-valem",
       level: 1,
+      grade: 9,
+      needs: "molaarmass, massiprotsent, mool",
       emoji: "🔎",
       title: "Valemi leidmine",
       idea: "Jaga elementide massiprotsendid aatommassidega, siis saad aatomite suhte. Kontrolli molaarmassiga. Tundmatu metalli leidmiseks arvuta molaarmass ja vaata perioodilisustabelit.",
@@ -92,6 +96,8 @@ export const keemia: Track = {
     {
       id: "k-redoks",
       level: 1,
+      grade: "gümn",
+      needs: "oksüdatsiooniaste (8. klass), mool (9. klass), molaarne kontsentratsioon (gümnaasium)",
       emoji: "🔁",
       title: "Redoks ja elektronbilanss",
       idea: "Leia, kelle oksüdatsiooniaste muutub. Loovutatud elektronide arv peab võrduma liidetud elektronide arvuga. Arvutustes võib sageli kogu võrrandi vahele jätta ja võrdsustada elektronide moolid.",
@@ -133,6 +139,8 @@ export const keemia: Track = {
     {
       id: "k-tasakaal",
       level: 2,
+      grade: "üle",
+      needs: "molaarne kontsentratsioon, happed ja alused, logaritm; tasakaalukonstant on koolist edasi",
       emoji: "🧫",
       title: "Happed, alused ja pH",
       idea: "pH = −lg[H⁺] ja [H⁺][OH⁻] = 10⁻¹⁴ (25 °C). Nõrga happe korral [H⁺] ≈ √(Kₐc). Puhverlahuses pH = pKₐ + lg([A⁻]/[HA]).",
@@ -174,6 +182,8 @@ export const keemia: Track = {
     {
       id: "k-termo",
       level: 2,
+      grade: "üle",
+      needs: "reaktsioonivõrrandid, ekso- ja endotermilised reaktsioonid; entalpia arvutused on koolist edasi",
       emoji: "🔥",
       title: "Termokeemia",
       idea: "Hessi seadus: reaktsiooni entalpia ei sõltu teest. Võrrandeid võib liita, lahutada ja korrutada koos nende ΔH-ga. Iseeneslikkuse määrab ΔG = ΔH − TΔS.",
@@ -215,6 +225,8 @@ export const keemia: Track = {
     {
       id: "k-kineetika",
       level: 2,
+      grade: "üle",
+      needs: "reaktsiooni kiirus, astmed ja logaritm; kiirusvõrrandid on koolist edasi",
       emoji: "⏱️",
       title: "Reaktsiooni kiirus",
       idea: "Kiirus v = k[A]ᵃ[B]ᵇ, kus astendajad leitakse katsest, mitte võrrandist. Esimest järku reaktsioonil on jääv poolestusaeg t½ = ln 2/k. Temperatuurisõltuvus: k = A e^(−Eₐ/RT).",
@@ -256,6 +268,8 @@ export const keemia: Track = {
     {
       id: "k-elektrokeemia",
       level: 3,
+      grade: "üle",
+      needs: "redoksreaktsioonid, elektrolüüsi põhimõte, elektrilaeng; potentsiaalid on koolist edasi",
       emoji: "🔋",
       title: "Elektrokeemia",
       idea: "Elemendi pinge E = E(katood) − E(anood). Seos energiaga ΔG = −nFE. Liita tohib ΔG väärtusi, mitte potentsiaale. Elektrolüüsil n(e⁻) = It/F, kus F = 96 500 C/mol.",
@@ -297,6 +311,8 @@ export const keemia: Track = {
     {
       id: "k-orgaanika",
       level: 3,
+      grade: "gümn",
+      needs: "süsivesinikud, alkoholid, eetrid, ketoonid ja isomeeria",
       emoji: "🧬",
       title: "Orgaanilised mõistatused",
       idea: "Küllastumatuse aste ütleb, mitu kordset sidet või tsüklit molekulis on: CₓHᵧO_z korral (2x + 2 − y)/2. Edasi kasuta iga katset kui vihjet: mis rühm sellise reaktsiooni annab ja kui sümmeetriline on molekul.",
@@ -338,6 +354,8 @@ export const keemia: Track = {
     {
       id: "k-lahustuvus",
       level: 4,
+      grade: "üle",
+      needs: "raja samm „Happed, alused ja pH”, tihedus",
       emoji: "💎",
       title: "Kristallid, lahustuvus ja kompleksid",
       idea: "Ühikrakust saab tiheduse: ρ = ZM/(N_A a³). Vähelahustuva soola korral on ioonide korrutis Kₛ. Kompleksi tekkimine tõmbab tasakaalu lahustumise poole: reaktsioonide liitmisel konstandid korrutatakse.",
@@ -379,6 +397,8 @@ export const keemia: Track = {
     {
       id: "k-spektrid",
       level: 4,
+      grade: "üle",
+      needs: "orgaaniliste ainete klassid, footoni energia",
       emoji: "🌈",
       title: "Spektrid ja kvantkeemia",
       idea: "Neeldumine järgib Beeri–Lamberti seadust A = εcl. Värvi annab elektroni üleminek energiatasemete vahel, mida konjugeeritud ahelas kirjeldab osake kastis: Eₙ = n²h²/(8mL²). ¹H-TMR spektris näitab signaali joonte arv naabervesinikke (n + 1 reegel).",

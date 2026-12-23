@@ -13,6 +13,8 @@ export const fyysika: Track = {
     {
       id: "f-dynaamika",
       level: 1,
+      grade: 10,
+      needs: "Newtoni seadused, energia jäävus, kesktõmbekiirendus",
       emoji: "🏗️",
       title: "Jõud, energia ja impulss",
       idea: "Joonista kõik jõud, vali teljed ja pane kirja Newtoni teine seadus. Kui küsitakse ainult kiirust, on energia jäävus sageli kiirem. Põrgetes ja välisjõudude puudumisel jääb alles impulss.",
@@ -57,6 +59,8 @@ export const fyysika: Track = {
     {
       id: "f-optika",
       level: 1,
+      grade: 11,
+      needs: "läätsed ja peegeldumine (8. klass), murdumisnäitaja (11. klass), siinus",
       emoji: "🔍",
       title: "Geomeetriline optika",
       idea: "Joonista kiired. Läätse keskpunkti läbiv kiir ei murdu ja peateljega paralleelne kiir läbib fookuse. Läätse valem on 1/a + 1/k = 1/f, murdumisseadus n₁ sin α = n₂ sin β. Kiire käik on pööratav.",
@@ -100,6 +104,8 @@ export const fyysika: Track = {
     {
       id: "f-ahelad",
       level: 1,
+      grade: 11,
+      needs: "Ohmi seadus (9. klass), elektromotoorjõud ja sisetakistus (11. klass)",
       emoji: "🔌",
       title: "Elektriahelad",
       idea: "Joonista skeem ümber, kuni see on lihtne. Sama potentsiaaliga punktid võib kokku ühendada, sest nende vahel voolu pole. Muidu aitavad Kirchhoffi seadused: sõlmes on voolude summa null, kontuuris pingete summa null.",
@@ -143,6 +149,8 @@ export const fyysika: Track = {
     {
       id: "f-kinemaatika",
       level: 1,
+      grade: 10,
+      needs: "ühtlane ja kiirenev liikumine, visatud keha, vektorid",
       emoji: "🚤",
       title: "Kinemaatika ja taustsüsteemid",
       idea: "Vali taustsüsteem, kus üks kehadest seisab. Siis muutub kahe keha ülesanne ühe keha ülesandeks. Ühtlaselt kiirenevas liikumises aitab ka see, et kaks vabalt langevat keha liiguvad teineteise suhtes ühtlaselt.",
@@ -188,6 +196,8 @@ export const fyysika: Track = {
     {
       id: "f-dimensioon",
       level: 2,
+      grade: 10,
+      needs: "mõõtühikud ja nende teisendamine, astmed",
       emoji: "📏",
       title: "Dimensioonid ja hinnangud",
       idea: "Vastuse ühik peab klappima. Kui otsitav suurus saab sõltuda ainult mõnest suurusest, määravad ühikud valemi kuju kordaja täpsusega. Nii saab leida, kuidas vastus muutub, ilma ülesannet lahendamata.",
@@ -229,6 +239,8 @@ export const fyysika: Track = {
     {
       id: "f-soojus",
       level: 2,
+      grade: 11,
+      needs: "soojushulk ja sulamine (9. klass), ideaalne gaas ja termodünaamika (11. klass)",
       emoji: "🌡️",
       title: "Soojus ja gaasid",
       idea: "Soojusbilanss: antud soojus = saadud soojus. Gaasi jaoks pV = nRT ja energia jäävus Q = ΔU + A, kus A on gaasi tehtud töö (pindala pV-graafiku all).",
@@ -271,6 +283,8 @@ export const fyysika: Track = {
     {
       id: "f-vonkumised",
       level: 2,
+      grade: 10,
+      needs: "võnkumised ja pendlid, energia jäävus, gravitatsioon",
       emoji: "〰️",
       title: "Võnkumised",
       idea: "Kui kõrvalekalde x korral on tagasiviiv jõud F = −kx, on võnkumine harmooniline ja ω = √(k/m). Üldisemalt: kirjuta energia kujul ½Mv² + ½Kx², siis ω = √(K/M).",
@@ -313,6 +327,8 @@ export const fyysika: Track = {
     {
       id: "f-poordliikumine",
       level: 3,
+      grade: "üle",
+      needs: "jõumoment, energia jäävus; inertsimoment tuleb ülikooli põhikursusest",
       emoji: "🎡",
       title: "Pöördliikumine",
       idea: "Pöörlemisel on massi asemel inertsimoment I ja jõu asemel jõumoment: M = Iε. Kineetiline energia on ½Iω². Libisemata veeremisel v = ωR. Silindril I = ½mR², keral 2/5 mR², vardal otsa suhtes ⅓mL².",
@@ -355,6 +371,8 @@ export const fyysika: Track = {
     {
       id: "f-elekter-magnet",
       level: 3,
+      grade: 11,
+      needs: "Coulombi seadus, magnetjõud, induktsioon; peegellaeng on juba koolist edasi",
       emoji: "⚡",
       title: "Elektri- ja magnetväli",
       idea: "Sümmeetria korral leia väli Gaussi seadusega. Juhi pinna mõju asenda peegellaenguga. Magnetväljas mõjub liikuvale laengule jõud qvB, mis on kiirusega risti ega tee tööd. Muutuv magnetvoog tekitab elektromotoorjõu ℰ = ΔΦ/Δt.",
@@ -398,6 +416,8 @@ export const fyysika: Track = {
     {
       id: "f-termo2",
       level: 4,
+      grade: "üle",
+      needs: "soojusõpetus ja logaritm (11. klass); kiirgusseadus ja entroopia arvutused tulevad ülikooli põhikursusest",
       emoji: "☀️",
       title: "Soojuskiirgus ja entroopia",
       idea: "Must keha kiirgab pinnaühikult võimsuse σT⁴. Püsiseisundis on neelatud ja kiiratud võimsus võrdsed. Pööratavas protsessis kogu entroopia ei muutu: suurima töö tingimus on ΔS = 0.",
@@ -439,6 +459,8 @@ export const fyysika: Track = {
     {
       id: "f-moodne",
       level: 4,
+      grade: "üle",
+      needs: "energia ja impulsi jäävus, footon ja aatom (12. klass); relativistlik dünaamika on ülikooli teema",
       emoji: "🛸",
       title: "Relatiivsus ja kvandid",
       idea: "Suurtel kiirustel kasuta tegurit γ = 1/√(1 − v²/c²) ja invarianti E² − (pc)² = (mc²)², mis on igas taustsüsteemis sama. Footoni energia on E = hc/λ, vesiniku energiatasemed Eₙ = −13,6 eV/n².",

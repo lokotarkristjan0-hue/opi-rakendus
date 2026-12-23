@@ -10,6 +10,8 @@ export const matemaatika: Track = {
     {
       id: "m-paarsus",
       level: 1,
+      grade: 7,
+      needs: "tehted täisarvudega",
       emoji: "☯️",
       title: "Paarsus",
       idea: "Jälgi ainult seda, kas arv on paaris või paaritu. Kahe paaritu arvu summa on paaris, seega paaris arv paarituid arve annab alati paarissumma. Sageli piisab sellest, et näidata: midagi ei saa juhtuda.",
@@ -55,6 +57,8 @@ export const matemaatika: Track = {
     {
       id: "m-dirichlet",
       level: 1,
+      grade: 7,
+      needs: "jagamine jäägiga, astmed",
       emoji: "🕊️",
       title: "Dirichlet’ printsiip",
       idea: "Kui kaste on n ja esemeid rohkem kui n, on mõnes kastis vähemalt kaks eset. Üldisemalt: kui esemeid on rohkem kui k · n, on mõnes kastis vähemalt k + 1. Kogu kunst on kastide valimises.",
@@ -99,6 +103,8 @@ export const matemaatika: Track = {
     {
       id: "m-induktsioon",
       level: 1,
+      grade: 9,
+      needs: "astmed, tähtavaldised ja sulgude avamine",
       emoji: "🪜",
       title: "Mustrid ja induktsioon",
       idea: "Proovi läbi väikesed juhud, sõnasta muster ja tõesta see. Induktsioon on nagu redel: näita, et saad esimesele pulgale (baas) ja et igalt pulgalt saab järgmisele (samm).",
@@ -145,6 +151,8 @@ export const matemaatika: Track = {
     {
       id: "m-jaguvus",
       level: 2,
+      grade: 9,
+      needs: "astmed, tegurdamine, jagamine jäägiga",
       emoji: "🔢",
       title: "Jaguvus ja jäägid",
       idea: "Lõpmata paljude arvude asemel vaata lõplikku hulka jääke. Kirjutame a ≡ b (mod m), kui a ja b annavad m-iga jagades sama jäägi. Kongruentse võib liita, lahutada, korrutada ja astendada.",
@@ -187,6 +195,8 @@ export const matemaatika: Track = {
     {
       id: "m-loendamine",
       level: 2,
+      grade: 11,
+      needs: "kombinatoorika algus: permutatsioonid ja kombinatsioonid",
       emoji: "🧮",
       title: "Nutikas loendamine",
       idea: "Loe sama asja kahel viisil või leia üksühene vastavus lihtsamalt loetava hulgaga. n esemest k valimise viise on C(n, k) = n! / (k!(n − k)!).",
@@ -230,6 +240,8 @@ export const matemaatika: Track = {
     {
       id: "m-invariant",
       level: 2,
+      grade: 7,
+      needs: "jagamine jäägiga, pindala",
       emoji: "🎨",
       title: "Invariandid ja värvimine",
       idea: "Leia suurus, mida lubatud käigud ei muuda (invariant). Kui alguses ja lõpus on see erinev, pole lõppseis saavutatav. Värvimine on geomeetriline viis invariandi leidmiseks.",
@@ -275,6 +287,8 @@ export const matemaatika: Track = {
     {
       id: "m-vorratused",
       level: 2,
+      grade: 10,
+      needs: "võrratused, ruutjuur, tähtavaldised",
       emoji: "⚖️",
       title: "Võrratused",
       idea: "Alus on x² ≥ 0. Sellest tuleneb aritmeetilise ja geomeetrilise keskmise võrratus: (a + b)/2 ≥ √(ab), kui a, b ≥ 0. Võrdus kehtib ainult siis, kui a = b.",
@@ -319,6 +333,8 @@ export const matemaatika: Track = {
     {
       id: "m-geomeetria",
       level: 3,
+      grade: 10,
+      needs: "sarnasus, piirdenurk, kolmnurga pindala siinuse kaudu",
       emoji: "⭕",
       title: "Ringjoon ja sarnasus",
       idea: "Võrdsed piirdenurgad annavad sarnased kolmnurgad, sarnased kolmnurgad annavad lõikude suhted. Punkti aste: kui punkti P läbiv sirge lõikab ringjoont punktides A ja B, on PA · PB kõigi sirgete korral sama ja võrdub puutujalõigu ruuduga.",
@@ -362,6 +378,8 @@ export const matemaatika: Track = {
     {
       id: "m-polynoomid",
       level: 3,
+      grade: 10,
+      needs: "ruutvõrrand, tegurdamine, astmed",
       emoji: "🌱",
       title: "Polünoomid ja nende juured",
       idea: "Kui P(a) = 0, siis P(x) jagub (x − a)-ga. Vieta valemid seovad juured kordajatega. Täisarvuliste kordajate korral jagub P(a) − P(b) alati (a − b)-ga.",
@@ -403,6 +421,8 @@ export const matemaatika: Track = {
     {
       id: "m-funktsionaal",
       level: 3,
+      grade: 11,
+      needs: "funktsiooni mõiste, võrrandisüsteemid",
       emoji: "🧩",
       title: "Funktsionaalvõrrandid",
       idea: "Pane muutujate asemele nutikaid väärtusi: 0, 1, x = y, x ja 1 − x. Igast asendusest saad uue teabekillu. Lõpus kontrolli alati, kas leitud funktsioon tõesti sobib.",
@@ -444,6 +464,8 @@ export const matemaatika: Track = {
     {
       id: "m-arvuteooria2",
       level: 4,
+      grade: "üle",
+      needs: "raja samm „Jaguvus ja jäägid” ning tõestamine vastuväiteliselt",
       emoji: "🔐",
       title: "Järgud ja Fermat’ väike teoreem",
       idea: "Kui p on algarv ja a ei jagu p-ga, siis aᵖ⁻¹ ≡ 1 (mod p). Vähim d, mille korral aᵈ ≡ 1, on a järk, ja see jagab iga astendajat n, mille korral aⁿ ≡ 1. Astendaja tõstmise lemma (LTE): kui paaritu algarv p jagab arvu a − b, aga ei jaga a-d ega b-d, siis vₚ(aⁿ − bⁿ) = vₚ(a − b) + vₚ(n), kus vₚ on algteguri p aste.",
@@ -489,6 +511,8 @@ export const matemaatika: Track = {
     {
       id: "m-inversioon",
       level: 4,
+      grade: "üle",
+      needs: "raja samm „Ringjoon ja sarnasus”",
       emoji: "🌀",
       title: "Radikaaltelg ja inversioon",
       idea: "Punktid, millel on kahe ringjoone suhtes sama aste, moodustavad sirge ehk radikaaltelje. Inversioon keskpunktiga O ja raadiusega R viib punkti P samale kiirele punkti P′, kus OP · OP′ = R². Ringjooned lähevad ringjoonteks või sirgeteks.",
