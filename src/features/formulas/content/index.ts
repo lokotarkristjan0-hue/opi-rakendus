@@ -36,8 +36,8 @@ export const sheets: Record<SheetId, Sheet> = {
     id: "keemia",
     sections: chemistry,
     sources: [
-      { title: "Baasoskused keemiaolümpiaadiks", note: "Tartu Ülikooli teaduskool", url: "https://teaduskool.ut.ee/sites/default/files/2025-09/TK_EKO_Baasoskused_uuendatud_2025.pdf" },
-      { title: "Keemiaolümpiaadiks ettevalmistav materjal", note: "Tartu Ülikooli teaduskool", url: "https://teaduskool.ut.ee/sites/default/files/2025-09/TK_EKO_Keemiaol%C3%BCmpiaadiks_ettevalmistav_materjal_2025.pdf" },
+      { title: "Baasoskused keemiaolümpiaadiks", note: "Tartu Ülikooli teaduskool", url: "https://teaduskool.ut.ee/sites/default/files/2025-09/TK_EKO_Baasoskused_uuendatud_2025.pdf", olympiad: true },
+      { title: "Keemiaolümpiaadiks ettevalmistav materjal", note: "Tartu Ülikooli teaduskool", url: "https://teaduskool.ut.ee/sites/default/files/2025-09/TK_EKO_Keemiaol%C3%BCmpiaadiks_ettevalmistav_materjal_2025.pdf", olympiad: true },
       { title: "OpenStax Chemistry 2e", note: "inglise keeles, vaba õpik", url: "https://openstax.org/books/chemistry-2e/pages/5-key-equations" },
     ],
   },
@@ -55,7 +55,6 @@ for (const sheet of SHEET_IDS) {
 }
 
 export const findFormula = (id: string) => byId.get(id);
-export const formulaCount = (sheet: SheetId) => sheets[sheet].sections.reduce((n, s) => n + s.formulas.length, 0);
 export const isSheetId = (x: unknown): x is SheetId => SHEET_IDS.includes(x as SheetId);
 
 // Kas õpilase aine nimi vastab mõnele valemilehele, nt „Kõrgem matemaatika" või „Füüsika 11. klass".

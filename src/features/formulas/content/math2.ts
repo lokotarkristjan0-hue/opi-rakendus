@@ -65,7 +65,7 @@ export const math2 = [
       d: [["Otsi rida kujul $f(x)=c_0+c_1(x-a)+c_2(x-a)^2+\\dots$ ja diferentseeri $n$ korda."], ["Pane $x=a$, alles jääb üks liige.", r`f^{(n)}(a)=n!\,c_n`]],
     }),
     f("tuntud", 2, "Tuntud arendused", r`\begin{aligned}e^x&=1+x+\tfrac{x^2}{2!}+\tfrac{x^3}{3!}+\dots\\ \sin x&=x-\tfrac{x^3}{3!}+\tfrac{x^5}{5!}-\dots\\ \cos x&=1-\tfrac{x^2}{2!}+\tfrac{x^4}{4!}-\dots\\ \ln(1+x)&=x-\tfrac{x^2}2+\tfrac{x^3}3-\dots\end{aligned}`, r`Esimesed kolm iga $x$ korral, logaritm kui $-1<x\le1$`, "Väikeste suuruste lähendused, arvulised hinnangud."),
-    f("binrida", 2, "Väikese suuruse lähendus", r`(1+x)^\alpha\approx1+\alpha x,\qquad|x|\ll1`, r`$\alpha$ – suvaline reaalarv. Järgmine liige on $\frac{\alpha(\alpha-1)}2x^2$`, "Füüsikaolümpiaadi kõige kasulikum lähendus: väikesed parandid.", {
+    f("binrida", 2, "Väikese suuruse lähendus", r`(1+x)^\alpha\approx1+\alpha x,\qquad|x|\ll1`, r`$\alpha$ – suvaline reaalarv. Järgmine liige on $\frac{\alpha(\alpha-1)}2x^2$`, "Füüsikas väga kasulik lähendus: väikesed parandid.", {
       c: { q: "Arvuta lähendusega (1 + x)^α ≈ 1 + αx avaldise (1 + 0,0{a})^{n} väärtus.", v: { a: [1, 4, 1], n: [2, 6, 1] }, f: (v) => 1 + (v.n * v.a) / 100, u: "" },
     }),
     f("jaak", 3, "Lagrange'i jääkliige", r`R_n(x)=\frac{f^{(n+1)}(\xi)}{(n+1)!}(x-a)^{n+1}`, r`$\xi$ asub $a$ ja $x$ vahel`, "Kui täpne on Taylori lähendus."),
@@ -153,7 +153,7 @@ export const math2 = [
       c: { q: "Leia kompleksarvu {a} + {b}i moodul.", v: { a: [2, 12, 1], b: [2, 12, 1] }, f: (v) => Math.hypot(v.a, v.b), u: "" },
     }),
     f("moivre", 2, "Moivre'i valem", r`(\cos\varphi+i\sin\varphi)^n=\cos n\varphi+i\sin n\varphi`, r`$n$ – täisarv`, "Kompleksarvu astmed, sin nφ ja cos nφ avaldised."),
-    f("juured", 2, "Kompleksarvu juured", r`\sqrt[n]z=\sqrt[n]{|z|}\left(\cos\frac{\varphi+2\pi k}n+i\sin\frac{\varphi+2\pi k}n\right)`, r`$k=0,1,\dots,n-1$ – kokku $n$ erinevat juurt`, "Võrrand zⁿ = a, korrapärased hulknurgad, ühikujuured olümpiaadil."),
+    f("juured", 2, "Kompleksarvu juured", r`\sqrt[n]z=\sqrt[n]{|z|}\left(\cos\frac{\varphi+2\pi k}n+i\sin\frac{\varphi+2\pi k}n\right)`, r`$k=0,1,\dots,n-1$ – kokku $n$ erinevat juurt`, "Võrrand zⁿ = a, korrapärased hulknurgad, ühikujuured."),
     f("cr", 3, "Cauchy–Riemanni tingimused", r`\frac{\partial u}{\partial x}=\frac{\partial v}{\partial y},\qquad\frac{\partial u}{\partial y}=-\frac{\partial v}{\partial x}`, r`$f(z)=u(x,y)+iv(x,y)$ on analüütiline`, "Kontroll, kas kompleksne funktsioon on diferentseeruv; tasandilised väljad."),
     f("cauchy", 3, "Cauchy integraalvalem", r`f^{(n)}(a)=\frac{n!}{2\pi i}\oint_\gamma\frac{f(z)}{(z-a)^{n+1}}\,dz`, r`$f$ on analüütiline kontuuri $\gamma$ sees ja peal, $a$ asub sees`, "Kontuurintegraalid, analüütiliste funktsioonide omadused."),
     f("residuum", 3, "Resiidide teoreem", r`\oint_\gamma f(z)\,dz=2\pi i\sum_k\operatorname{Res}(f,a_k)`, r`$a_k$ – isoleeritud iseärasused kontuuri sees. Lihtsa pooluse korral $\operatorname{Res}=\lim_{z\to a}(z-a)f(z)$`, "Raskete reaalsete integraalide arvutamine, pöörd-Laplace'i teisendus."),
