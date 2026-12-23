@@ -2,11 +2,11 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { router, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
-import { StyleSheet, View } from "react-native";
+import { Linking, Pressable, StyleSheet, View } from "react-native";
 
 import { levelColors } from "@/components/olympiad/levelColors";
 import { AppText, Button, EmptyState, Screen, Sticker } from "@/components/ui";
-import { findStep, type StepRef } from "@/features/olympiad/content";
+import { findStep, roundsFor, type StepRef } from "@/features/olympiad/content";
 import { useOlympiad, type Attempt } from "@/features/olympiad/progress";
 import { t } from "@/i18n";
 import { colors, space } from "@/theme";
@@ -36,6 +36,7 @@ function Step({ track, step, index }: StepRef) {
   const attempts = useOlympiad((s) => s.attempts);
   const [showExample, setShowExample] = useState(false);
   const color = levelColors[step.level];
+  const rounds = roundsFor(step.id);
   const next = track.steps[index + 1];
 
   return (
@@ -89,6 +90,24 @@ function Step({ track, step, index }: StepRef) {
         );
       })}
 
+      {rounds.length > 0 ? (
+        <Sticker style={{ gap: space.md }}>
+          <View style={{ gap: 2 }}>
+            <AppText variant="heading">{t.olympiad.step.rounds}</AppText>
+            <AppText variant="small">{t.olympiad.step.roundsHint}</AppText>
+          </View>
+          {rounds.map((r) => (
+            <Pressable key={r.url} accessibilityRole="link" onPress={() => Linking.openURL(r.url)} style={styles.round}>
+              <View style={{ flex: 1 }}>
+                <AppText variant="bodyBold">{r.round}</AppText>
+                <AppText variant="small">{r.which}</AppText>
+              </View>
+              <Ionicons name="open-outline" size={18} color={colors.inkSoft} />
+            </Pressable>
+          ))}
+        </Sticker>
+      ) : null}
+
       {next ? (
         <Button
           kind="secondary"
@@ -103,4 +122,5 @@ function Step({ track, step, index }: StepRef) {
 
 const styles = StyleSheet.create({
   problem: { flexDirection: "row", alignItems: "center", gap: space.md },
+  round: { flexDirection: "row", alignItems: "center", gap: space.md, paddingTop: space.md, borderTopWidth: 2, borderTopColor: colors.line },
 });

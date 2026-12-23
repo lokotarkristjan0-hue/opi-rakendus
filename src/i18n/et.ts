@@ -119,16 +119,22 @@ export const et = {
   olympiad: {
     title: "Olümpiaad",
     eyebrow: "Arengurada",
-    intro: "Alusta kõige sagedasematest võtetest ja liigu samm-sammult eriteemadeni. Lahenda ise, siis võrdle oma lahendust.",
+    intro: "Alusta lihtsast ja liigu samm-sammult eriteemadeni. Lahenda ise, siis võrdle oma lahendust.",
     solvedOf: (done: number, total: number) => `${done} / ${total} ülesannet lahendatud`,
     continue: "Jätka siit",
     start: "Alusta siit",
     trackDone: "Rada läbitud! 🏆",
     levels: {
+      0: { title: "Algus", text: "Kui sa pole varem olümpiaadil käinud" },
       1: { title: "Alus", text: "Sagedasemad võtted" },
       2: { title: "Edasijõudnu", text: "Laiem tööriistakast" },
       3: { title: "Tugev", text: "Võtete ühendamine" },
       4: { title: "Tipp", text: "Keerukad eriteemad" },
+    },
+    newcomer: {
+      title: "Esimest korda olümpiaadil? 👋",
+      text: "Etapis „Algus” piisab põhikooli teadmistest. Olümpiaadil on enamasti kolm vooru: koolivoor, piirkonnavoor ja lõppvoor. Punkte saab ka poolelijäänud lahenduse eest, seega kirjuta alati oma mõtted üles.",
+      skip: "Olen juba käinud, alusta 1. etapist",
     },
     grade: (g: number | "gümn" | "üle") =>
       g === "üle" ? "Koolist edasi" : g === "gümn" ? "Gümnaasium" : `${g}. klass`,
@@ -142,6 +148,8 @@ export const et = {
       example: "Lühike näide",
       showExample: "Näita näite lahendust",
       problems: "Ülesanded",
+      rounds: "Proovi päris vooru ülesannet",
+      roundsHint: "Need varasemate aastate ülesanded kasutavad sama teemat. Leht avaneb olümpiaadi korraldaja juures.",
       next: "Järgmine samm",
       notFound: "Sammu ei leitud",
     },

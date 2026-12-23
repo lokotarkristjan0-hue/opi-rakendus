@@ -439,6 +439,7 @@ export const keemia: Track = {
     },
   ],
   resources: [
+    { title: "Piirkonnavoorude arhiiv", by: "Eesti keemiaolümpiaad", url: "https://www.eko.ut.ee/eko/pv/", note: "Ülesanded 8.–12. klassile aastate kaupa, eesti ja vene keeles." },
     { title: "Eesti keemiaolümpiaadi ülesanded ja lahendused", by: "Eesti keemiaolümpiaad", url: "https://www.eko.ut.ee/", note: "Varasemate aastate ülesanded kõigist voorudest." },
     { title: "Keemia õppematerjalid", by: "Tartu Ülikooli teaduskool", url: "https://teaduskool.ut.ee/et/keemia-oppematerjalid", note: "Olümpiaadiks valmistumise materjalid eesti keeles." },
     { title: "Harjutusülesanded 11.–12. klassile", by: "Tartu Ülikooli teaduskool", url: "https://teaduskool.ut.ee/sites/default/files/teaduskool/olympiaad/eesti/eko_2017_18_pv_11.-12.kl_harjutusylesanded.pdf", note: "Orgaanika, termokeemia ja füüsikaline keemia." },
