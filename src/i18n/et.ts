@@ -373,6 +373,30 @@ export const et = {
     recall: (pct: number) => `${pct}% meeles`,
     newBadge: "uus",
   },
+  facts: {
+    title: "Minu faktid",
+    eyebrow: "Kõik sinu kaardid",
+    open: "Minu faktid",
+    openHint: "Vaata kõiki fakte ja laadi need PDF-ina alla",
+    subjectLink: "Selle aine faktid ja PDF",
+    search: "Otsi fakti…",
+    allSubjects: "Kõik ained",
+    allKinds: "Kõik liigid",
+    count: (n: number) => (n === 1 ? "1 fakt" : `${n} fakti`),
+    empty: "Fakte veel pole",
+    emptyText: "Lisa teema alla faktikaarte, siis näed neid siin.",
+    noMatch: "Midagi ei leitud",
+    noMatchText: "Proovi teist otsingut või filtrit.",
+    hideAnswers: "Peida vastused PDF-is",
+    download: "Laadi alla PDF",
+    downloading: "Teen PDF-i…",
+    webHint: "Avaneb printimise aken: vali seal „Salvesta PDF-ina“.",
+    error: "PDF-i tegemine ebaõnnestus. Proovi uuesti.",
+    pdfTitle: "Minu faktid",
+    pdfMeta: (date: string, n: number) => `${date} · ${n === 1 ? "1 fakt" : `${n} fakti`}`,
+    pdfNoAnswers: "vastused peidetud – kirjuta ise",
+    fileName: "minu-faktid",
+  },
   materials: {
     title: "Failid",
     hint: "Lisa tunnitöö pilt, konspekt või ülesannete leht (pilt, PDF või tekst, kuni 10 MB). Failid on privaatsed.",
@@ -477,6 +501,7 @@ export const et = {
     empty: "Töid pole lisatud",
     emptyText: "Lisa kontrolltöö kuupäev, et näha countdowni ja oma valmisolekut.",
     readinessNow: "Kui teeksid töö praegu",
+    readinessByCheck: "Kiirtesti põhjal saaksid praegu",
     readinessAtExam: "Töö päeval, kui enam ei korda",
     readinessNoCards: "Lisa selle töö teemadele kaarte, siis näed prognoosi.",
     estimate: "See on hinnang sinu kordamise põhjal, mitte garantii.",
@@ -489,6 +514,40 @@ export const et = {
     countdownMinutes: "min",
     past: "Toimunud",
     cardsInExam: (n: number) => (n === 1 ? "1 kaart" : `${n} kaarti`),
+    checkButton: "Kontrolli, kui valmis oled",
+    lastCheck: (date: string, percent: number, grade: number) => `Viimane kiirtest ${date}: ~${percent}% (hinne ${grade})`,
+  },
+  check: {
+    title: "Kui valmis ma olen?",
+    intro: (n: number) =>
+      `Küsin sult ${n === 1 ? "1 küsimuse" : `${n} küsimust`} selle töö teemadest (umbes ${Math.max(1, Math.round(n / 4))} min). Vasta enne mõttes, siis vaata vastust ja ütle ausalt, kas teadsid.`,
+    introNote: "Tulemuse põhjal näed, mitu protsenti saaksid, kui töö oleks praegu.",
+    start: "Alusta",
+    noCards: "Selle töö teemadel pole veel kaarte",
+    noCardsText: "Lisa teemadele fakte või mõisteid, siis saan sind testida.",
+    notFound: "Tööd ei leitud",
+    showAnswer: "Näita vastust",
+    tip: "Meenuta vastus enne ise.",
+    no: "Ei teadnud",
+    partly: "Osaliselt",
+    yes: "Teadsin",
+    resultEyebrow: "Arvatav tulemus",
+    resultTitle: (percent: number) => `Kui töö oleks praegu, saaksid umbes ${percent}%`,
+    grade: (g: number) => `Arvatav hinne: ${g}`,
+    known: (k: number, n: number) => `Testis teadsid ${k} / ${n}`,
+    verdict: (percent: number) =>
+      percent >= 90
+        ? "Oled väga hästi valmis! Korda edasi tavapäraselt."
+        : percent >= 75
+          ? "Hea seis. Korda allolevaid kaarte ja oled kindlalt valmis."
+          : percent >= 50
+            ? "Põhiasjad on olemas, aga mõned teemad vajavad kordamist."
+            : "Praegu oleks raske. Alusta allolevatest kaartidest – iga päev natuke.",
+    weakTitle: "Neid tasub korrata",
+    estimate: "See on hinnang, mitte garantii. Testi küsimused läksid ka sinu kordamisse kirja.",
+    retry: "Tee uuesti",
+    done: "Valmis",
+    close: "Sulge",
   },
 };
 
