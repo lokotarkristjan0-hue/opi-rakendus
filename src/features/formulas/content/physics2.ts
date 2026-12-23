@@ -21,7 +21,7 @@ export const physics2 = [
     }),
     f("energiat", 2, "Elektrivälja energiatihedus", r`w=\frac{\varepsilon\varepsilon_0E^2}2`, r`$w$ – energia ruumalaühikus`, "Välja energia, lainete intensiivsus."),
     f("dipool", 3, "Elektriline dipool", r`\vec p=q\vec l,\qquad\vec M=\vec p\times\vec E,\qquad W=-\vec p\cdot\vec E,\qquad\varphi=\frac{k\,\vec p\cdot\hat r}{r^2}`, r`$\vec p$ – dipoolmoment, $\hat r$ – ühikvektor vaatluspunkti suunas`, "Vee molekul, mikrolaineahi, antennid. Dipooli väli kahaneb kui 1/r³."),
-    f("peegel", 3, "Peegellaengu meetod", r`F=\frac{kq^2}{(2d)^2}`, r`Laeng $q$ kaugusel $d$ maandatud juhtivast tasandist; juht asendatakse laenguga $-q$ peegelpunktis`, "Laeng metallpinna lähedal, olümpiaadi klassika."),
+    f("peegel", 3, "Peegellaengu meetod", r`F=\frac{kq^2}{(2d)^2}`, r`Laeng $q$ kaugusel $d$ maandatud juhtivast tasandist; juht asendatakse laenguga $-q$ peegelpunktis`, "Laeng metallpinna lähedal."),
   ]),
 
   section("fys", "vool", "Alalisvool", [
@@ -197,7 +197,7 @@ export const physics2 = [
   ]),
 
   section("fys", "moot", "Mõõtmine ja määramatus", [
-    f("levik", 2, "Määramatuse levik", r`\Delta y=\sqrt{\sum_i\left(\frac{\partial y}{\partial x_i}\Delta x_i\right)^2}`, r`$\Delta x_i$ – mõõdetud suuruste (sõltumatud) määramatused`, "Laboritööd, katseülesanded olümpiaadil.", {
+    f("levik", 2, "Määramatuse levik", r`\Delta y=\sqrt{\sum_i\left(\frac{\partial y}{\partial x_i}\Delta x_i\right)^2}`, r`$\Delta x_i$ – mõõdetud suuruste (sõltumatud) määramatused`, "Laboritööd ja katseülesanded.", {
       d: [["Väike muutus avaldub täisdiferentsiaaliga.", r`dy=\sum\frac{\partial y}{\partial x_i}dx_i`], ["Sõltumatute vigade ristliikmed on keskmiselt nullid, liituvad ruudud."]],
     }),
     f("suhtl", 2, "Suhteline määramatus astmete korral", r`y=\frac{a^mb^n}{c^k}\;\Rightarrow\;\frac{\Delta y}y=\sqrt{\left(m\frac{\Delta a}a\right)^2+\left(n\frac{\Delta b}b\right)^2+\left(k\frac{\Delta c}c\right)^2}`, r`Lihtsam ülemine hinnang on liikmete summa ilma juureta`, "Kiire hinnang korrutistele ja jagatistele.", {

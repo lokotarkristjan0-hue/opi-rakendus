@@ -86,7 +86,7 @@ export const math1 = [
       d: [["Summeeri samasus $(k+1)^3-k^3=3k^2+3k+1$, vasak pool teleskoobib.", r`(n+1)^3-1=3\sum k^2+3\cdot\frac{n(n+1)}{2}+n`], ["Avalda $\\sum k^2$ ja tegurda.", r`\sum k^2=\frac{n(n+1)(2n+1)}{6}`]],
       c: { q: "Leia summa 1² + 2² + … + {n}².", v: { n: [8, 40, 1] }, f: (v) => (v.n * (v.n + 1) * (2 * v.n + 1)) / 6, u: "" },
     }),
-    f("kuupidesumma", 2, "Kuupide summa", r`\sum_{k=1}^{n}k^3=\left(\frac{n(n+1)}{2}\right)^2`, r`$n$ – naturaalarv`, "Ilus fakt olümpiaadiks: kuupide summa on arvude summa ruut."),
+    f("kuupidesumma", 2, "Kuupide summa", r`\sum_{k=1}^{n}k^3=\left(\frac{n(n+1)}{2}\right)^2`, r`$n$ – naturaalarv`, "Ilus fakt: kuupide summa on arvude summa ruut."),
     f("teleskoop", 2, "Teleskoopsumma", r`\sum_{k=1}^{n}\frac{1}{k(k+1)}=1-\frac{1}{n+1}`, r`Idee: $\frac{1}{k(k+1)}=\frac1k-\frac1{k+1}$`, "Kui liikme saab kirjutada kahe naabri vahena, jäävad alles ainult otsad.", {
       d: [["Lahuta liige osamurdudeks.", r`\frac1{k(k+1)}=\frac1k-\frac1{k+1}`], ["Kirjuta summa välja, naabrid taanduvad.", r`\left(1-\tfrac12\right)+\left(\tfrac12-\tfrac13\right)+\dots+\left(\tfrac1n-\tfrac1{n+1}\right)`]],
     }),
@@ -148,7 +148,7 @@ export const math1 = [
       c: { q: "Kolmnurga küljed on {a} cm, {b} cm ja {c} cm. Leia pindala.", v: { a: [7, 10, 1], b: [7, 10, 1], c: [4, 12, 1] }, f: (v) => { const p = (v.a + v.b + v.c) / 2; return Math.sqrt(p * (p - v.a) * (p - v.b) * (p - v.c)); }, u: "cm²" },
     }),
     f("mediaan", 2, "Mediaani pikkus", r`m_a^2=\frac{2b^2+2c^2-a^2}{4}`, r`$m_a$ – küljele $a$ tõmmatud mediaan`, "Mediaaniga ülesanded; tuleb rööpküliku samasusest või Stewarti teoreemist."),
-    f("poolitaja", 1, "Nurgapoolitaja omadus", r`\frac{BD}{DC}=\frac{AB}{AC}`, r`$AD$ – tipu $A$ nurgapoolitaja, $D$ asub küljel $BC$`, "Külje jaotuse leidmine, sagedane samm olümpiaadigeomeetrias.", {
+    f("poolitaja", 1, "Nurgapoolitaja omadus", r`\frac{BD}{DC}=\frac{AB}{AC}`, r`$AD$ – tipu $A$ nurgapoolitaja, $D$ asub küljel $BC$`, "Külje jaotuse leidmine, sagedane samm geomeetriaülesannetes.", {
       d: [["Võrdle kolmnurkade $ABD$ ja $ACD$ pindalasid. Neil on sama kõrgus tipust $A$.", r`\frac{S_{ABD}}{S_{ACD}}=\frac{BD}{DC}`], ["Samas on nurk tipus $A$ mõlemal võrdne.", r`\frac{S_{ABD}}{S_{ACD}}=\frac{AB\cdot AD\sin\frac\alpha2}{AC\cdot AD\sin\frac\alpha2}=\frac{AB}{AC}`]],
     }),
     f("stewart", 2, "Stewarti teoreem", r`b^2m+c^2n=a(d^2+mn)`, r`Lõik $AD=d$ jagab külje $a$ osadeks $BD=m$, $DC=n$; $c=AB$, $b=AC$`, "Suvalise tipust tõmmatud lõigu pikkus.", {
@@ -187,7 +187,7 @@ export const math1 = [
       c: { q: "Kera raadius on {r} cm. Leia ruumala.", v: { r: [1, 10, 0.5] }, f: (v) => (4 / 3) * Math.PI * v.r ** 3, u: "cm³" },
     }),
     f("tyvi", 1, "Tüvipüramiid ja tüvikoonus", r`V=\frac h3\left(S_1+\sqrt{S_1S_2}+S_2\right)`, r`$S_1,S_2$ – põhjade pindalad, $h$ – kõrgus. Koonusel $V=\frac{\pi h}{3}(R^2+Rr+r^2)$`, "Ämber, lambivari, lõigatud püramiid."),
-    f("eulerp", 2, "Euleri hulktahuka valem", r`V-E+F=2`, r`$V$ – tippude, $E$ – servade, $F$ – tahkude arv (kumer hulktahukas või tasandiline sidus graaf)`, "Hulktahukad, graafiteooria, olümpiaadi tõestusülesanded."),
+    f("eulerp", 2, "Euleri hulktahuka valem", r`V-E+F=2`, r`$V$ – tippude, $E$ – servade, $F$ – tahkude arv (kumer hulktahukas või tasandiline sidus graaf)`, "Hulktahukad, graafiteooria, tõestusülesanded."),
     f("pappus", 3, "Pappuse–Guldini teoreemid", r`V=2\pi\bar y\,S,\qquad S_{\text{pind}}=2\pi\bar y\,L`, r`$\bar y$ – kujundi (joone) raskuskeskme kaugus pöörlemisteljest, $S$ – pindala, $L$ – joone pikkus`, "Pöördkehad ilma integraalita, nt toor: V = 2π²Rr². Saab ka vastupidi raskuskeskme leida."),
   ]),
 
@@ -242,7 +242,7 @@ export const math1 = [
     f("ootus", 1, "Keskväärtus ja dispersioon", r`EX=\sum x_ip_i,\qquad DX=E(X-EX)^2=E(X^2)-(EX)^2`, r`$p_i$ – väärtuse $x_i$ tõenäosus; standardhälve $\sigma=\sqrt{DX}$. Pideval jaotusel on summa asemel integraal`, "Mängu kasulikkus, risk, mõõtmistulemuste hajuvus.", {
       d: [["Ava sulud, tähistades $\\mu=EX$.", r`E(X^2-2\mu X+\mu^2)`], ["Keskväärtus on lineaarne.", r`E(X^2)-2\mu^2+\mu^2=E(X^2)-\mu^2`]],
     }),
-    f("lineaarne", 2, "Keskväärtuse lineaarsus", r`E(aX+bY)=a\,EX+b\,EY,\qquad D(aX)=a^2DX`, r`Esimene kehtib ka sõltuvatel suurustel; $D(X+Y)=DX+DY$ ainult mittekorreleeruvatel`, "Võimas olümpiaadivõte: jaga suurus indikaatorite summaks ja liida keskväärtused."),
+    f("lineaarne", 2, "Keskväärtuse lineaarsus", r`E(aX+bY)=a\,EX+b\,EY,\qquad D(aX)=a^2DX`, r`Esimene kehtib ka sõltuvatel suurustel; $D(X+Y)=DX+DY$ ainult mittekorreleeruvatel`, "Võimas võte: jaga suurus indikaatorite summaks ja liida keskväärtused."),
     f("geomjaotus", 2, "Geomeetriline jaotus", r`P(X=k)=(1-p)^{k-1}p,\qquad EX=\frac1p`, r`$X$ – mitmes katse on esimene õnnestunu`, "Mitu katset kulub keskmiselt esimese õnnestumiseni: kuue saamiseks 6 viset."),
     f("poisson", 3, "Poissoni jaotus", r`P(X=k)=\frac{\lambda^k}{k!}e^{-\lambda},\qquad EX=DX=\lambda`, r`$\lambda$ – sündmuste keskmine arv ajavahemikus`, "Haruldased sündmused: radioaktiivsed lagunemised, kõned kõnekeskusesse.", {
       d: [["Võta binoomjaotus, kus $p=\\lambda/n$ ja $n\\to\\infty$.", r`\binom nk\frac{\lambda^k}{n^k}\left(1-\frac\lambda n\right)^{n-k}`], ["Esimene tegur läheneb $\\frac{1}{k!}$-le ja viimane $e^{-\\lambda}$-le.", r`\frac{\lambda^k}{k!}e^{-\lambda}`]],
