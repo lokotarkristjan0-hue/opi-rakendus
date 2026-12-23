@@ -3,6 +3,7 @@ import type { Session } from "@supabase/supabase-js";
 import { useEffect, useState } from "react";
 
 import { useStore } from "@/data/store";
+import { leaveFormulas } from "@/features/formulas/sync";
 import { finishOlympiadSync } from "@/features/olympiad/cloud";
 import { supabase } from "@/lib/supabase";
 
@@ -42,6 +43,7 @@ export async function signUp(email: string, password: string) {
 }
 
 export async function signOut() {
+  await leaveFormulas();
   await finishOlympiadSync();
   await supabase?.auth.signOut();
   // Seadmesse ei jää eelmise kasutaja andmeid.

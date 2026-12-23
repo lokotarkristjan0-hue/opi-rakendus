@@ -9,6 +9,7 @@ import { BricolageGrotesque_800ExtraBold } from "@expo-google-fonts/bricolage-gr
 import { PlusJakartaSans_500Medium } from "@expo-google-fonts/plus-jakarta-sans/500Medium";
 import { PlusJakartaSans_700Bold } from "@expo-google-fonts/plus-jakarta-sans/700Bold";
 import { useSession } from "@/features/auth/session";
+import { startFormulas, stopFormulas } from "@/features/formulas/sync";
 import { startOlympiadSync, stopOlympiadSync } from "@/features/olympiad/cloud";
 import { startSync, stopSync } from "@/features/sync/sync";
 import { cloudEnabled } from "@/lib/supabase";
@@ -39,6 +40,13 @@ export default function RootLayout() {
     }
   }, [userId, loading]);
 
+  // Valemilehtede andmed (oma mõtted, valemid ja edenemine) on eraldi salvestuses.
+  useEffect(() => {
+    if (loading) return;
+    startFormulas(userId ?? null);
+    return () => stopFormulas();
+  }, [userId, loading]);
+
   const ready = (loaded || error) && !loading;
   useEffect(() => {
     if (ready) SplashScreen.hideAsync();
@@ -61,6 +69,10 @@ export default function RootLayout() {
           <Stack.Screen name="aine/[id]" />
           <Stack.Screen name="teema/[id]" />
           <Stack.Screen name="test/[id]" />
+          <Stack.Screen name="valemid/[leht]" />
+          <Stack.Screen name="valemid/valem/[id]" />
+          <Stack.Screen name="valemid/lisa/[leht]" />
+          <Stack.Screen name="valemid/harjuta/[leht]" options={{ presentation: "fullScreenModal", animation: "slide_from_bottom" }} />
           <Stack.Screen name="ruum/[id]" />
           <Stack.Screen name="ruum/probleem/[id]" />
           <Stack.Screen name="olumpiaad/samm/[id]" />
