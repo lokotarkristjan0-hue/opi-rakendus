@@ -26,3 +26,7 @@ Põhiplaan: [PLAAN.md](PLAAN.md).
 | Brilliant-stiilis „õpitee": teemad rajana, iga teema avab järgmise | 18.12.2026 | uus |
 | Klassi edetabel tasemete/punktide järgi | 18.12.2026 | uus |
 | Avalikud ruumid täisealistele (nt olümpiaadilased üle Eesti) | 18.12.2026 | uus |
+| Valemilehed (matemaatika, füüsika, keemia) tuletuste, harjutuste, oma valemite ja mõtetega | 23.12.2026 | tehtud |
+| Valemite kordamine ka „Täna" lehel koos faktikaartidega | 23.12.2026 | uus |
+| Valemilehe allalaadimine PDF-ina (nt enne tööd välja printimiseks) | 23.12.2026 | uus |
+| AI selgitab valemi tuletuse sammu, millest õpilane aru ei saa | 23.12.2026 | uus |

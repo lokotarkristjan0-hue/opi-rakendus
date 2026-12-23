@@ -36,6 +36,8 @@ type Actions = {
   deleteCard: (id: Id) => void;
   answerCard: (id: Id, grade: Grade) => number; // tagastab saadud punktid
 
+  addPractice: (points: number) => void; // harjutus väljaspool kaarte (nt valemid): punktid, seeria, päevaeesmärk
+
   addExam: (exam: Omit<Exam, "id" | "createdAt">) => Id;
   deleteExam: (id: Id) => void;
 
@@ -170,6 +172,21 @@ export const useStore = create<State & Actions>()(
         }));
         return points;
       },
+
+      addPractice: (points) =>
+        set(({ progress }) => {
+          const today = dayKey();
+          return {
+            progress: {
+              points: progress.points + points,
+              activeDays: progress.activeDays.includes(today) ? progress.activeDays : [...progress.activeDays, today],
+              reviewsToday: {
+                day: today,
+                count: progress.reviewsToday.day === today ? progress.reviewsToday.count + 1 : 1,
+              },
+            },
+          };
+        }),
 
       addExam: (exam) => {
         const id = newId();
