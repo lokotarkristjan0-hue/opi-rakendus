@@ -4,6 +4,8 @@ import { useState } from "react";
 import { StyleSheet, View } from "react-native";
 
 import { confirmDelete } from "@/components/confirm";
+import { DemoCard } from "@/components/formulas/DemoPlayer";
+import { ExampleCard } from "@/components/formulas/ExampleCard";
 import { MathView } from "@/components/formulas/MathView";
 import { RichText } from "@/components/formulas/RichText";
 import { Thoughts } from "@/components/formulas/Thoughts";
@@ -62,6 +64,9 @@ export default function ValemScreen() {
           <RichText text={mine!.note} />
         </View>
       ) : null}
+
+      {place ? <DemoCard key={`mang-${id}`} formulaId={id} color={look.main} /> : null}
+      {place ? <ExampleCard key={`naide-${id}`} formulaId={id} /> : null}
 
       <Button
         title={t.formulas.practiceThis}
