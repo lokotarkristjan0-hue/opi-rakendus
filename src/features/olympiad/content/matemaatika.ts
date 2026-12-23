@@ -557,6 +557,8 @@ export const matemaatika: Track = {
     },
   ],
   resources: [
+    { title: "Matemaatika õhtuõpik", by: "fyysika.ee", url: "https://opik.fyysika.ee/index.php/book/view/33", note: "Selgitab koolimatemaatika mõisteid rahulikult ja lugude kaudu." },
+    { title: "Matemaatikaolümpiaadi arhiiv", by: "Tartu Ülikooli teaduskool", url: "https://teaduskool.ut.ee/et/olumpiaadid/eesti/matemaatikaolumpiaad/arhiiv", note: "Piirkonna- ja lõppvoorude ülesanded lahendustega, 7.–12. klass." },
     { title: "Eesti matemaatikavõistluste arhiiv", by: "Tartu Ülikool", url: "https://www.math.olympiaadid.ut.ee/eng/html/?id=bw2", note: "Eesti võistluste valitud ülesanded lahendustega aastast 1993 (inglise keeles)." },
     { title: "Olümpiaadikursuse materjal", by: "Tartu Ülikool, matemaatika ja statistika instituut", url: "https://courses.ms.ut.ee/2025/matol/spring/uploads/Main/matol_25k.pdf", note: "Dirichlet’ printsiip, induktsioon, graafid, invariandid ja geomeetria eesti keeles." },
     { title: "Olympiad handouts", by: "Evan Chen", url: "https://web.evanchen.cc/olympiad.html", note: "Rahvusvahelise taseme teemalehed (inglise keeles)." },

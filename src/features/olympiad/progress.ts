@@ -72,7 +72,7 @@ export const useOlympiad = create<OlympiadState>()(
   ),
 );
 
-const FULL_POINTS: Record<StepLevel, number> = { 1: 20, 2: 30, 3: 40, 4: 60 };
+const FULL_POINTS: Record<StepLevel, number> = { 0: 10, 1: 20, 2: 30, 3: 40, 4: 60 };
 
 // Iseseisev lahendus annab täispunktid, vihje või vale katse järel pool,
 // pärast näidislahenduse vaatamist veerand. Punktid saab ühe ülesande eest üks kord.
@@ -95,6 +95,9 @@ export function solvedInTrack(track: Track, attempts: Record<string, Attempt>) {
 }
 
 // Järgmine soovitatud samm: esimene, kus on veel lahendamata ülesandeid.
+// Kes on juba 1. etapist kaugemal, seda etapp 0 („Algus”) tagasi ei kutsu, enne kui muu on tehtud.
 export function nextStep(track: Track, attempts: Record<string, Attempt>): PathStep | null {
-  return track.steps.find((s) => solvedInStep(s, attempts) < s.problems.length) ?? null;
+  const open = track.steps.filter((s) => solvedInStep(s, attempts) < s.problems.length);
+  const pastStart = track.steps.some((s) => s.level > 0 && solvedInStep(s, attempts) > 0);
+  return (pastStart ? open.find((s) => s.level > 0) : undefined) ?? open[0] ?? null;
 }
