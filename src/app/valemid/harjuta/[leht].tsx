@@ -23,7 +23,7 @@ const MODES: PracticeMode[] = ["segamini", "arvuta", "vali", "meenuta"];
 const close = () => (router.canGoBack() ? router.back() : router.replace("/"));
 
 export default function HarjutaScreen() {
-  const p = useLocalSearchParams<{ leht: string; jaotis?: string; valem?: string; tase?: string }>();
+  const p = useLocalSearchParams<{ leht: string; jaotis?: string; valem?: string; tase?: string; rada?: string }>();
   const [round, setRound] = useState(0);
   const [mode, setMode] = useState<PracticeMode | null>(p.valem ? "segamini" : null);
 
@@ -35,7 +35,7 @@ export default function HarjutaScreen() {
     );
   }
   const stage = isStageFilter(p.tase) ? p.tase : undefined;
-  const scope: Scope = { sheet: p.leht, sectionId: p.jaotis, formulaId: p.valem, stage };
+  const scope: Scope = { sheet: p.leht, track: p.rada === "olump" ? "olump" : "tava", sectionId: p.jaotis, formulaId: p.valem, stage };
 
   if (!mode) {
     return (

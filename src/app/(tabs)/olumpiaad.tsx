@@ -4,6 +4,7 @@ import { router } from "expo-router";
 import { useState } from "react";
 import { Linking, Pressable, StyleSheet, View } from "react-native";
 
+import { OlympiadSheetLink } from "@/components/formulas/SheetLinks";
 import { AppText, Button, Pill, ProgressRing, Screen, Sticker } from "@/components/ui";
 import { levelColors } from "@/components/olympiad/levelColors";
 import { trackById, tracks } from "@/features/olympiad/content";
@@ -31,6 +32,8 @@ export default function OlumpiaadScreen() {
           <Pill key={x.id} label={`${x.emoji} ${x.title}`} selected={x.id === trackId} onPress={() => setTrackId(x.id)} />
         ))}
       </View>
+
+      <OlympiadSheetLink sheet={trackId} />
 
       <Sticker color={colors.sunSoft} style={styles.summary} onPress={next ? () => openStep(next.id) : undefined}>
         <ProgressRing value={total.pct} size={72} stroke={8} color={colors.primary} />
