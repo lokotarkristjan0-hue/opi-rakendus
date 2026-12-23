@@ -3,6 +3,7 @@ import { router } from "expo-router";
 import { useState } from "react";
 import { StyleSheet, View } from "react-native";
 
+import { SheetLinks } from "@/components/formulas/SheetLinks";
 import { AppText, Button, EmptyState, Input, Pill, ProgressRing, Screen, Sticker } from "@/components/ui";
 import { cardsOfTopics, colorOf, mastery, useNow } from "@/data/selectors";
 import { useStore } from "@/data/store";
@@ -48,6 +49,8 @@ export default function AinedScreen() {
           ))}
         </View>
       ) : null}
+
+      <SheetLinks />
 
       {subjects.length === 0 ? (
         <EmptyState emoji="📚" title={t.subjects.empty} text={t.subjects.emptyText} />

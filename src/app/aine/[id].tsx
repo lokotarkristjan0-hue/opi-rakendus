@@ -4,10 +4,12 @@ import { useState } from "react";
 import { StyleSheet, View } from "react-native";
 
 import { confirmDelete } from "@/components/confirm";
+import { SheetLink } from "@/components/formulas/SheetLinks";
 import { SubjectOverview } from "@/components/overview/SubjectOverview";
 import { AppText, Button, EmptyState, Input, Screen, Sticker } from "@/components/ui";
 import { colorOf, mastery, useNow } from "@/data/selectors";
 import { useStore } from "@/data/store";
+import { sheetForSubject } from "@/features/formulas/content";
 import { topicStars } from "@/features/progress/levels";
 import { t } from "@/i18n";
 import { colors, radius, space } from "@/theme";
@@ -31,6 +33,7 @@ export default function AineScreen() {
   }
 
   const color = colorOf(subject);
+  const sheet = sheetForSubject(subject.name);
   const topics = allTopics.filter((x) => x.subjectId === subject.id);
 
   const add = () => {
@@ -43,6 +46,8 @@ export default function AineScreen() {
   return (
     <Screen back eyebrow={t.subject.eyebrow} title={subject.name}>
       <View style={[styles.stripe, { backgroundColor: color.main }]} />
+
+      {sheet ? <SheetLink sheet={sheet} /> : null}
 
       <AppText variant="label">{t.subject.topics}</AppText>
       <View style={styles.addRow}>
