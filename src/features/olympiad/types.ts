@@ -1,8 +1,9 @@
 // Olümpiaadinurga sisu kuju: rada (aine) → sammud (teemad) → ülesanded.
 export type TrackId = "matemaatika" | "fyysika" | "keemia";
 
-// Etapp 1 = kõige sagedasemad võtted ... 4 = rahvusvahelise taseme eriteemad.
-export type StepLevel = 1 | 2 | 3 | 4;
+// Etapp 0 = sujuv algus neile, kes pole olümpiaadil käinud, 1 = kõige sagedasemad võtted ...
+// 4 = rahvusvahelise taseme eriteemad.
+export type StepLevel = 0 | 1 | 2 | 3 | 4;
 
 // Klass, mille lõpuks on sammu eelteadmised koolis läbitud.
 // „gümn” = gümnaasiumi keemia (klassi valib kool ise), „üle” = kooli õppekavast edasi.
@@ -28,6 +29,9 @@ export type OlympiadProblem = {
   alt?: { title: string; text: string }; // teine lahendustee võrdlemiseks
   takeaway: string;
 };
+
+// Viide päris vooru ülesannetele (ainult number ja link, mitte tekst).
+export type RoundRef = { round: string; which: string; url: string };
 
 export type PathStep = {
   id: string;

@@ -5,7 +5,7 @@ import { useState } from "react";
 import { Linking, Pressable, StyleSheet, View } from "react-native";
 
 import { OlympiadSheetLink } from "@/components/formulas/SheetLinks";
-import { AppText, Pill, ProgressRing, Screen, Sticker } from "@/components/ui";
+import { AppText, Button, Pill, ProgressRing, Screen, Sticker } from "@/components/ui";
 import { levelColors } from "@/components/olympiad/levelColors";
 import { trackById, tracks } from "@/features/olympiad/content";
 import { nextStep, solvedInStep, solvedInTrack, useOlympiad } from "@/features/olympiad/progress";
@@ -13,7 +13,7 @@ import type { PathStep, StepLevel, TrackId } from "@/features/olympiad/types";
 import { t } from "@/i18n";
 import { colors, radius, space, stickerShadow } from "@/theme";
 
-const LEVELS: StepLevel[] = [1, 2, 3, 4];
+const LEVELS: StepLevel[] = [0, 1, 2, 3, 4];
 
 export default function OlumpiaadScreen() {
   const attempts = useOlympiad((s) => s.attempts);
@@ -21,6 +21,7 @@ export default function OlumpiaadScreen() {
   const track = trackById(trackId);
   const total = solvedInTrack(track, attempts);
   const next = nextStep(track, attempts);
+  const firstRegular = track.steps.find((s) => s.level === 1);
 
   return (
     <Screen eyebrow={t.olympiad.eyebrow} title={t.olympiad.title}>
@@ -43,6 +44,16 @@ export default function OlumpiaadScreen() {
         </View>
         {next ? <Ionicons name="arrow-forward" size={22} color={colors.ink} /> : null}
       </Sticker>
+
+      {total.done === 0 && firstRegular ? (
+        <Sticker style={{ gap: space.md }}>
+          <View style={{ gap: space.xs }}>
+            <AppText variant="bodyBold">{t.olympiad.newcomer.title}</AppText>
+            <AppText variant="body">{t.olympiad.newcomer.text}</AppText>
+          </View>
+          <Button small kind="secondary" icon="play-skip-forward-outline" title={t.olympiad.newcomer.skip} onPress={() => openStep(firstRegular.id)} />
+        </Sticker>
+      ) : null}
 
       <AppText variant="small">🎒 {t.olympiad.gradeNote}</AppText>
 

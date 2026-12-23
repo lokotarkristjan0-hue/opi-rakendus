@@ -49,3 +49,10 @@ Põhikoolis ei jaota riiklik õppekava teemasid 7., 8. ja 9. klassi vahel. 10.�
 
 ## Olümpiaadiraja klassid
 Sammude `grade` ja `needs` on hinnang selle tabeli põhjal: klass, mille lõpuks on eelteadmised olemas. Põhikooli matemaatikas (7. või 9. klass) ja gümnaasiumi keemias on hinnang ligikaudne.
+
+Etapp 0 „Algus” kasutab ainult 7.–9. klassi teemasid. Teemade valik põhineb piirkonna- ja lõppvoorudel, mida vaatasime:
+- füüsika: piirkonnavoor 2007, 2022 (põhikool) ja 2025 (gümnaasium), lõppvoor 2017 (gümnaasium) ja 2022 (põhikool);
+- matemaatika: piirkonnavoor 2018, 2024 ja 2025, lõppvoor 2025;
+- keemia: piirkonnavoor 2024 (10. klass) ja 2026 (8. klass), lõppvoor 2024 ja 2026 (11.–12. klass).
+
+Lingid on failis `src/features/olympiad/content/rounds.ts`.

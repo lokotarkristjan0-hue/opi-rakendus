@@ -502,6 +502,8 @@ export const fyysika: Track = {
     },
   ],
   resources: [
+    { title: "Ülesannete kogu", by: "fyysika.ee", url: "https://opik.fyysika.ee/index.php/book/view/22", note: "Põhikooli ülesanded teemade kaupa: valgus, liikumine, rõhk, üleslükkejõud, kang ja vooluringid. Sobib etapi „Algus” kõrvale." },
+    { title: "Astronoomia", by: "fyysika.ee", url: "https://opik.fyysika.ee/index.php/book/view/71", note: "3. peatükk: Kepleri seadused, paokiirus ja looded. Sobib taevamehaanika kõrvale." },
     { title: "Uus olümpiaadiraamat", by: "fyysika.ee", url: "https://opik.fyysika.ee/index.php/book/view/116", note: "Hea algus: põhikooli tasemelt olümpiaadini, iga lahendus on jagatud etappideks. Võib vajada fyysika.ee kontot." },
     { title: "Füüsika olümpiaadide ülesannete kogumik", by: "Füüsika e-õpiku toimkond", url: "https://opik.fyysika.ee/index.php/book/view/44", note: "Põhikooli ja gümnaasiumi olümpiaadiülesanded teemade kaupa." },
     { title: "200 Eesti füüsikaolümpiaadi ülesannet 2012–2018", by: "koostaja Taavet Kalda", url: "https://teaduskool.ut.ee/sites/default/files/teaduskool/oppetoo/200_fyysikaylesannet.pdf", note: "Vihjete ja lahendustega, iga teema sees raskuse järjekorras." },

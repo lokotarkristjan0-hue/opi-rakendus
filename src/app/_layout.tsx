@@ -69,6 +69,8 @@ export default function RootLayout() {
           <Stack.Screen name="aine/[id]" />
           <Stack.Screen name="teema/[id]" />
           <Stack.Screen name="test/[id]" />
+          <Stack.Screen name="valmis/[id]" options={{ presentation: "fullScreenModal", animation: "slide_from_bottom" }} />
+          <Stack.Screen name="faktid" />
           <Stack.Screen name="valemid/[leht]" />
           <Stack.Screen name="valemid/valem/[id]" />
           <Stack.Screen name="valemid/lisa/[leht]" />
