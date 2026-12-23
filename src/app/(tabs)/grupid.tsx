@@ -5,7 +5,7 @@ import { useCallback, useState } from "react";
 import { StyleSheet, View } from "react-native";
 
 import { AppText, Button, EmptyState, Input, Pill, Screen, Sticker } from "@/components/ui";
-import { useSession } from "@/features/auth/session";
+import { requireAccount, useIsGuest } from "@/features/account/gate";
 import { createRoom, joinRoom, useMyRooms } from "@/features/rooms/api";
 import { t } from "@/i18n";
 import { cloudEnabled } from "@/lib/supabase";
@@ -14,15 +14,45 @@ import { colors, space } from "@/theme";
 type Mode = "create" | "join";
 
 export default function GrupidScreen() {
-  const { session } = useSession();
-  if (!cloudEnabled || !session) {
+  const guest = useIsGuest();
+  if (!cloudEnabled) {
     return (
       <Screen eyebrow={t.rooms.eyebrow} title={t.rooms.title}>
         <EmptyState emoji="🔒" title={t.rooms.title} text={t.rooms.loginNeeded} />
       </Screen>
     );
   }
-  return <Rooms />;
+  return guest ? <GuestRooms /> : <Rooms />;
+}
+
+// Külaline näeb, mis on õpiruum. Loomiseks ja liitumiseks on vaja kontot.
+function GuestRooms() {
+  return (
+    <Screen eyebrow={t.rooms.eyebrow} title={t.rooms.title}>
+      <AppText variant="body" color={colors.inkSoft}>
+        {t.rooms.intro}
+      </AppText>
+      <Sticker color={colors.mintSoft} style={{ gap: space.lg }}>
+        {t.guest.roomSteps.map((step, i) => (
+          <View key={step} style={styles.step}>
+            <View style={styles.icon}>
+              <AppText variant="bodyBold">{i + 1}</AppText>
+            </View>
+            <AppText variant="bodyBold" style={{ flex: 1 }}>
+              {step}
+            </AppText>
+          </View>
+        ))}
+        <Button title={t.guest.roomStart} icon="people" color={colors.mint} onPress={() => requireAccount("room", () => {})} />
+        <View style={styles.privacy}>
+          <Ionicons name="shield-checkmark" size={16} color={colors.inkSoft} />
+          <AppText variant="small" style={{ flex: 1 }}>
+            {t.rooms.privacy}
+          </AppText>
+        </View>
+      </Sticker>
+    </Screen>
+  );
 }
 
 function Rooms() {
@@ -154,6 +184,7 @@ function Rooms() {
 
 const styles = StyleSheet.create({
   pills: { flexDirection: "row", gap: space.sm, flexWrap: "wrap" },
+  step: { flexDirection: "row", alignItems: "center", gap: space.md },
   privacy: { flexDirection: "row", gap: space.sm, alignItems: "flex-start" },
   room: { flexDirection: "row", alignItems: "center", gap: space.md, paddingVertical: space.md },
   icon: {

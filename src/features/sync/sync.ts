@@ -3,7 +3,8 @@
 import { create } from "zustand";
 
 import { fromRows, progressRow, TABLES, toRows, type Table } from "./mapping";
-import { useStore, type State } from "@/data/store";
+import { storeReady, useStore, type State } from "@/data/store";
+import type { Progress } from "@/data/types";
 import { supabase } from "@/lib/supabase";
 
 type Status = "off" | "loading" | "saving" | "saved" | "error";
@@ -15,6 +16,7 @@ let last: Snapshot | null = null;
 let lastProgress = "";
 let unsubscribe: (() => void) | null = null;
 let timer: ReturnType<typeof setTimeout> | null = null;
+let run = 0; // kaitseb selle eest, et aeglane laadimine lõpeb pärast väljalogimist
 
 const ORDER_UP: Table[] = ["subjects", "topics", "cards", "exams", "review_log", "snapshots"];
 const ORDER_DOWN: Table[] = [...ORDER_UP].reverse();
@@ -95,34 +97,59 @@ function schedule(ms = 1500) {
   timer = setTimeout(push, ms);
 }
 
-export async function startSync() {
-  if (!supabase || unsubscribe) return;
+// Külalisena (enne sisselogimist) kogutud punktid ja õppepäevad lähevad kontole juurde.
+function addProgress(account: Progress, guest: Progress): Progress {
+  const [a, g] = [account.reviewsToday, guest.reviewsToday];
+  return {
+    points: account.points + guest.points,
+    activeDays: [...new Set([...account.activeDays, ...guest.activeDays])].sort(),
+    reviewsToday: a.day === g.day ? { day: a.day, count: a.count + g.count } : a.day > g.day ? a : g,
+  };
+}
+
+// Tagastab true, kui andmed on pilvest käes.
+export async function startSync(userId: string): Promise<boolean> {
+  if (!supabase || unsubscribe) return false;
+  const mine = ++run;
   setStatus("loading");
   try {
+    await storeReady();
     const remote = await pull();
+    if (mine !== run) return false; // vahepeal logiti välja
     const local = stateOf();
+    const { ownerId } = useStore.getState();
+    const fromGuest = ownerId === null;
     const remoteEmpty = remote.subjects.length === 0 && remote.reviewLog.length === 0;
-    const localHasData = local.subjects.length > 0;
+    const localHasData = local.subjects.length > 0 && (fromGuest || ownerId === userId);
     if (remoteEmpty && localHasData) {
       // Esimene sisselogimine: seadme andmed lähevad pilve.
       last = serialize({ ...local, subjects: [], topics: [], cards: [], exams: [], reviewLog: [], snapshots: [] });
       lastProgress = "";
+      useStore.setState({ ownerId: userId });
       unsubscribe = useStore.subscribe(() => schedule());
       await push();
-      return;
+      return mine === run;
     }
-    useStore.getState().replaceAll(remote);
+    const addGuest = fromGuest && local.progress.activeDays.length > 0;
+    useStore
+      .getState()
+      .replaceAll(addGuest ? { ...remote, progress: addProgress(remote.progress, local.progress) } : remote, userId);
     last = serialize(remote);
     lastProgress = JSON.stringify(progressRow(remote));
     unsubscribe = useStore.subscribe(() => schedule());
     setStatus("saved");
+    if (addGuest) await push();
+    return mine === run;
   } catch (e) {
+    if (mine !== run) return false;
     console.warn("Andmete laadimine ebaõnnestus", e);
     setStatus("error");
+    return false;
   }
 }
 
 export function stopSync() {
+  run += 1;
   unsubscribe?.();
   unsubscribe = null;
   if (timer) clearTimeout(timer);

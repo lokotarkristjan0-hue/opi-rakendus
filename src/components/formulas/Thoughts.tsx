@@ -6,6 +6,7 @@ import { router } from "expo-router";
 import { RichText } from "./RichText";
 import { confirmDelete } from "@/components/confirm";
 import { AppText, Button, Input, Sticker } from "@/components/ui";
+import { requireAccount, useIsGuest } from "@/features/account/gate";
 import { findFormula } from "@/features/formulas/content";
 import { useFormulas, type Thought } from "@/features/formulas/store";
 import { useFormulaSync } from "@/features/formulas/sync";
@@ -24,10 +25,21 @@ export function Thoughts({ sheet, formulaId, all }: Props) {
   const own = useFormulas((s) => s.own);
   const addThought = useFormulas((s) => s.addThought);
   const status = useFormulaSync((s) => s.status);
+  const guest = useIsGuest();
   const [text, setText] = useState("");
 
   const list = thoughts.filter((x) => x.sheet === sheet && (all || x.formulaId === formulaId));
   const nameOf = (id: string | null) => (id ? (findFormula(id)?.formula.name ?? own.find((o) => o.id === id)?.name) : undefined);
+
+  const save = () =>
+    requireAccount(
+      "thought",
+      () => {
+        addThought(sheet, formulaId, text);
+        setText("");
+      },
+      { kind: "thought", sheet, formulaId, text },
+    );
 
   return (
     <View style={{ gap: space.md }}>
@@ -45,13 +57,10 @@ export function Thoughts({ sheet, formulaId, all }: Props) {
           icon="bulb"
           title={t.formulas.saveThought}
           disabled={!text.trim()}
-          onPress={() => {
-            addThought(sheet, formulaId, text);
-            setText("");
-          }}
+          onPress={save}
         />
         <AppText variant="small" style={{ flex: 1 }}>
-          {t.formulas.syncStatus[status]}
+          {guest ? "" : t.formulas.syncStatus[status]}
         </AppText>
       </View>
       {list.map((x) => (

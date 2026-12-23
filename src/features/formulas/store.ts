@@ -138,11 +138,13 @@ export async function readDevice(user: string): Promise<FormulaData> {
   }
 }
 
+export const writeDevice = (user: string, data: FormulaData) => AsyncStorage.setItem(storageKey(user), JSON.stringify(data));
+
 export function openDevice(user: string, data: FormulaData) {
   closeDevice();
   useFormulas.setState(data);
   unsubscribe = useFormulas.subscribe(() => {
-    AsyncStorage.setItem(storageKey(user), JSON.stringify(currentData())).catch((e) => console.warn("Salvestamine ebaõnnestus", e));
+    writeDevice(user, currentData()).catch((e) => console.warn("Salvestamine ebaõnnestus", e));
   });
 }
 

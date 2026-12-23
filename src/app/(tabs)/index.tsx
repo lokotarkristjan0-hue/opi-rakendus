@@ -9,6 +9,7 @@ import { LevelCard } from "@/components/LevelCard";
 import { AppText, Button, Screen, Sticker } from "@/components/ui";
 import { dueCards, SESSION_SIZE, useNow } from "@/data/selectors";
 import { reviewsTodayCount, useStore } from "@/data/store";
+import { useIsGuest } from "@/features/account/gate";
 import { currentStreak, lastWeek } from "@/features/progress/days";
 import { DAILY_GOAL } from "@/features/progress/points";
 import { t } from "@/i18n";
@@ -29,6 +30,7 @@ export default function TanaScreen() {
   const exams = useStore((s) => s.exams);
   const progress = useStore((s) => s.progress);
   const now = useNow();
+  const guest = useIsGuest();
 
   const streak = currentStreak(progress.activeDays, now);
   const week = lastWeek(progress.activeDays, now);
@@ -136,6 +138,14 @@ export default function TanaScreen() {
         ) : null}
       </Sticker>
 
+      {guest ? (
+        <View style={{ gap: space.md }}>
+          <AppText variant="label">{t.guest.tryTitle}</AppText>
+          <TryLink icon="calculator" color={colors.skySoft} title={t.guest.tryFormulas} text={t.guest.tryFormulasText} to="/ained" />
+          <TryLink icon="trophy" color={colors.sunSoft} title={t.guest.tryOlympiad} text={t.guest.tryOlympiadText} to="/olumpiaad" />
+        </View>
+      ) : null}
+
       {/* Eesootavad tööd */}
       <View style={styles.sectionHead}>
         <AppText variant="label">{t.today.upcoming}</AppText>
@@ -147,6 +157,21 @@ export default function TanaScreen() {
         upcoming.map((exam) => <ExamCard key={exam.id} exam={exam} now={now} compact />)
       )}
     </Screen>
+  );
+}
+
+type TryLinkProps = { icon: "calculator" | "trophy"; color: string; title: string; text: string; to: "/ained" | "/olumpiaad" };
+
+function TryLink({ icon, color, title, text, to }: TryLinkProps) {
+  return (
+    <Sticker color={color} shadow={3} style={styles.tryLink} onPress={() => router.navigate(to)}>
+      <Ionicons name={icon} size={24} color={colors.ink} />
+      <View style={{ flex: 1 }}>
+        <AppText variant="bodyBold">{title}</AppText>
+        <AppText variant="small">{text}</AppText>
+      </View>
+      <Ionicons name="chevron-forward" size={18} color={colors.inkSoft} />
+    </Sticker>
   );
 }
 
@@ -189,5 +214,6 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     transform: [{ rotate: "-6deg" }],
   },
+  tryLink: { flexDirection: "row", alignItems: "center", gap: space.md, paddingVertical: space.md },
   sectionHead: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
 });

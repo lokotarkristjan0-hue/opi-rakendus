@@ -22,6 +22,7 @@ export type State = {
 };
 
 type Actions = {
+  ownerId: Id | null; // kelle andmed seadmes on (null = külaline)
   addSubject: (name: string) => Id;
   renameSubject: (id: Id, name: string) => void;
   deleteSubject: (id: Id) => void;
@@ -40,7 +41,7 @@ type Actions = {
   addExam: (exam: Omit<Exam, "id" | "createdAt">) => Id;
   deleteExam: (id: Id) => void;
 
-  replaceAll: (data: State) => void; // pilvest laaditud andmed
+  replaceAll: (data: State, ownerId: Id) => void; // pilvest laaditud andmed
   resetAll: () => void; // väljalogimisel
 };
 
@@ -55,6 +56,7 @@ const emptyProgress: Progress = {
 export const useStore = create<State & Actions>()(
   persist(
     (set, get) => ({
+      ownerId: null,
       subjects: [],
       topics: [],
       cards: [],
@@ -191,9 +193,18 @@ export const useStore = create<State & Actions>()(
       },
       deleteExam: (id) => set((s) => ({ exams: s.exams.filter((e) => e.id !== id) })),
 
-      replaceAll: (data) => set({ ...data }),
+      replaceAll: (data, ownerId) => set({ ...data, ownerId }),
       resetAll: () =>
-        set({ subjects: [], topics: [], cards: [], exams: [], progress: emptyProgress, reviewLog: [], snapshots: [] }),
+        set({
+          ownerId: null,
+          subjects: [],
+          topics: [],
+          cards: [],
+          exams: [],
+          progress: emptyProgress,
+          reviewLog: [],
+          snapshots: [],
+        }),
     }),
     {
       name: "opi-andmed",
@@ -208,7 +219,8 @@ export const useStore = create<State & Actions>()(
         return old as State;
       },
       storage: createJSONStorage(() => AsyncStorage),
-      partialize: ({ subjects, topics, cards, exams, progress, reviewLog, snapshots }) => ({
+      partialize: ({ ownerId, subjects, topics, cards, exams, progress, reviewLog, snapshots }) => ({
+        ownerId,
         subjects,
         topics,
         cards,
@@ -220,6 +232,16 @@ export const useStore = create<State & Actions>()(
     },
   ),
 );
+
+// Ootab, kuni seadmesse salvestatud andmed on mällu loetud.
+export const storeReady = () =>
+  new Promise<void>((resolve) => {
+    if (useStore.persist.hasHydrated()) return resolve();
+    const off = useStore.persist.onFinishHydration(() => {
+      off();
+      resolve();
+    });
+  });
 
 export function reviewsTodayCount(progress: Progress): number {
   return progress.reviewsToday.day === dayKey() ? progress.reviewsToday.count : 0;

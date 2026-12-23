@@ -1,4 +1,5 @@
 // Sisselogimine ja konto loomine (e-post + parool).
+import { useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 import { StyleSheet, View } from "react-native";
 
@@ -8,7 +9,8 @@ import { t } from "@/i18n";
 import { colors, space } from "@/theme";
 
 export default function LoginScreen() {
-  const [mode, setMode] = useState<"in" | "up">("in");
+  const params = useLocalSearchParams<{ mode?: string }>();
+  const [mode, setMode] = useState<"in" | "up">(params.mode === "up" ? "up" : "in");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
@@ -37,7 +39,7 @@ export default function LoginScreen() {
   };
 
   return (
-    <Screen>
+    <Screen back>
       <View style={styles.hero}>
         <View style={styles.logo}>
           <AppText variant="hero" color="#FFFFFF">
@@ -98,7 +100,7 @@ export default function LoginScreen() {
 }
 
 const styles = StyleSheet.create({
-  hero: { alignItems: "center", gap: space.sm, marginTop: space.xxl, marginBottom: space.md },
+  hero: { alignItems: "center", gap: space.sm, marginBottom: space.md },
   logo: {
     width: 84,
     height: 84,

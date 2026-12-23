@@ -5,6 +5,7 @@ import { ExamCard } from "@/components/ExamCard";
 import { AppText, Button, EmptyState, Input, Pill, Screen, Sticker } from "@/components/ui";
 import { colorOf, useNow } from "@/data/selectors";
 import { useStore } from "@/data/store";
+import { requireAccount } from "@/features/account/gate";
 import { DateTimeFields } from "@/components/form/DateTimeFields";
 import { parseDateTime, toDateText } from "@/features/exams/parseDate";
 import { addDays } from "@/features/progress/days";
@@ -61,7 +62,7 @@ export default function ToodScreen() {
     <Screen
       eyebrow={t.exams.eyebrow}
       title={t.exams.title}
-      right={!open ? <Button title={t.exams.add} icon="add" small onPress={() => setOpen(true)} /> : null}
+      right={!open ? <Button title={t.exams.add} icon="add" small onPress={() => requireAccount("exam", () => setOpen(true))} /> : null}
     >
       {open ? (
         subjects.length === 0 ? (

@@ -1,5 +1,6 @@
-// Avalehe ülaosas: sünkroonimise olek ja väljalogimine.
+// Avalehe ülaosas: sünkroonimise olek ja väljalogimine, külalisel sisselogimine.
 import Ionicons from "@expo/vector-icons/Ionicons";
+import { router } from "expo-router";
 import { Alert, Platform, Pressable, StyleSheet, View } from "react-native";
 
 import { AppText } from "./ui";
@@ -12,7 +13,22 @@ import { colors, radius, space } from "@/theme";
 export function AccountBar() {
   const { session } = useSession();
   const status = useSyncStatus((s) => s.status);
-  if (!cloudEnabled || !session) return null;
+  if (!cloudEnabled) return null;
+  if (!session) {
+    return (
+      <View style={styles.row}>
+        <AppText variant="small" style={{ flexShrink: 1 }}>
+          {t.guest.browsing}
+        </AppText>
+        <Pressable onPress={() => router.push("/login")} style={styles.button} accessibilityRole="button">
+          <Ionicons name="log-in-outline" size={16} color={colors.ink} />
+          <AppText variant="small" color={colors.ink}>
+            {t.auth.signIn}
+          </AppText>
+        </Pressable>
+      </View>
+    );
+  }
 
   const confirmSignOut = () => {
     if (Platform.OS === "web") {
