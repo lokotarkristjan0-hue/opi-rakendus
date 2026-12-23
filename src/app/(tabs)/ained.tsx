@@ -7,6 +7,7 @@ import { SheetLinks } from "@/components/formulas/SheetLinks";
 import { AppText, Button, EmptyState, Input, Pill, ProgressRing, Screen, Sticker } from "@/components/ui";
 import { cardsOfTopics, colorOf, mastery, useNow } from "@/data/selectors";
 import { useStore } from "@/data/store";
+import { requireAccount } from "@/features/account/gate";
 import { t } from "@/i18n";
 import { colors, space } from "@/theme";
 
@@ -23,8 +24,14 @@ export default function AinedScreen() {
 
   const add = (value: string) => {
     if (!value.trim()) return;
-    addSubject(value);
-    setName("");
+    requireAccount(
+      "subject",
+      () => {
+        addSubject(value);
+        setName("");
+      },
+      { kind: "subject", name: value },
+    );
   };
 
   return (

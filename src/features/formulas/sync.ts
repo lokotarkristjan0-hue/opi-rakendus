@@ -2,7 +2,7 @@
 // Kui tabelit veel pole (SQL fail 04_valemid.sql käivitamata), töötab kõik edasi ainult seadmes.
 import { create } from "zustand";
 
-import { clearDevice, closeDevice, currentData, emptyData, mergeData, openDevice, readDevice, useFormulas, type FormulaData } from "./store";
+import { clearDevice, closeDevice, currentData, emptyData, mergeData, openDevice, readDevice, useFormulas, writeDevice, type FormulaData } from "./store";
 import { supabase } from "@/lib/supabase";
 
 type Status = "device" | "saving" | "saved" | "error";
@@ -67,19 +67,31 @@ function schedule(ms = 1500) {
   }, ms);
 }
 
-export async function startFormulas(userId: string | null) {
+const GUEST = "kohalik"; // kontota kasutaja andmed seadmes
+
+// Tagastab true, kui andmed on avatud (ja sisselogitud kasutajal pilvega ühendatud).
+export async function startFormulas(userId: string | null): Promise<boolean> {
   stopFormulas();
-  const key = userId ?? "kohalik";
+  const key = userId ?? GUEST;
   user = userId;
   lastSaved = "";
-  const local = await readDevice(key);
-  if (user !== userId) return;
+  let local = await readDevice(key);
+  if (userId) {
+    // Külalisena harjutatu läheb kontole kaasa.
+    const guest = await readDevice(GUEST);
+    if (user !== userId) return false;
+    local = mergeData(local, guest);
+    await writeDevice(key, local);
+    await clearDevice(GUEST);
+  }
+  if (user !== userId) return false;
   openDevice(key, local);
-  if (!userId || !supabase) return;
+  if (!userId || !supabase) return true;
   unsubscribe = useFormulas.subscribe(() => {
     if (!applying) schedule();
   });
   await syncNow().catch((e: Error) => fail(e));
+  return user === userId;
 }
 
 export function stopFormulas() {

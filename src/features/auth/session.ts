@@ -1,28 +1,39 @@
 // Sisselogimise seis: kes on sisse logitud.
 import { useExamChecks } from "@/features/exams/check";
 import type { Session } from "@supabase/supabase-js";
-import { useEffect, useState } from "react";
+import { create } from "zustand";
 
-import { useStore } from "@/data/store";
+import { storeReady, useStore } from "@/data/store";
 import { leaveFormulas } from "@/features/formulas/sync";
-import { finishOlympiadSync } from "@/features/olympiad/cloud";
+import { finishOlympiadSync, putAwayOlympiad } from "@/features/olympiad/cloud";
 import { supabase } from "@/lib/supabase";
 
-export function useSession() {
-  const [session, setSession] = useState<Session | null>(null);
-  const [loading, setLoading] = useState(supabase !== null);
+// Üks ühine seis kogu rakendusele, et ka väljaspool ekraane saaks küsida, kas õpilane on sisse logitud.
+export const useAuth = create<{ session: Session | null; loading: boolean }>(() => ({
+  session: null,
+  loading: supabase !== null,
+}));
 
-  useEffect(() => {
-    if (!supabase) return;
-    supabase.auth.getSession().then(({ data }) => {
-      setSession(data.session);
-      setLoading(false);
-    });
-    const { data } = supabase.auth.onAuthStateChange((_event, s) => setSession(s));
-    return () => data.subscription.unsubscribe();
-  }, []);
+if (supabase) {
+  supabase.auth
+    .getSession()
+    .then(({ data }) => useAuth.setState({ session: data.session, loading: false }))
+    .catch(() => useAuth.setState({ loading: false }));
+  supabase.auth.onAuthStateChange((_event, session) => useAuth.setState({ session }));
+}
 
-  return { session, loading };
+export const useSession = () => useAuth();
+
+// Külaline ei tohi näha eelmise kasutaja andmeid, kui too logiti välja mujal või sisselogimine aegus.
+// Külalise enda punktid ja lahendused jäävad alles.
+export async function startGuest() {
+  await storeReady();
+  if (useAuth.getState().session) return;
+  if (useStore.getState().ownerId !== null) {
+    useStore.getState().resetAll();
+    useExamChecks.getState().clear();
+  }
+  await putAwayOlympiad();
 }
 
 export async function signIn(email: string, password: string) {

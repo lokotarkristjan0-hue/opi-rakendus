@@ -5,6 +5,7 @@ import { StyleSheet, View } from "react-native";
 
 import { MathView } from "@/components/formulas/MathView";
 import { AppText, Button, EmptyState, Input, Pill, Screen, Sticker } from "@/components/ui";
+import { requireAccount } from "@/features/account/gate";
 import { isSheetId } from "@/features/formulas/content";
 import { sheetLook } from "@/features/formulas/look";
 import { useMathEngine } from "@/features/formulas/mathLoader";
@@ -54,7 +55,18 @@ function OwnForm({ sheet, id }: { sheet: SheetId; id?: string }) {
   const broken = Boolean(source.trim() && engine?.renderMath(tex, true).error);
 
   const save = () => {
-    saveOwn({ sheet, name: name.trim(), source: source.trim(), tex, where: where.trim(), note: note.trim() }, old?.id);
+    const data = { sheet, name: name.trim(), source: source.trim(), tex, where: where.trim(), note: note.trim() };
+    requireAccount(
+      "formula",
+      () => {
+        saveOwn(data, old?.id);
+        leave();
+      },
+      { kind: "formula", data },
+    );
+  };
+
+  const leave = () => {
     if (router.canGoBack()) router.back();
     else router.replace({ pathname: "/valemid/[leht]", params: { leht: sheet } });
   };

@@ -4,9 +4,11 @@ import { router, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 import { Pressable, StyleSheet, useWindowDimensions, View } from "react-native";
 
+import { GuestNote } from "@/components/account/GuestNote";
 import { levelColors } from "@/components/olympiad/levelColors";
 import { RoomCompare } from "@/components/olympiad/RoomCompare";
 import { AppText, Button, EmptyState, Input, Screen, Sticker } from "@/components/ui";
+import { useIsGuest } from "@/features/account/gate";
 import { answerText, checkAnswer, type CheckResult } from "@/features/olympiad/check";
 import { findProblem, type ProblemRef } from "@/features/olympiad/content";
 import { emptyAttempt, useOlympiad, type SelfCheck } from "@/features/olympiad/progress";
@@ -36,6 +38,7 @@ function Problem({ step, problem, problemIndex }: ProblemRef) {
   const solve = useOlympiad((s) => s.solve);
   const [feedback, setFeedback] = useState<CheckResult | null>(null);
   const [earned, setEarned] = useState(0);
+  const guest = useIsGuest();
   const wide = useWindowDimensions().width >= 720;
 
   const color = levelColors[step.level];
@@ -88,6 +91,7 @@ function Problem({ step, problem, problemIndex }: ProblemRef) {
             multiline
             maxLength={8000}
           />
+          <GuestNote />
 
           {isProof ? <AppText variant="small">{text.proof}</AppText> : null}
 
@@ -241,7 +245,7 @@ function Problem({ step, problem, problemIndex }: ProblemRef) {
             <AppText variant="body">{problem.takeaway}</AppText>
           </View>
 
-          {cloudEnabled ? <RoomCompare problemId={problem.id} answer={shownAnswer(answer, attempt.answer)} draft={attempt.draft} /> : null}
+          {cloudEnabled && !guest ? <RoomCompare problemId={problem.id} answer={shownAnswer(answer, attempt.answer)} draft={attempt.draft} /> : null}
 
           {next ? (
             <Button

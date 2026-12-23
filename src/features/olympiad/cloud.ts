@@ -1,5 +1,7 @@
 // Olümpiaadinurga pilveosa: edenemise sünk ja lahenduste jagamine õpiruumis.
 // Tabelid ja turvareeglid: supabase/05_olumpiaad.sql.
+import AsyncStorage from "@react-native-async-storage/async-storage";
+
 import { t } from "@/i18n";
 import { supabase } from "@/lib/supabase";
 import { emptyAttempt, useOlympiad, type Attempt } from "./progress";
@@ -38,16 +40,43 @@ const waitForStorage = () =>
     });
   });
 
+// Kasutaja lahendused, mida pilve ei saanud saata, ootavad seadmes tema järgmist sisselogimist.
+// Nii ei näe neid külaline ega teine kasutaja.
+const awayKey = (userId: string) => `opi-olumpiaad:${userId}`;
+
+export async function putAwayOlympiad() {
+  await waitForStorage();
+  const { ownerId, attempts } = useOlympiad.getState();
+  if (ownerId === null) return;
+  if (Object.keys(attempts).length > 0) await AsyncStorage.setItem(awayKey(ownerId), JSON.stringify(attempts));
+  useOlympiad.setState({ ownerId: null, attempts: {} });
+}
+
+async function takeBackOlympiad(userId: string) {
+  const raw = await AsyncStorage.getItem(awayKey(userId));
+  if (!raw) return;
+  const attempts = { ...useOlympiad.getState().attempts };
+  for (const [id, a] of Object.entries(JSON.parse(raw) as Record<string, Attempt>)) {
+    if (!attempts[id] || isNewer(a.updatedAt, attempts[id].updatedAt)) attempts[id] = a;
+  }
+  useOlympiad.setState({ attempts });
+  await AsyncStorage.removeItem(awayKey(userId));
+}
+
 export async function startOlympiadSync(userId: string) {
   if (!supabase || unsubscribe) return;
   const mine = ++session;
   await waitForStorage();
   if (mine !== session) return;
   // Kui seadet kasutas enne keegi teine, ei tohi tema lahendused uuele kasutajale paista.
-  const { ownerId } = useOlympiad.getState();
-  if (ownerId !== userId) {
-    useOlympiad.setState(ownerId === null ? { ownerId: userId } : { ownerId: userId, attempts: {} });
+  // Külalisena (omanik puudub) lahendatu läheb kontole kaasa.
+  if (useOlympiad.getState().ownerId !== userId) {
+    await putAwayOlympiad();
+    if (mine !== session) return;
+    useOlympiad.setState({ ownerId: userId });
   }
+  await takeBackOlympiad(userId);
+  if (mine !== session) return;
 
   const { data, error } = await supabase.from("olympiad_attempts").select("problem_id, data").limit(5000);
   if (mine !== session) return;

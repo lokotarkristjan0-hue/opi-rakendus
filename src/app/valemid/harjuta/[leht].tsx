@@ -6,6 +6,7 @@ import { Pressable, StyleSheet, View } from "react-native";
 
 import { MathView } from "@/components/formulas/MathView";
 import { RichText } from "@/components/formulas/RichText";
+import { GuestNote } from "@/components/account/GuestNote";
 import { AppText, Button, EmptyState, Input, Pill, Screen, Sticker } from "@/components/ui";
 import { useStore } from "@/data/store";
 import { findFormula, isSheetId } from "@/features/formulas/content";
@@ -106,6 +107,7 @@ function Session({ scope, mode, onAgain }: { scope: Scope; mode: PracticeMode; o
             ))}
           </View>
         ) : null}
+        <GuestNote />
         <Button title={t.formulas.again} icon="refresh" color={look.main} onPress={onAgain} />
         <Button title={t.formulas.finish} kind="secondary" onPress={close} />
       </Screen>
