@@ -11,8 +11,8 @@ import { useStore } from "@/data/store";
 import { findFormula, isSheetId } from "@/features/formulas/content";
 import { sheetLook } from "@/features/formulas/look";
 import { buildSession, formatAnswer, isCorrect, parseNumber, type PracticeMode, type Question, type Scope } from "@/features/formulas/practice";
+import { isStageFilter } from "@/features/formulas/stages";
 import { useFormulas } from "@/features/formulas/store";
-import type { FormulaLevel } from "@/features/formulas/types";
 import { pointsFor } from "@/features/progress/points";
 import { Rating, type Grade } from "@/features/review/scheduler";
 import { t } from "@/i18n";
@@ -34,8 +34,8 @@ export default function HarjutaScreen() {
       </Screen>
     );
   }
-  const level = [1, 2, 3].find((x) => String(x) === p.tase) as FormulaLevel | undefined;
-  const scope: Scope = { sheet: p.leht, sectionId: p.jaotis, formulaId: p.valem, level };
+  const stage = isStageFilter(p.tase) ? p.tase : undefined;
+  const scope: Scope = { sheet: p.leht, sectionId: p.jaotis, formulaId: p.valem, stage };
 
   if (!mode) {
     return (

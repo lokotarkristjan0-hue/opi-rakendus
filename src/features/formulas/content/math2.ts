@@ -52,7 +52,7 @@ export const math2 = [
     f("kaar", 2, "Joone pikkus ja pöördpind", r`L=\int_a^b\sqrt{1+f'(x)^2}\,dx,\qquad S=2\pi\int_a^bf(x)\sqrt{1+f'(x)^2}\,dx`, r`$L$ – kaare pikkus, $S$ – pöördpinna pindala`, "Köie pikkus, kuplite pindala.", {
       d: [["Väike lõik kõveral on täisnurkse kolmnurga hüpotenuus.", r`dl=\sqrt{dx^2+dy^2}=\sqrt{1+\left(\tfrac{dy}{dx}\right)^2}\,dx`]],
     }),
-    f("keskmine", 1, "Funktsiooni keskmine väärtus", r`\bar f=\frac1{b-a}\int_a^bf(x)\,dx`, r`$[a,b]$ – lõik`, "Keskmine kiirus, vahelduvvoolu keskmine võimsus."),
+    f("keskmine", 2, "Funktsiooni keskmine väärtus", r`\bar f=\frac1{b-a}\int_a^bf(x)\,dx`, r`$[a,b]$ – lõik`, "Keskmine kiirus, vahelduvvoolu keskmine võimsus."),
     f("gauss", 3, "Gaussi integraal", r`\int_{-\infty}^{\infty}e^{-ax^2}\,dx=\sqrt{\frac\pi a}`, r`$a>0$`, "Normaaljaotus, Maxwelli jaotus, kvantmehaanika.", {
       d: [["Tõsta integraal ruutu ja mine polaarkoordinaatidesse.", r`I^2=\iint e^{-a(x^2+y^2)}dx\,dy=\int_0^{2\pi}\!\!\int_0^\infty e^{-ar^2}r\,dr\,d\varphi`], ["Sisemine integraal on nüüd lihtne.", r`I^2=2\pi\cdot\frac1{2a}=\frac\pi a`]],
     }),
@@ -80,7 +80,7 @@ export const math2 = [
   ]),
 
   section("mat", "lin", "Lineaaralgebra", [
-    f("det", 2, "2×2 ja 3×3 determinant", r`\begin{vmatrix}a&b\\c&d\end{vmatrix}=ad-bc,\qquad\begin{vmatrix}a_1&a_2&a_3\\b_1&b_2&b_3\\c_1&c_2&c_3\end{vmatrix}=a_1\begin{vmatrix}b_2&b_3\\c_2&c_3\end{vmatrix}-a_2\begin{vmatrix}b_1&b_3\\c_1&c_3\end{vmatrix}+a_3\begin{vmatrix}b_1&b_2\\c_1&c_2\end{vmatrix}`, r`Suuremad determinandid arendatakse samamoodi rea või veeru järgi`, "Kas süsteemil on ainus lahend (det ≠ 0), ruumalad, vektorkorrutis.", {
+    f("det", 1, "2×2 ja 3×3 determinant", r`\begin{vmatrix}a&b\\c&d\end{vmatrix}=ad-bc,\qquad\begin{vmatrix}a_1&a_2&a_3\\b_1&b_2&b_3\\c_1&c_2&c_3\end{vmatrix}=a_1\begin{vmatrix}b_2&b_3\\c_2&c_3\end{vmatrix}-a_2\begin{vmatrix}b_1&b_3\\c_1&c_3\end{vmatrix}+a_3\begin{vmatrix}b_1&b_2\\c_1&c_2\end{vmatrix}`, r`Suuremad determinandid arendatakse samamoodi rea või veeru järgi`, "Kas süsteemil on ainus lahend (det ≠ 0), ruumalad, vektorkorrutis.", {
       c: { q: "Arvuta 2×2 determinant ridadega ({a}; {b}) ja (3; {d}).", v: { a: [2, 9, 1], b: [2, 9, 1], d: [4, 12, 1] }, f: (v) => v.a * v.d - 3 * v.b, u: "" },
     }),
     f("detom", 3, "Determinandi omadused", r`\det(AB)=\det A\det B,\quad\det A^T=\det A,\quad\det(cA)=c^n\det A,\quad\det A^{-1}=\frac1{\det A}`, r`$A,B$ – $n\times n$ maatriksid`, "Determinandi arvutamine ilma suure arenduseta."),

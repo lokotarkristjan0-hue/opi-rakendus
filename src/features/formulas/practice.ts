@@ -1,7 +1,8 @@
 // Valemite harjutamine: mida küsida, kuidas küsida ja kuidas vastust kontrollida.
 import { findFormula, sheets } from "./content";
 import type { FormulaStat, OwnFormula } from "./store";
-import type { Calc, Formula, FormulaLevel, SheetId } from "./types";
+import { filterOf } from "./stages";
+import type { Calc, Formula, SheetId, StageFilter } from "./types";
 
 export const SESSION_LENGTH = 10;
 
@@ -14,7 +15,7 @@ export type Question =
   | (Base & { kind: "valiNimi"; options: string[]; correct: number })
   | (Base & { kind: "meenuta" });
 
-export type Scope = { sheet: SheetId; sectionId?: string; formulaId?: string; level?: FormulaLevel };
+export type Scope = { sheet: SheetId; sectionId?: string; formulaId?: string; stage?: StageFilter };
 
 type Item = Base & { formula?: Formula };
 
@@ -41,10 +42,10 @@ function itemsIn(scope: Scope, own: OwnFormula[]): Item[] {
   const builtIn = sheets[scope.sheet].sections
     .filter((s) => !scope.sectionId || s.id === scope.sectionId)
     .flatMap((s) => s.formulas)
-    .filter((x) => !scope.level || x.level === scope.level)
+    .filter((x) => !scope.stage || filterOf(x) === scope.stage)
     .map((formula) => ({ formulaId: formula.id, name: formula.name, tex: formula.tex, formula }));
   const mine =
-    scope.sectionId || scope.level
+    scope.sectionId || scope.stage
       ? []
       : own.filter((o) => o.sheet === scope.sheet).map((o) => ({ formulaId: o.id, name: o.name, tex: o.tex }));
   return [...mine, ...builtIn];

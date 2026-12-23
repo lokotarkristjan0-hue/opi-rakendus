@@ -10,6 +10,7 @@ import { Thoughts } from "@/components/formulas/Thoughts";
 import { AppText, Button, EmptyState, Screen, Sticker } from "@/components/ui";
 import { findFormula } from "@/features/formulas/content";
 import { sheetLook } from "@/features/formulas/look";
+import { stageOf } from "@/features/formulas/stages";
 import { useFormulas } from "@/features/formulas/store";
 import type { DeriveStep } from "@/features/formulas/types";
 import { t } from "@/i18n";
@@ -32,7 +33,7 @@ export default function ValemScreen() {
   const sheet = place ? place.sheet : mine!.sheet;
   const look = sheetLook[sheet];
   const { name, tex, where } = place ? place.formula : mine!;
-  const eyebrow = place ? `${place.section.name} · ${t.formulas.levels[place.formula.level]}` : t.formulas.tabs.omad;
+  const eyebrow = place ? `${place.section.name} · ${t.formulas.stage(stageOf(place.formula))}` : t.formulas.tabs.omad;
 
   return (
     <Screen back eyebrow={eyebrow} title={name}>

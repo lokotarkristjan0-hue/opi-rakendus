@@ -13,13 +13,13 @@ import { formulaCount, isSheetId, sheets } from "@/features/formulas/content";
 import { sheetLook } from "@/features/formulas/look";
 import { isFormulaDue } from "@/features/formulas/practice";
 import { useFormulas } from "@/features/formulas/store";
-import type { Formula, FormulaLevel, SheetId } from "@/features/formulas/types";
+import { filterOf, filtersFor, stageOf } from "@/features/formulas/stages";
+import type { Formula, SheetId, StageFilter } from "@/features/formulas/types";
 import { t } from "@/i18n";
 import { colors, space } from "@/theme";
 
 type Tab = "valemid" | "omad" | "motted";
 const TABS: Tab[] = ["valemid", "omad", "motted"];
-const LEVELS: FormulaLevel[] = [1, 2, 3];
 
 export default function ValemilehtScreen() {
   const { leht } = useLocalSearchParams<{ leht: string }>();
@@ -59,14 +59,14 @@ function FormulaList({ id }: { id: SheetId }) {
   const stats = useFormulas((s) => s.stats);
   const now = useNow();
   const [query, setQuery] = useState("");
-  const [level, setLevel] = useState<FormulaLevel | null>(null);
+  const [stage, setStage] = useState<StageFilter | null>(null);
   const [open, setOpen] = useState<string | null>(null);
   const look = sheetLook[id];
 
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);
   const matches = (f: Formula, sectionName: string) => {
     const text = `${f.name} ${f.use} ${sectionName}`.toLowerCase();
-    return (!level || f.level === level) && words.every((w) => text.includes(w));
+    return (!stage || filterOf(f) === stage) && words.every((w) => text.includes(w));
   };
   const sections = sheets[id].sections
     .map((s) => ({ ...s, formulas: s.formulas.filter((f) => matches(f, s.name)) }))
@@ -78,7 +78,7 @@ function FormulaList({ id }: { id: SheetId }) {
   const practice = (jaotis?: string) =>
     router.push({
       pathname: "/valemid/harjuta/[leht]",
-      params: { leht: id, ...(jaotis ? { jaotis } : {}), ...(level ? { tase: String(level) } : {}) },
+      params: { leht: id, ...(jaotis ? { jaotis } : {}), ...(stage ? { tase: stage } : {}) },
     });
 
   return (
@@ -90,11 +90,13 @@ function FormulaList({ id }: { id: SheetId }) {
 
       <Input value={query} onChangeText={setQuery} placeholder={t.formulas.search} accessibilityLabel={t.formulas.search} />
       <View style={styles.pills}>
-        <Pill label={t.formulas.allLevels} selected={level === null} onPress={() => setLevel(null)} color={look.main} />
-        {LEVELS.map((x) => (
-          <Pill key={x} label={t.formulas.levels[x]} selected={level === x} onPress={() => setLevel(x)} color={look.main} />
+        <Pill label={t.formulas.allStages} selected={stage === null} onPress={() => setStage(null)} color={look.main} />
+        {filtersFor(id).map((x) => (
+          <Pill key={x} label={t.formulas.stageFilters[x]} selected={stage === x} onPress={() => setStage(x)} color={look.main} />
         ))}
       </View>
+
+      <AppText variant="small">{t.formulas.stageHint}</AppText>
 
       {sections.length === 0 ? <EmptyState emoji="🔍" title={t.formulas.nothing} text={t.formulas.nothingText} /> : null}
       {sections.map((s) => {
@@ -128,7 +130,7 @@ function FormulaList({ id }: { id: SheetId }) {
                         {f.name}
                       </AppText>
                       {stats[f.id] ? <Ionicons name="checkmark-circle" size={18} color={colors.mint} accessibilityLabel={t.formulas.practiced} /> : null}
-                      <AppText variant="small">{t.formulas.levels[f.level]}</AppText>
+                      <AppText variant="small">{t.formulas.stage(stageOf(f))}</AppText>
                     </View>
                     <MathView tex={f.tex} label={f.name} size={18} />
                   </Sticker>

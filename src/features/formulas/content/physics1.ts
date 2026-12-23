@@ -80,7 +80,7 @@ export const physics1 = [
       c: { q: "Kuul massiga {a} kg ja kiirusega {v} m/s põrkub elastselt seisva {b} kg kuuliga. Leia teise kuuli kiirus.", v: { a: [1, 9, 1], v: [1, 10, 1], b: [1, 9, 1] }, f: (v) => (2 * v.a * v.v) / (v.a + v.b), u: "m/s" },
     }),
     f("restit", 2, "Taastumistegur ja energiakadu", r`e=\frac{v_2'-v_1'}{v_1-v_2},\qquad\Delta E=\frac12\,\frac{m_1m_2}{m_1+m_2}(1-e^2)(v_1-v_2)^2`, r`$e=1$ elastne, $e=0$ täiesti mitteelastne põrge`, "Põrkav pall: kõrgus pärast põrget on e²h."),
-    f("massik", 1, "Massikese", r`\vec r_c=\frac{\sum m_i\vec r_i}{\sum m_i},\qquad M\vec a_c=\vec F_{\text{välis}}`, r`$\vec r_i$ – osade asukohad. Massikese liigub nii, nagu mõjuksid kõik välisjõud ühele punktile`, "Tasakaal, süsteemi liikumine, plahvatused."),
+    f("massik", 2, "Massikese", r`\vec r_c=\frac{\sum m_i\vec r_i}{\sum m_i},\qquad M\vec a_c=\vec F_{\text{välis}}`, r`$\vec r_i$ – osade asukohad. Massikese liigub nii, nagu mõjuksid kõik välisjõud ühele punktile`, "Tasakaal, süsteemi liikumine, plahvatused."),
     f("rakett", 2, "Raketi valem (Tsiolkovski)", r`\Delta v=u\ln\frac{m_0}{m}`, r`$u$ – gaasi väljumiskiirus raketi suhtes, $m_0$ ja $m$ – mass enne ja pärast`, "Kosmoselennud, reaktiivliikumine.", {
       d: [["Impulsi jäävus väikese kütusekoguse väljapaiskamisel.", r`m\,dv=-u\,dm`], ["Eralda muutujad ja integreeri.", r`\Delta v=-u\int_{m_0}^m\frac{dm}m=u\ln\frac{m_0}m`]],
       c: { q: "Gaasi väljumiskiirus on {u} m/s ja rakett kulutab kütust nii, et mass väheneb {k} korda. Leia kiiruse juurdekasv.", v: { u: [2000, 4500, 100], k: [2, 10, 1] }, f: (v) => v.u * Math.log(v.k), u: "m/s" },
@@ -91,7 +91,7 @@ export const physics1 = [
     f("moment", 1, "Jõumoment ja tasakaal", r`M=Fl=rF\sin\alpha,\qquad\sum\vec F=0,\quad\sum\vec M=0`, r`$l$ – jõu õlg telje suhtes`, "Kang, kiiged, redelid. Vali telg sinna, kus mõjub tundmatu jõud.", {
       c: { q: "Kangi lühikesel õlal ({a} cm) on koormis kaaluga {F} N. Kui suur jõud on vaja pikal õlal ({b} cm)?", v: { a: [10, 30, 5], F: [100, 800, 50], b: [60, 150, 10] }, f: (v) => (v.F * v.a) / v.b, u: "N" },
     }),
-    f("poordn", 1, "Pöördliikumise põhivõrrand", r`M=I\varepsilon,\qquad I=\sum m_ir_i^2=\int r^2\,dm`, r`$I$ – inertsimoment (kg·m²), $\varepsilon=\frac{d\omega}{dt}$ – nurkkiirendus`, "Hoorattad, massiga plokid. Newtoni II seaduse vaste pöörlemisele."),
+    f("poordn", 2, "Pöördliikumise põhivõrrand", r`M=I\varepsilon,\qquad I=\sum m_ir_i^2=\int r^2\,dm`, r`$I$ – inertsimoment (kg·m²), $\varepsilon=\frac{d\omega}{dt}$ – nurkkiirendus`, "Hoorattad, massiga plokid. Newtoni II seaduse vaste pöörlemisele."),
     f("inerts", 2, "Inertsimomendid", r`\begin{aligned}\text{ketas, silinder: }&\tfrac12mr^2&\text{rõngas: }&mr^2\\ \text{kera: }&\tfrac25mr^2&\text{kerapind: }&\tfrac23mr^2\\ \text{varras (keskpunkt): }&\tfrac1{12}ml^2&\text{varras (ots): }&\tfrac13ml^2\end{aligned}`, r`Telg läbib massikeset (v.a varda ots)`, "Veeremine, füüsikaline pendel.", {
       d: [["Näide: varras otsa suhtes. Tüki mass on $dm=\\frac ml\\,dx$.", r`I=\int_0^lx^2\frac ml\,dx=\frac{ml^2}3`], ["Näide: ketas. Rõnga mass on $dm=\\frac{m}{\\pi R^2}2\\pi r\\,dr$.", r`I=\int_0^Rr^2\frac{2m}{R^2}r\,dr=\frac{mR^2}2`]],
       c: { q: "Leia {m} kg massiga ja {r} cm raadiusega ühtlase ketta inertsimoment telje suhtes.", v: { m: [1, 20, 1], r: [10, 50, 5] }, f: (v) => 0.5 * v.m * (v.r / 100) ** 2, u: "kg·m²" },
@@ -150,13 +150,13 @@ export const physics1 = [
       c: { q: "Heli kiirus on 340 m/s. Leia {f} Hz sagedusega heli lainepikkus.", v: { f: [100, 2000, 50] }, f: (v) => 340 / v.f, u: "m" },
     }),
     f("keel", 2, "Laine kiirus keelel ja gaasis", r`v_{\text{keel}}=\sqrt{\frac T\mu},\qquad v_{\text{heli}}=\sqrt{\frac{\gamma RT}M}`, r`Keelel: $T$ – pinge, $\mu$ – mass pikkusühiku kohta. Gaasis: $T$ – temperatuur (K), $\gamma$ – adiabaadi näitaja, $M$ – molaarmass`, "Pillikeelte häälestamine, heli kiirus sõltub temperatuurist."),
-    f("seisev", 1, "Seisevlained", r`f_n=n\frac v{2L}\;\text{(kaks sama otsa)},\qquad f_n=(2n-1)\frac v{4L}\;\text{(eri otsad)}`, r`$L$ – keele või toru pikkus, $n=1,2,3,\dots$`, "Pillikeel, vilepill (lahtine toru) ja ühest otsast kinnine toru.", {
+    f("seisev", 2, "Seisevlained", r`f_n=n\frac v{2L}\;\text{(kaks sama otsa)},\qquad f_n=(2n-1)\frac v{4L}\;\text{(eri otsad)}`, r`$L$ – keele või toru pikkus, $n=1,2,3,\dots$`, "Pillikeel, vilepill (lahtine toru) ja ühest otsast kinnine toru.", {
       c: { q: "Pillikeele pikkus on {L} cm ja laine kiirus sellel {v} m/s. Leia põhitooni sagedus.", v: { L: [30, 90, 5], v: [150, 500, 10] }, f: (v) => v.v / (2 * (v.L / 100)), u: "Hz" },
     }),
-    f("doppler", 1, "Doppleri efekt", r`f=f_0\,\frac{c\pm v_v}{c\mp v_a}`, r`$c$ – laine kiirus, $v_v$ – vastuvõtja, $v_a$ – allika kiirus. Ülemised märgid lähenemisel`, "Kiirabisireen, kiirusmõõtja, tähtede liikumine.", {
+    f("doppler", 2, "Doppleri efekt", r`f=f_0\,\frac{c\pm v_v}{c\mp v_a}`, r`$c$ – laine kiirus, $v_v$ – vastuvõtja, $v_a$ – allika kiirus. Ülemised märgid lähenemisel`, "Kiirabisireen, kiirusmõõtja, tähtede liikumine.", {
       c: { q: "Sireen sagedusega {f} Hz läheneb kiirusega {v} m/s. Millist sagedust kuuleb seisja (c = 340 m/s)?", v: { f: [400, 1000, 50], v: [10, 40, 5] }, f: (v) => (v.f * 340) / (340 - v.v), u: "Hz" },
     }),
-    f("detsibell", 1, "Helitugevus detsibellides", r`L=10\lg\frac I{I_0},\qquad I_0=10^{-12}\ \text{W/m}^2`, r`$I$ – heli intensiivsus. Punktallikal $I=\frac P{4\pi r^2}$`, "Müra hindamine: 10 korda tugevam heli on +10 dB.", {
+    f("detsibell", 2, "Helitugevus detsibellides", r`L=10\lg\frac I{I_0},\qquad I_0=10^{-12}\ \text{W/m}^2`, r`$I$ – heli intensiivsus. Punktallikal $I=\frac P{4\pi r^2}$`, "Müra hindamine: 10 korda tugevam heli on +10 dB.", {
       c: { q: "Heli intensiivsus kasvab {k} korda. Mitme detsibelli võrra kasvab helitugevus?", v: { k: [2, 100, 1] }, f: (v) => 10 * Math.log10(v.k), u: "dB" },
     }),
     f("tuiklem", 2, "Tuiklemine", r`f_t=|f_1-f_2|`, r`$f_1,f_2$ – kaks lähedast sagedust`, "Pillide häälestamine kuulmise järgi.", {
@@ -173,7 +173,7 @@ export const physics1 = [
       d: [["Kujuta kehakujulist vedelikuosa. See on tasakaalus, seega kannab ümbritsev vedelik tema kaalu.", r`F=\rho_{\text v}Vg`], ["Rõhud ei sõltu sellest, mis on pinna sees, seega mõjub sama jõud kehale."]],
       c: { q: "Leia vees mõjuv üleslükkejõud kehale ruumalaga {V} dm³ (g = 9,81).", v: { V: [1, 30, 1] }, f: (v) => v.V * G, u: "N" },
     }),
-    f("pidev", 1, "Pidevuse võrrand", r`S_1v_1=S_2v_2`, r`$S$ – toru ristlõikepindala, $v$ – voolukiirus (kokkusurumatu vedelik)`, "Voolik: kitsamas kohas voolab vesi kiiremini."),
+    f("pidev", 2, "Pidevuse võrrand", r`S_1v_1=S_2v_2`, r`$S$ – toru ristlõikepindala, $v$ – voolukiirus (kokkusurumatu vedelik)`, "Voolik: kitsamas kohas voolab vesi kiiremini."),
     f("bernoulli", 2, "Bernoulli võrrand", r`p+\frac{\rho v^2}2+\rho gh=\text{const}`, r`Statsionaarne, hõõrdeta, kokkusurumatu voolamine piki voolujoont`, "Lennukitiib, Venturi toru, vee väljavool.", {
       d: [["Rõhujõudude töö ruumala $\\Delta V$ läbiminekul.", r`A=(p_1-p_2)\Delta V`], ["See läheb kineetilise ja potentsiaalse energia muuduks.", r`(p_1-p_2)\Delta V=\rho\Delta V\left(\frac{v_2^2-v_1^2}2+g(h_2-h_1)\right)`], ["Jaga $\\Delta V$-ga ja rühmita."]],
     }),
@@ -184,7 +184,7 @@ export const physics1 = [
       d: [["Silindrile raadiusega $x$ mõjuv rõhujõud tasakaalustab viskoosse hõõrde.", r`\Delta p\,\pi x^2=-\eta\,2\pi xL\frac{dv}{dx}`], ["Integreeri kiirusprofiil ($v(r)=0$).", r`v(x)=\frac{\Delta p}{4\eta L}(r^2-x^2)`], ["Liida vool üle ristlõike.", r`Q=\int_0^rv\,2\pi x\,dx=\frac{\pi r^4\Delta p}{8\eta L}`]],
     }),
     f("reynolds", 3, "Reynoldsi arv", r`Re=\frac{\rho vL}\eta`, r`$L$ – iseloomulik mõõde (torul läbimõõt)`, "Kas voolamine on laminaarne (torus Re < ~2300) või turbulentne."),
-    f("pindpin", 2, "Pindpinevus ja kapillaarsus", r`F=\sigma l,\qquad\Delta p=\frac{2\sigma}R,\qquad h=\frac{2\sigma\cos\theta}{\rho gr}`, r`$\sigma$ – pindpinevustegur, $R$ – tilga raadius, $\theta$ – märgumisnurk, $r$ – kapillaari raadius. Seebimullil $\Delta p=4\sigma/R$`, "Tilgad, mullid, vee tõus taimedes ja paberis.", {
+    f("pindpin", 1, "Pindpinevus ja kapillaarsus", r`F=\sigma l,\qquad\Delta p=\frac{2\sigma}R,\qquad h=\frac{2\sigma\cos\theta}{\rho gr}`, r`$\sigma$ – pindpinevustegur, $R$ – tilga raadius, $\theta$ – märgumisnurk, $r$ – kapillaari raadius. Seebimullil $\Delta p=4\sigma/R$`, "Tilgad, mullid, vee tõus taimedes ja paberis.", {
       d: [["Lõika tilk pooleks: rõhk hoiab tasakaalus serva pindpinevust.", r`\Delta p\,\pi R^2=\sigma\,2\pi R`], ["Kapillaaris on $R=r/\\cos\\theta$ ja $\\Delta p=\\rho gh$.", r`h=\frac{2\sigma\cos\theta}{\rho gr}`]],
     }),
     f("ns", 3, "Navier'–Stokesi võrrand", r`\rho\left(\frac{\partial\vec v}{\partial t}+(\vec v\cdot\nabla)\vec v\right)=-\nabla p+\eta\nabla^2\vec v+\rho\vec g,\qquad\nabla\cdot\vec v=0`, r`$\vec v$ – kiirusväli, kokkusurumatu vedelik`, "Ilmaennustus, aerodünaamika. Newtoni II seadus vedelikuosakese jaoks."),
@@ -235,7 +235,7 @@ export const physics1 = [
     f("newtonj", 2, "Newtoni jahtumisseadus", r`T(t)=T_k+(T_0-T_k)e^{-kt}`, r`$T_k$ – keskkonna temperatuur, $T_0$ – algtemperatuur, $k$ – jahtumistegur`, "Tee jahtumine, kohtumeditsiin.", {
       d: [["Jahtumiskiirus on võrdeline temperatuuride vahega.", r`\frac{dT}{dt}=-k(T-T_k)`], ["Eralda muutujad ja integreeri.", r`\ln\frac{T-T_k}{T_0-T_k}=-kt`]],
     }),
-    f("sb", 1, "Stefani–Boltzmanni ja Wieni seadus", r`P=\sigma ST^4,\qquad\lambda_{max}T=b`, r`$\sigma=5{,}67\cdot10^{-8}$ W/(m²K⁴), $b=2{,}898\cdot10^{-3}$ m·K, $S$ – pindala; mustal kehal`, "Tähtede temperatuur ja võimsus, kasvuhooneefekt.", {
+    f("sb", 2, "Stefani–Boltzmanni ja Wieni seadus", r`P=\sigma ST^4,\qquad\lambda_{max}T=b`, r`$\sigma=5{,}67\cdot10^{-8}$ W/(m²K⁴), $b=2{,}898\cdot10^{-3}$ m·K, $S$ – pindala; mustal kehal`, "Tähtede temperatuur ja võimsus, kasvuhooneefekt.", {
       c: { q: "Tähe pinnatemperatuur on {T} K. Leia kiirgusmaksimumi lainepikkus nanomeetrites.", v: { T: [3000, 12000, 500] }, f: (v) => 2.898e6 / v.T, u: "nm" },
     }),
   ]),

@@ -15,7 +15,7 @@ export const chemistry = [
       c: { q: "Kolmeetapilise sünteesi iga etapi saagis on {p}%. Leia kogusaagis protsentides.", v: { p: [50, 95, 5] }, f: (v) => 100 * (v.p / 100) ** 3, u: "%" },
     }),
     f("elem", 1, "Elemendi massiprotsent ja lihtsaim valem", r`w(E)=\frac{k\,A_r(E)}{M}\cdot100\%,\qquad x:y:z=\frac{w_1}{A_1}:\frac{w_2}{A_2}:\frac{w_3}{A_3}`, r`$k$ – aatomite arv molekulis, $A_r$ – aatommass`, "Tundmatu aine valemi leidmine põlemisandmetest või koostisest."),
-    f("tihed", 1, "Gaasi suhteline tihedus", r`D=\frac{M_1}{M_2},\qquad\rho=\frac{pM}{RT}`, r`Samal rõhul ja temperatuuril; õhu suhtes $M_2=29$ g/mol`, "Kas gaas on õhust kergem, tundmatu gaasi molaarmass.", {
+    f("tihed", 2, "Gaasi suhteline tihedus", r`D=\frac{M_1}{M_2},\qquad\rho=\frac{pM}{RT}`, r`Samal rõhul ja temperatuuril; õhu suhtes $M_2=29$ g/mol`, "Kas gaas on õhust kergem, tundmatu gaasi molaarmass.", {
       c: { q: "Gaasi tihedus õhu suhtes on {D}. Leia molaarmass (M(õhk) = 29 g/mol).", v: { D: [0.5, 3, 0.1] }, f: (v) => v.D * 29, u: "g/mol" },
     }),
     f("dou", 2, "Küllastamatuse aste", r`DU=\frac{2C+2+N-H-X}2`, r`$C,N,H,X$ – süsiniku, lämmastiku, vesiniku ja halogeeni aatomite arv; hapnik ei loe`, "Mitu tsüklit ja kaksiksidet on molekulis. Benseenituum annab 4.", {
@@ -39,7 +39,7 @@ export const chemistry = [
     f("olek", 1, "Gaasi olekuvõrrand", r`pV=nRT,\qquad\frac{p_1V_1}{T_1}=\frac{p_2V_2}{T_2}`, r`$R=8{,}314$ J/(mol·K); $p$ kPa ja $V$ dm³ annavad samuti õige tulemuse; $T$ kelvinites`, "Gaasi ruumala muudel tingimustel kui normaaltingimused.", {
       c: { q: "Leia {n} mol gaasi ruumala temperatuuril {t} °C ja rõhul 100 kPa.", v: { n: [0.5, 5, 0.5], t: [0, 100, 5] }, f: (v) => (v.n * R * (v.t + 273.15)) / 100, u: "dm³" },
     }),
-    f("dalton", 1, "Daltoni osarõhkude seadus", r`p=\sum p_i,\qquad p_i=x_ip`, r`$p_i$ – osarõhk, $x_i$ – moolimurd (ideaalsel gaasil võrdne ruumalamurruga)`, "Gaasisegud, tasakaalukonstant $K_p$, gaasi kogumine vee kohal."),
+    f("dalton", 2, "Daltoni osarõhkude seadus", r`p=\sum p_i,\qquad p_i=x_ip`, r`$p_i$ – osarõhk, $x_i$ – moolimurd (ideaalsel gaasil võrdne ruumalamurruga)`, "Gaasisegud, tasakaalukonstant $K_p$, gaasi kogumine vee kohal."),
     f("henry", 2, "Henry seadus", r`c=k_Hp`, r`$k_H$ – Henry konstant (sõltub gaasist ja temperatuurist), $p$ – gaasi osarõhk`, "Gaseeritud joogid, sukeldumine, hapnik vees."),
     f("graham", 2, "Grahami seadus", r`\frac{v_1}{v_2}=\sqrt{\frac{M_2}{M_1}}`, r`$v$ – väljavoolu (difusiooni) kiirus, $M$ – molaarmass`, "Isotoopide lahutamine, gaaside levik.", {
       d: [["Samal temperatuuril on molekulide keskmine kineetiline energia sama.", r`\frac{M_1v_1^2}2=\frac{M_2v_2^2}2`]],
@@ -48,15 +48,15 @@ export const chemistry = [
   ]),
 
   section("kem", "term", "Termokeemia", [
-    f("kalor", 1, "Kalorimeetria", r`q=mc\Delta T,\qquad\Delta H=-\frac qn`, r`$q$ – lahuse saadud soojus, $c=4{,}18$ J/(g·K) veel, $n$ – reageerinud aine hulk`, "Reaktsiooni soojusefekti mõõtmine. Eksotermilisel reaktsioonil ΔH < 0.", {
+    f("kalor", 2, "Kalorimeetria", r`q=mc\Delta T,\qquad\Delta H=-\frac qn`, r`$q$ – lahuse saadud soojus, $c=4{,}18$ J/(g·K) veel, $n$ – reageerinud aine hulk`, "Reaktsiooni soojusefekti mõõtmine. Eksotermilisel reaktsioonil ΔH < 0.", {
       c: { q: "{m} g vett soojenes reaktsioonis {T} K võrra. Leia eraldunud soojus (kJ, c = 4,18 J/(g·K)).", v: { m: [50, 500, 50], T: [2, 30, 1] }, f: (v) => (v.m * 4.18 * v.T) / 1000, u: "kJ" },
     }),
-    f("hess", 1, "Hessi seadus", r`\Delta H^\circ=\sum\nu\,\Delta H_f^\circ(\text{saadused})-\sum\nu\,\Delta H_f^\circ(\text{lähteained})`, r`$\Delta H_f^\circ$ – tekkeentalpia (lihtainetel 0), $\nu$ – kordajad`, "Reaktsioonientalpia tabeliandmetest, ka siis, kui otse mõõta ei saa.", {
+    f("hess", 2, "Hessi seadus", r`\Delta H^\circ=\sum\nu\,\Delta H_f^\circ(\text{saadused})-\sum\nu\,\Delta H_f^\circ(\text{lähteained})`, r`$\Delta H_f^\circ$ – tekkeentalpia (lihtainetel 0), $\nu$ – kordajad`, "Reaktsioonientalpia tabeliandmetest, ka siis, kui otse mõõta ei saa.", {
       d: [["Entalpia on olekufunktsioon: tulemus ei sõltu teest."], ["Kujuta tee läbi lihtainete: lagunda lähteained ($-\\Delta H_f$) ja ehita neist saadused ($+\\Delta H_f$)."]],
       c: { q: "CH₄ + 2O₂ → CO₂ + 2H₂O(v), ΔH = −890 kJ/mol. Kui palju soojust eraldub {m} g metaani põlemisel (M = 16 g/mol)?", v: { m: [4, 160, 4] }, f: (v) => (890 * v.m) / 16, u: "kJ" },
     }),
     f("sidemed", 1, "Entalpia sidemeenergiatest", r`\Delta H\approx\sum E(\text{katkevad})-\sum E(\text{tekkivad})`, r`$E$ – sidemeenergiad gaasifaasis (kJ/mol)`, "Ligikaudne hinnang, kui tekkeentalpiaid pole."),
-    f("gibbs", 1, "Gibbsi energia", r`\Delta G=\Delta H-T\Delta S`, r`$\Delta G<0$ – iseeneslik, $\Delta G=0$ – tasakaal. NB! $\Delta S$ on tavaliselt J, $\Delta H$ kJ`, "Kas ja mis temperatuuril reaktsioon toimub: piir on T = ΔH/ΔS.", {
+    f("gibbs", 2, "Gibbsi energia", r`\Delta G=\Delta H-T\Delta S`, r`$\Delta G<0$ – iseeneslik, $\Delta G=0$ – tasakaal. NB! $\Delta S$ on tavaliselt J, $\Delta H$ kJ`, "Kas ja mis temperatuuril reaktsioon toimub: piir on T = ΔH/ΔS.", {
       d: [["Universumi entroopia peab kasvama.", r`\Delta S_{\text{kogu}}=\Delta S-\frac{\Delta H}T>0`], ["Korruta $-T$-ga.", r`\Delta H-T\Delta S<0`]],
       c: { q: "Reaktsiooni ΔH = {H} kJ/mol ja ΔS = {S} J/(mol·K). Mis temperatuurist (K) alates on reaktsioon iseeneslik?", v: { H: [40, 180, 10], S: [100, 250, 10] }, f: (v) => (v.H * 1000) / v.S, u: "K" },
     }),
@@ -71,7 +71,7 @@ export const chemistry = [
   ]),
 
   section("kem", "tas", "Keemiline tasakaal", [
-    f("k", 1, "Tasakaalukonstant", r`\ce{aA + bB <=> cC + dD},\qquad K_c=\frac{[C]^c[D]^d}{[A]^a[B]^b}`, r`Nurksulgudes on tasakaalukontsentratsioonid; tahkeid aineid ja lahustit sisse ei kirjutata`, "Tasakaalusegu koostis (koosta algus–muutus–lõpp tabel).", {
+    f("k", 2, "Tasakaalukonstant", r`\ce{aA + bB <=> cC + dD},\qquad K_c=\frac{[C]^c[D]^d}{[A]^a[B]^b}`, r`Nurksulgudes on tasakaalukontsentratsioonid; tahkeid aineid ja lahustit sisse ei kirjutata`, "Tasakaalusegu koostis (koosta algus–muutus–lõpp tabel).", {
       d: [["Tasakaalus on päri- ja vastassuunalise elementaarreaktsiooni kiirused võrdsed.", r`k_1[A]^a[B]^b=k_{-1}[C]^c[D]^d`], ["Jaga konstandid.", r`K=\frac{k_1}{k_{-1}}`]],
       c: { q: "Reaktsioonis A ⇌ B on K = {K} ja algul on ainult A, 1 mol/dm³. Leia B tasakaalukontsentratsioon.", v: { K: [0.5, 9, 0.5] }, f: (v) => v.K / (1 + v.K), u: "mol/dm³" },
     }),
@@ -93,10 +93,10 @@ export const chemistry = [
   ]),
 
   section("kem", "hap", "Happed ja alused", [
-    f("ph", 1, "pH ja vee ioonkorrutis", r`pH=-\lg[\ce{H+}],\qquad pH+pOH=14,\qquad K_w=[\ce{H+}][\ce{OH-}]=10^{-14}`, r`Kontsentratsioonid mol/dm³, 25 °C`, "Tugevate hapete ja aluste lahused.", {
+    f("ph", 2, "pH ja vee ioonkorrutis", r`pH=-\lg[\ce{H+}],\qquad pH+pOH=14,\qquad K_w=[\ce{H+}][\ce{OH-}]=10^{-14}`, r`Kontsentratsioonid mol/dm³, 25 °C`, "Tugevate hapete ja aluste lahused.", {
       c: { q: "Leia 0,00{c} mol/dm³ HCl lahuse pH.", v: { c: [1, 9, 1] }, f: (v) => -Math.log10(v.c / 1000), u: "" },
     }),
-    f("ka", 1, "Dissotsiatsioonikonstant", r`K_a=\frac{[\ce{H+}][\ce{A-}]}{[\ce{HA}]},\qquad pK_a=-\lg K_a,\qquad K_aK_b=K_w`, r`$K_a$ – happe, $K_b$ – tema konjugeeritud aluse konstant`, "Nõrgad happed ja alused, hapete tugevuse võrdlus."),
+    f("ka", 2, "Dissotsiatsioonikonstant", r`K_a=\frac{[\ce{H+}][\ce{A-}]}{[\ce{HA}]},\qquad pK_a=-\lg K_a,\qquad K_aK_b=K_w`, r`$K_a$ – happe, $K_b$ – tema konjugeeritud aluse konstant`, "Nõrgad happed ja alused, hapete tugevuse võrdlus."),
     f("norkh", 2, "Nõrga happe pH", r`[\ce{H+}]\approx\sqrt{K_ac},\qquad pH\approx\frac12(pK_a-\lg c)`, r`$c$ – happe kontsentratsioon; kehtib, kui dissotsieerub alla ~5%`, "Äädikhape, sipelghape. Nõrga aluse jaoks sama valem pOH leidmiseks.", {
       d: [["Kui dissotsieerub $x$, siis $[\\ce{H+}]=[\\ce{A-}]=x$.", r`K_a=\frac{x^2}{c-x}`], ["Kui $x\\ll c$, siis $c-x\\approx c$.", r`x=\sqrt{K_ac}`]],
       c: { q: "Leia äädikhappe (pKa = 4,76) lahuse pH, kui kontsentratsioon on 0,{c} mol/dm³.", v: { c: [1, 9, 1] }, f: (v) => (4.76 - Math.log10(v.c / 10)) / 2, u: "" },
@@ -109,7 +109,7 @@ export const chemistry = [
     f("amfo", 3, "Amfolüüdi pH ja isoelektriline punkt", r`pH\approx\frac{pK_{a1}+pK_{a2}}2`, r`Vahevorm, nt $\ce{HCO3-}$ või aminohappe tsvitterioon`, "Hapusoolade lahused, aminohapete pI.", {
       c: { q: "Aminohappe pKa väärtused on 2,{a} ja 9,{b}. Leia isoelektriline punkt.", v: { a: [0, 9, 1], b: [1, 9, 1] }, f: (v) => (2 + v.a / 10 + 9 + v.b / 10) / 2, u: "" },
     }),
-    f("tiit", 1, "Tiitrimine", r`\frac{c_hV_h}{\nu_h}=\frac{c_aV_a}{\nu_a}`, r`$h$ – hape, $a$ – alus, $\nu$ – kordajad reaktsioonivõrrandis`, "Tundmatu kontsentratsiooni leidmine.", {
+    f("tiit", 2, "Tiitrimine", r`\frac{c_hV_h}{\nu_h}=\frac{c_aV_a}{\nu_a}`, r`$h$ – hape, $a$ – alus, $\nu$ – kordajad reaktsioonivõrrandis`, "Tundmatu kontsentratsiooni leidmine.", {
       c: { q: "{V} cm³ H₂SO₄ lahuse neutraliseerimiseks kulus {b} cm³ 0,1 mol/dm³ NaOH lahust. Leia happe kontsentratsioon.", v: { V: [10, 25, 5], b: [10, 40, 2] }, f: (v) => (0.1 * v.b) / (2 * v.V), u: "mol/dm³" },
     }),
     f("ioont", 3, "Ioontugevus ja aktiivsustegur", r`I=\frac12\sum c_iz_i^2,\qquad\lg\gamma_i=-0{,}509\,z_i^2\sqrt I`, r`$z_i$ – iooni laeng, $\gamma_i$ – aktiivsustegur (Debye–Hückeli piirseadus, lahjad lahused 25 °C)`, "Täpsed pH- ja lahustuvusarvutused.", {
@@ -122,7 +122,7 @@ export const chemistry = [
       c: { q: "Reaktsioon on aine A suhtes teist järku. Mitu korda kasvab kiirus, kui [A] suureneb {k} korda?", v: { k: [2, 9, 0.5] }, f: (v) => v.k ** 2, u: "" },
     }),
     f("jark0", 2, "Nullindat järku reaktsioon", r`[A]=[A]_0-kt,\qquad t_{1/2}=\frac{[A]_0}{2k}`, r`Kiirus ei sõltu kontsentratsioonist`, "Küllastunud katalüsaator või ensüüm, alkoholi lagunemine."),
-    f("jark1", 1, "Esimest järku reaktsioon", r`[A]=[A]_0e^{-kt},\qquad\ln\frac{[A]_0}{[A]}=kt,\qquad t_{1/2}=\frac{\ln2}k`, r`$k$ ühik on s⁻¹; graafik $\ln[A]$ ajast on sirge`, "Lagunemisreaktsioonid, ravimid organismis, radioaktiivsus.", {
+    f("jark1", 2, "Esimest järku reaktsioon", r`[A]=[A]_0e^{-kt},\qquad\ln\frac{[A]_0}{[A]}=kt,\qquad t_{1/2}=\frac{\ln2}k`, r`$k$ ühik on s⁻¹; graafik $\ln[A]$ ajast on sirge`, "Lagunemisreaktsioonid, ravimid organismis, radioaktiivsus.", {
       d: [["Kiiruse võrrand.", r`\frac{d[A]}{dt}=-k[A]`], ["Eralda muutujad ja integreeri.", r`\ln\frac{[A]}{[A]_0}=-kt`]],
       c: { q: "Esimest järku reaktsiooni poolestusaeg on {T} min. Mitu protsenti lähteainest on alles {t} min pärast?", v: { T: [20, 60, 5], t: [10, 120, 10] }, f: (v) => 100 * 0.5 ** (v.t / v.T), u: "%" },
     }),
@@ -130,7 +130,7 @@ export const chemistry = [
       d: [["Eralda muutujad.", r`-\frac{d[A]}{[A]^2}=k\,dt`], ["Integreeri.", r`\frac1{[A]}-\frac1{[A]_0}=kt`]],
       c: { q: "Teist järku reaktsioonis [A]₀ = 1 mol/dm³ ja k = 0,0{k} dm³/(mol·s). Leia [A] 60 s pärast.", v: { k: [1, 9, 1] }, f: (v) => 1 / (1 + 0.6 * v.k), u: "mol/dm³" },
     }),
-    f("arrhenius", 1, "Arrheniuse võrrand", r`k=Ae^{-E_a/RT},\qquad\ln\frac{k_2}{k_1}=\frac{E_a}R\left(\frac1{T_1}-\frac1{T_2}\right)`, r`$E_a$ – aktivatsioonienergia (J/mol), $A$ – sagedustegur, $T$ kelvinites`, "Temperatuuri mõju kiirusele, aktivatsioonienergia leidmine kahest mõõtmisest.", {
+    f("arrhenius", 2, "Arrheniuse võrrand", r`k=Ae^{-E_a/RT},\qquad\ln\frac{k_2}{k_1}=\frac{E_a}R\left(\frac1{T_1}-\frac1{T_2}\right)`, r`$E_a$ – aktivatsioonienergia (J/mol), $A$ – sagedustegur, $T$ kelvinites`, "Temperatuuri mõju kiirusele, aktivatsioonienergia leidmine kahest mõõtmisest.", {
       d: [["Võta logaritm.", r`\ln k=\ln A-\frac{E_a}{RT}`], ["Lahuta kahe temperatuuri võrrandid, $\\ln A$ kaob."]],
       c: { q: "Aktivatsioonienergia on {E} kJ/mol. Mitu korda kasvab kiirus, kui temperatuur tõuseb 298 K pealt 308 K peale?", v: { E: [30, 100, 5] }, f: (v) => Math.exp(((v.E * 1000) / R) * (1 / 298 - 1 / 308)), u: "" },
     }),
@@ -151,7 +151,7 @@ export const chemistry = [
   ]),
 
   section("kem", "red", "Elektrokeemia", [
-    f("emj", 1, "Galvaanielemendi elektromotoorjõud", r`E^\circ=E^\circ_{\text{katood}}-E^\circ_{\text{anood}}`, r`$E^\circ$ – standardsed redutseerumispotentsiaalid; katoodil toimub redutseerumine`, "Patareid, metallide pingerida, korrosioon.", {
+    f("emj", 2, "Galvaanielemendi elektromotoorjõud", r`E^\circ=E^\circ_{\text{katood}}-E^\circ_{\text{anood}}`, r`$E^\circ$ – standardsed redutseerumispotentsiaalid; katoodil toimub redutseerumine`, "Patareid, metallide pingerida, korrosioon.", {
       c: { q: "Katoodi E° = 0,{a} V ja anoodi E° = −0,{b} V. Leia elemendi elektromotoorjõud.", v: { a: [1, 9, 1], b: [1, 9, 1] }, f: (v) => (v.a + v.b) / 10, u: "V" },
     }),
     f("gibbse", 2, "Elektromotoorjõud ja Gibbsi energia", r`\Delta G=-zFE,\qquad\ln K=\frac{zFE^\circ}{RT}`, r`$z$ – ülekantud elektronide arv, $F=96485$ C/mol`, "Patarei maksimaalne töö, redoksreaktsiooni tasakaalukonstant.", {
@@ -161,7 +161,7 @@ export const chemistry = [
       d: [["Võta Gibbsi energia sõltuvus koostisest.", r`\Delta G=\Delta G^\circ+RT\ln Q`], ["Asenda $\\Delta G=-zFE$ ja jaga $-zF$-ga.", r`E=E^\circ-\frac{RT}{zF}\ln Q`]],
       c: { q: "Vesinikelektroodi potentsiaal on E = −0,0592·pH. Leia potentsiaal, kui pH = {p}.", v: { p: [1, 14, 0.5] }, f: (v) => -0.0592 * v.p, u: "V" },
     }),
-    f("faraday", 1, "Faraday seadus", r`m=\frac{MIt}{zF},\qquad n(e^-)=\frac{It}F`, r`$I$ – vool (A), $t$ – aeg (s), $z$ – elektronide arv ühe osakese kohta`, "Elektrolüüs, metallide katmine.", {
+    f("faraday", 2, "Faraday seadus", r`m=\frac{MIt}{zF},\qquad n(e^-)=\frac{It}F`, r`$I$ – vool (A), $t$ – aeg (s), $z$ – elektronide arv ühe osakese kohta`, "Elektrolüüs, metallide katmine.", {
       d: [["Laeng $q=It$ vastab elektronide hulgale $q/F$. Ühe osakese jaoks kulub $z$ elektroni.", r`n=\frac{It}{zF}`]],
       c: { q: "Vase (M = 63,5 g/mol, z = 2) elektrolüüsil on vool {I} A ja aeg {t} min. Leia sadenenud vase mass.", v: { I: [1, 10, 0.5], t: [10, 120, 10] }, f: (v) => (63.5 * v.I * v.t * 60) / (2 * 96485), u: "g" },
     }),
@@ -186,7 +186,7 @@ export const chemistry = [
   ]),
 
   section("kem", "aat", "Aatom, molekul ja kristall", [
-    f("foot", 1, "Kvandi energia", r`E=h\nu=\frac{hc}\lambda,\qquad E_m=\frac{N_Ahc}\lambda=\frac{119{,}6\ \text{MJ}\cdot\text{nm/mol}}{\lambda}`, r`$h=6{,}626\cdot10^{-34}$ J·s, $\lambda$ – lainepikkus, $E_m$ – energia mooli footonite kohta`, "Kas valgus lõhub keemilise sideme.", {
+    f("foot", 2, "Kvandi energia", r`E=h\nu=\frac{hc}\lambda,\qquad E_m=\frac{N_Ahc}\lambda=\frac{119{,}6\ \text{MJ}\cdot\text{nm/mol}}{\lambda}`, r`$h=6{,}626\cdot10^{-34}$ J·s, $\lambda$ – lainepikkus, $E_m$ – energia mooli footonite kohta`, "Kas valgus lõhub keemilise sideme.", {
       c: { q: "Leia footonite energia mooli kohta (kJ/mol), kui λ = {l} nm.", v: { l: [200, 800, 20] }, f: (v) => 119627 / v.l, u: "kJ/mol" },
     }),
     f("rydb", 2, "Vesinikusarnase aatomi tasemed", r`E_n=-13{,}6\ \text{eV}\cdot\frac{Z^2}{n^2}`, r`$Z$ – tuumalaeng, $n$ – peakvantarv`, "Ioniseerimisenergia, spektrijooned.", {
@@ -200,7 +200,7 @@ export const chemistry = [
     f("sidekord", 2, "Sidekord", r`BO=\frac{n_{\text{siduvad}}-n_{\text{lõdvendavad}}}2`, r`$n$ – elektronide arv molekulaarorbitaalidel`, "Kas molekul on püsiv; O₂ sidekord on 2 ja kaks paardumata elektroni.", {
       c: { q: "Molekulis on {a} siduvat ja {b} lõdvendavat elektroni. Leia sidekord.", v: { a: [6, 10, 1], b: [2, 5, 1] }, f: (v) => (v.a - v.b) / 2, u: "" },
     }),
-    f("formal", 1, "Formaalne laeng", r`FC=V-N-\frac B2`, r`$V$ – valentselektronid, $N$ – vabade paaride elektronid, $B$ – sidemete elektronid`, "Parima Lewise struktuuri valik."),
+    f("formal", 2, "Formaalne laeng", r`FC=V-N-\frac B2`, r`$V$ – valentselektronid, $N$ – vabade paaride elektronid, $B$ – sidemete elektronid`, "Parima Lewise struktuuri valik."),
     f("magnet", 3, "Magnetmoment paardumata elektronidest", r`\mu=\sqrt{n(n+2)}\ \mu_B`, r`$n$ – paardumata elektronide arv, $\mu_B$ – Bohri magneton`, "Kompleksühendite kõrge- ja madalaspinniline olek.", {
       c: { q: "Iooni paardumata elektronide arv on {n}. Leia magnetmoment (μB).", v: { n: [1, 7, 1] }, f: (v) => Math.sqrt(v.n * (v.n + 2)), u: "μB" },
     }),
@@ -213,13 +213,13 @@ export const chemistry = [
   ]),
 
   section("kem", "ana", "Analüüs ja spektroskoopia", [
-    f("lb", 1, "Lamberti–Beeri seadus", r`A=\lg\frac{I_0}I=\varepsilon cl`, r`$A$ – neelduvus, $\varepsilon$ – molaarne neeldumistegur (dm³/(mol·cm)), $l$ – küveti pikkus (cm)`, "Lahuse kontsentratsiooni mõõtmine värvuse järgi.", {
+    f("lb", 2, "Lamberti–Beeri seadus", r`A=\lg\frac{I_0}I=\varepsilon cl`, r`$A$ – neelduvus, $\varepsilon$ – molaarne neeldumistegur (dm³/(mol·cm)), $l$ – küveti pikkus (cm)`, "Lahuse kontsentratsiooni mõõtmine värvuse järgi.", {
       d: [["Õhuke kiht neelab valgust võrdeliselt intensiivsuse ja kontsentratsiooniga.", r`dI=-k\,c\,I\,dx`], ["Integreeri ja mine kümnendlogaritmile.", r`\lg\frac{I_0}I=\frac k{\ln10}cl=\varepsilon cl`]],
       c: { q: "Lahuse neelduvus on 0,{A} ja ε = 1000 dm³/(mol·cm), l = 1 cm. Leia kontsentratsioon (mmol/dm³).", v: { A: [1, 9, 1] }, f: (v) => v.A / 10, u: "mmol/dm³" },
     }),
     f("ir", 3, "Sideme võnkesagedus", r`\tilde\nu=\frac1{2\pi c}\sqrt{\frac k\mu},\qquad\mu=\frac{m_1m_2}{m_1+m_2}`, r`$\tilde\nu$ – lainearv, $k$ – sideme jõukonstant, $\mu$ – taandatud mass`, "Infrapunaspektrid: miks C–H neeldub kõrgemal kui C–C."),
     f("nmr", 3, "TMR keemiline nihe ja lõhenemine", r`\delta=\frac{\nu-\nu_{TMS}}{\nu_0}\cdot10^6,\qquad N_{\text{jooned}}=n+1`, r`$\delta$ – nihe (ppm), $\nu_0$ – seadme sagedus, $n$ – võrdväärsete naaberprootonite arv`, "Orgaanilise ühendi struktuuri määramine."),
-    f("rf", 1, "Kromatograafia", r`R_f=\frac{\text{laigu tee}}{\text{lahusti tee}},\qquad R_s=\frac{2(t_2-t_1)}{w_1+w_2}`, r`$t$ – väljumisajad, $w$ – piikide laiused, $R_s$ – lahutusvõime`, "Ainete eraldamine ja tuvastamine.", {
+    f("rf", 2, "Kromatograafia", r`R_f=\frac{\text{laigu tee}}{\text{lahusti tee}},\qquad R_s=\frac{2(t_2-t_1)}{w_1+w_2}`, r`$t$ – väljumisajad, $w$ – piikide laiused, $R_s$ – lahutusvõime`, "Ainete eraldamine ja tuvastamine.", {
       c: { q: "Aine laik liikus {a} cm ja lahusti front 10 cm. Leia Rf.", v: { a: [1, 9, 0.5] }, f: (v) => v.a / 10, u: "" },
     }),
     f("ee", 3, "Optiline pöörang ja enantiomeerne liig", r`[\alpha]=\frac\alpha{l\,c},\qquad ee=\frac{|R-S|}{R+S}\cdot100\%`, r`$l$ – toru pikkus (dm), $c$ – kontsentratsioon (g/cm³)`, "Kiraalsed ühendid, ravimite puhtus."),

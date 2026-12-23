@@ -143,8 +143,19 @@ export const et = {
     names: { matemaatika: "Matemaatika", fyysika: "Füüsika", keemia: "Keemia" },
     count: (n: number) => `${n} valemit`,
     tabs: { valemid: "Valemid", omad: "Minu valemid", motted: "Minu mõtted" },
-    levels: { 1: "Gümnaasium", 2: "Olümpiaad", 3: "Ülikool" },
-    allLevels: "Kõik",
+    stage: (s: number | "gümn" | "olümp" | "ülik") =>
+      typeof s === "number" ? `${s}. klass` : { gümn: "Gümnaasium", olümp: "Olümpiaad", ülik: "Ülikool" }[s],
+    stageFilters: {
+      põhi: "Põhikool",
+      "10": "10. klass",
+      "11": "11. klass",
+      "12": "12. klass",
+      gümn: "Gümnaasium",
+      olümp: "Olümpiaad",
+      ülik: "Ülikool",
+    },
+    allStages: "Kõik",
+    stageHint: "Klass näitab, millal teemaga koolis tavaliselt algust tehakse. Sinu koolis võib järjekord olla teine.",
     search: "Otsi valemit, nt pendel või integraal",
     progress: (learned: number, all: number, due: number) =>
       `Harjutatud ${learned} / ${all} valemit.${due > 0 ? ` Kordamist ootab ${due}.` : ""}`,

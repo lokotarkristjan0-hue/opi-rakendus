@@ -45,7 +45,7 @@ export const math1 = [
     f("liitintress", 1, "Liitprotsendi valem", r`A=A_0\left(1+\frac{p}{100}\right)^n`, r`$A_0$ – algväärtus, $p$ – muutus protsentides perioodi kohta, $n$ – perioodide arv`, "Hoiused, laenud, rahvastik. Kahanemisel on p negatiivne.", {
       c: { q: "Hoiusele pannakse {A} eurot, aastaintress on {p}%. Kui palju raha on seal {n} aasta pärast?", v: { A: [500, 3000, 100], p: [2, 8, 0.5], n: [2, 10, 1] }, f: (v) => v.A * (1 + v.p / 100) ** v.n, u: "€" },
     }),
-    f("absvorratus", 1, "Kolmnurga võrratus", r`|a+b|\le|a|+|b|`, r`$a,b$ – reaalarvud, kompleksarvud või vektorid`, "Hinnangud analüüsis, piirväärtuse tõestused, vektorite summa pikkus."),
+    f("absvorratus", 2, "Kolmnurga võrratus", r`|a+b|\le|a|+|b|`, r`$a,b$ – reaalarvud, kompleksarvud või vektorid`, "Hinnangud analüüsis, piirväärtuse tõestused, vektorite summa pikkus."),
   ]),
 
   section("mat", "vorr", "Võrratused", [
@@ -117,7 +117,7 @@ export const math1 = [
     }),
     f("korrutissumma", 2, "Korrutis summaks", r`\begin{aligned}\sin\alpha\cos\beta&=\tfrac12[\sin(\alpha+\beta)+\sin(\alpha-\beta)]\\ \cos\alpha\cos\beta&=\tfrac12[\cos(\alpha-\beta)+\cos(\alpha+\beta)]\\ \sin\alpha\sin\beta&=\tfrac12[\cos(\alpha-\beta)-\cos(\alpha+\beta)]\end{aligned}`, r`$\alpha,\beta$ – nurgad`, "Trigonomeetrilised integraalid, Fourier' rea kordajad, signaalide segamine."),
     f("kolmekordne", 2, "Kolmekordne nurk", r`\sin3\alpha=3\sin\alpha-4\sin^3\alpha,\qquad\cos3\alpha=4\cos^3\alpha-3\cos\alpha`, r`$\alpha$ – nurk`, "Kuupvõrrandi trigonomeetriline lahendamine, olümpiaadigeomeetria."),
-    f("abinurk", 1, "Abinurga valem", r`a\sin x+b\cos x=\sqrt{a^2+b^2}\,\sin(x+\varphi)`, r`$\cos\varphi=\frac{a}{\sqrt{a^2+b^2}}$, $\sin\varphi=\frac{b}{\sqrt{a^2+b^2}}$`, "Avaldise suurim ja vähim väärtus, kahe samasagedusliku võnkumise liitmine.", {
+    f("abinurk", 2, "Abinurga valem", r`a\sin x+b\cos x=\sqrt{a^2+b^2}\,\sin(x+\varphi)`, r`$\cos\varphi=\frac{a}{\sqrt{a^2+b^2}}$, $\sin\varphi=\frac{b}{\sqrt{a^2+b^2}}$`, "Avaldise suurim ja vähim väärtus, kahe samasagedusliku võnkumise liitmine.", {
       c: { q: "Leia avaldise {a}·sin x + {b}·cos x suurim väärtus.", v: { a: [2, 12, 1], b: [2, 12, 1] }, f: (v) => Math.hypot(v.a, v.b), u: "" },
     }),
     f("weier", 2, "Universaalne asendus", r`t=\tan\frac x2:\quad\sin x=\frac{2t}{1+t^2},\;\cos x=\frac{1-t^2}{1+t^2},\;dx=\frac{2\,dt}{1+t^2}`, r`$x\neq\pi+2\pi k$`, "Muudab trigonomeetrilise integraali või võrrandi murdavaldiseks."),
@@ -196,7 +196,7 @@ export const math1 = [
       c: { q: "Leia punktide (1; {a}) ja ({b}; 2) vaheline kaugus.", v: { a: [4, 12, 1], b: [3, 12, 1] }, f: (v) => Math.hypot(v.b - 1, v.a - 2), u: "" },
     }),
     f("sirge", 1, "Sirge võrrand", r`y-y_1=k(x-x_1),\qquad k=\frac{y_2-y_1}{x_2-x_1}`, r`$k$ – tõus, $(x_1,y_1)$ – punkt sirgel`, "Puutuja võrrand, lineaarne sõltuvus. Ristuvatel sirgetel k₁k₂ = −1."),
-    f("punktsirge", 1, "Punkti kaugus sirgest", r`d=\frac{|Ax_0+By_0+C|}{\sqrt{A^2+B^2}}`, r`Sirge $Ax+By+C=0$, punkt $(x_0,y_0)$. Tasandi jaoks lisandub $Cz_0$ analoogselt`, "Kõrguse leidmine, ringjoone ja sirge vastastikune asend.", {
+    f("punktsirge", 2, "Punkti kaugus sirgest", r`d=\frac{|Ax_0+By_0+C|}{\sqrt{A^2+B^2}}`, r`Sirge $Ax+By+C=0$, punkt $(x_0,y_0)$. Tasandi jaoks lisandub $Cz_0$ analoogselt`, "Kõrguse leidmine, ringjoone ja sirge vastastikune asend.", {
       d: [["Sirge normaal on $\\vec n=(A,B)$. Võta sirgelt punkt $P_1(x_1,y_1)$ ja projitseeri vektor $\\overrightarrow{P_1P_0}$ normaalile.", r`d=\frac{|A(x_0-x_1)+B(y_0-y_1)|}{\sqrt{A^2+B^2}}`], ["Kuna $Ax_1+By_1=-C$, saad valemi.", r`d=\frac{|Ax_0+By_0+C|}{\sqrt{A^2+B^2}}`]],
       c: { q: "Leia punkti ({x}; {y}) kaugus sirgest 3x + 4y + {c} = 0.", v: { x: [1, 9, 1], y: [1, 9, 1], c: [1, 15, 1] }, f: (v) => (3 * v.x + 4 * v.y + v.c) / 5, u: "" },
     }),
@@ -253,10 +253,10 @@ export const math1 = [
     }),
     f("cht", 3, "Tsebõšovi võrratus", r`P(|X-\mu|\ge k\sigma)\le\frac1{k^2}`, r`$k>0$; kehtib igal lõpliku dispersiooniga jaotusel`, "Hinnang ka siis, kui jaotust ei teata. Suurte arvude seaduse tõestus."),
     f("cltt", 3, "Tsentraalne piirteoreem", r`\frac{\bar X-\mu}{\sigma/\sqrt n}\;\xrightarrow{\;d\;}\;N(0,1)`, r`$\bar X$ – $n$ sõltumatu sama jaotusega suuruse keskmine`, "Miks keskmised jaotuvad normaaljaotuse järgi; usaldusvahemikud."),
-    f("usaldus", 3, "Keskmise usaldusvahemik", r`\bar x\pm t_{n-1}\,\frac{s}{\sqrt n},\qquad s^2=\frac{1}{n-1}\sum(x_i-\bar x)^2`, r`$s$ – valimi standardhälve, $t_{n-1}$ – Studenti kvantiil (suure $n$ korral 95% jaoks ≈ 1,96)`, "Laboritöö tulemuse määramatus, küsitlused.", {
+    f("usaldus", 1, "Keskmise usaldusvahemik", r`\bar x\pm t_{n-1}\,\frac{s}{\sqrt n},\qquad s^2=\frac{1}{n-1}\sum(x_i-\bar x)^2`, r`$s$ – valimi standardhälve, $t_{n-1}$ – Studenti kvantiil (suure $n$ korral 95% jaoks ≈ 1,96)`, "Laboritöö tulemuse määramatus, küsitlused.", {
       c: { q: "{n} mõõtmise standardhälve on {s}. Leia keskmise standardviga s/√n.", v: { n: [9, 100, 1], s: [1, 10, 0.5] }, f: (v) => v.s / Math.sqrt(v.n), u: "" },
     }),
-    f("korr", 3, "Kovariatsioon ja korrelatsioon", r`\operatorname{cov}(X,Y)=E(XY)-EX\,EY,\qquad\rho=\frac{\operatorname{cov}(X,Y)}{\sigma_X\sigma_Y}`, r`$-1\le\rho\le1$`, "Kui tugev on lineaarne seos. Korrelatsioon ei tähenda põhjuslikkust."),
+    f("korr", 1, "Kovariatsioon ja korrelatsioon", r`\operatorname{cov}(X,Y)=E(XY)-EX\,EY,\qquad\rho=\frac{\operatorname{cov}(X,Y)}{\sigma_X\sigma_Y}`, r`$-1\le\rho\le1$`, "Kui tugev on lineaarne seos. Korrelatsioon ei tähenda põhjuslikkust."),
     f("vahimruut", 3, "Vähimruutude sirge", r`y=a+bx,\qquad b=\frac{\sum(x_i-\bar x)(y_i-\bar y)}{\sum(x_i-\bar x)^2},\qquad a=\bar y-b\bar x`, r`$(x_i,y_i)$ – mõõtmised, $\bar x,\bar y$ – keskmised`, "Katseandmetele sirge sobitamine, nt laboritöös tõusu leidmine.", {
       d: [["Minimeeri vigade ruutude summa.", r`Q(a,b)=\sum(y_i-a-bx_i)^2`], ["Osatuletis $a$ järgi nulliks: sirge läbib keskmist punkti.", r`a=\bar y-b\bar x`], ["Asenda ja võta osatuletis $b$ järgi.", r`\sum(x_i-\bar x)\left[(y_i-\bar y)-b(x_i-\bar x)\right]=0`]],
     }),
@@ -264,7 +264,7 @@ export const math1 = [
   ]),
 
   section("mat", "arv", "Arvuteooria", [
-    f("sytvyk", 1, "SÜT ja VÜK seos", r`\gcd(a,b)\cdot\operatorname{lcm}(a,b)=a\,b`, r`$\gcd$ – suurim ühistegur (SÜT), $\operatorname{lcm}$ – vähim ühiskordne (VÜK)`, "VÜK leidmine Eukleidese algoritmi abil."),
+    f("sytvyk", 2, "SÜT ja VÜK seos", r`\gcd(a,b)\cdot\operatorname{lcm}(a,b)=a\,b`, r`$\gcd$ – suurim ühistegur (SÜT), $\operatorname{lcm}$ – vähim ühiskordne (VÜK)`, "VÜK leidmine Eukleidese algoritmi abil."),
     f("eukalg", 2, "Eukleidese algoritm", r`\gcd(a,b)=\gcd(b,\;a\bmod b)`, r`$a\bmod b$ – jääk $a$ jagamisel $b$-ga; korda, kuni jääk on 0`, "SÜT leidmine kiiresti, taandumatu murru tõestus.", {
       d: [["Kirjuta $a=qb+r$. Kui $d$ jagab arve $a$ ja $b$, siis jagab ta ka $r=a-qb$."], ["Vastupidi, $b$ ja $r$ ühistegur jagab ka arvu $a$. Ühistegurid on samad."]],
       c: { q: "Leia SÜT(12 · {a}; 12 · {b}).", v: { a: [5, 40, 1], b: [5, 40, 1] }, f: (v) => { let a = v.a * 12, b = v.b * 12; while (b) [a, b] = [b, a % b]; return a; }, u: "" },

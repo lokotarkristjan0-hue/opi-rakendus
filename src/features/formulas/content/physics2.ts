@@ -45,7 +45,7 @@ export const physics2 = [
       c: { q: "Kondensaator {C} μF tühjeneb läbi {R} kΩ takisti. Mitu protsenti laengust on alles 1 s pärast?", v: { C: [100, 500, 50], R: [5, 20, 1] }, f: (v) => 100 * Math.exp(-1 / (v.C * 1e-6 * v.R * 1e3)), u: "%" },
     }),
     f("voolut", 2, "Voolutihedus", r`\vec j=nq\vec v,\qquad\vec j=\frac{\vec E}\rho`, r`$n$ – laengukandjate kontsentratsioon, $v$ – triivikiirus`, "Elektronide triivikiirus on vaid murdosa mm/s."),
-    f("elektrol", 1, "Faraday elektrolüüsi seadus", r`m=\frac{M\,I\,t}{zF}`, r`$M$ – molaarmass, $z$ – ülekantud elektronide arv, $F=96485$ C/mol`, "Metallide katmine, elektrolüüs."),
+    f("elektrol", 2, "Faraday elektrolüüsi seadus", r`m=\frac{M\,I\,t}{zF}`, r`$M$ – molaarmass, $z$ – ülekantud elektronide arv, $F=96485$ C/mol`, "Metallide katmine, elektrolüüs."),
   ]),
 
   section("fys", "mag", "Magnetism ja induktsioon", [
@@ -81,7 +81,7 @@ export const physics2 = [
       d: [["Kirjuta vool $I=I_me^{i\\omega t}$. Tuletis korrutab $i\\omega$-ga, integraal jagab.", r`U=\left(R+i\omega L+\frac1{i\omega C}\right)I`], ["Impedants on kompleksarvu moodul.", r`Z=\sqrt{R^2+\left(\omega L-\frac1{\omega C}\right)^2}`]],
       c: { q: "Jadaahelas R = {R} Ω, X_L = {L} Ω, X_C = {C} Ω. Leia impedants.", v: { R: [10, 60, 5], L: [20, 90, 5], C: [5, 60, 5] }, f: (v) => Math.hypot(v.R, v.L - v.C), u: "Ω" },
     }),
-    f("lc", 1, "Võnkering (Thomsoni valem)", r`T=2\pi\sqrt{LC},\qquad\omega_0=\frac1{\sqrt{LC}}`, r`$L$ – induktiivsus, $C$ – mahtuvus`, "Raadio häälestamine, resonants.", {
+    f("lc", 2, "Võnkering (Thomsoni valem)", r`T=2\pi\sqrt{LC},\qquad\omega_0=\frac1{\sqrt{LC}}`, r`$L$ – induktiivsus, $C$ – mahtuvus`, "Raadio häälestamine, resonants.", {
       d: [["Kontuuri pingete summa on null.", r`L\ddot q+\frac qC=0`], ["See on harmooniline võnkumine.", r`\omega_0^2=\frac1{LC}`]],
       c: { q: "Võnkeringis on L = {L} mH ja C = {C} nF. Leia sagedus kilohertsides.", v: { L: [1, 20, 1], C: [1, 50, 1] }, f: (v) => 1 / (2 * Math.PI * Math.sqrt(v.L * 1e-3 * v.C * 1e-9)) / 1000, u: "kHz" },
     }),
@@ -121,7 +121,7 @@ export const physics2 = [
   ]),
 
   section("fys", "rel", "Erirelatiivsusteooria", [
-    f("gamma", 1, "Aja aeglustumine ja pikkuse lühenemine", r`\Delta t=\gamma\Delta t_0,\qquad l=\frac{l_0}\gamma,\qquad\gamma=\frac1{\sqrt{1-v^2/c^2}}`, r`$\Delta t_0$ – omaaeg, $l_0$ – omapikkus, $\gamma$ – Lorentzi tegur`, "Müüonid, GPS, kiirendid.", {
+    f("gamma", 2, "Aja aeglustumine ja pikkuse lühenemine", r`\Delta t=\gamma\Delta t_0,\qquad l=\frac{l_0}\gamma,\qquad\gamma=\frac1{\sqrt{1-v^2/c^2}}`, r`$\Delta t_0$ – omaaeg, $l_0$ – omapikkus, $\gamma$ – Lorentzi tegur`, "Müüonid, GPS, kiirendid.", {
       d: [["Valguskell: valgus liigub peeglite vahel. Seisvas süsteemis on tee kaldu.", r`(c\Delta t)^2=(c\Delta t_0)^2+(v\Delta t)^2`], ["Avalda $\\Delta t$.", r`\Delta t=\frac{\Delta t_0}{\sqrt{1-v^2/c^2}}`]],
       c: { q: "Kosmoselaev liigub kiirusega 0,{b}c. Laevas möödub {t} aastat. Mitu aastat möödub Maal?", v: { b: [5, 9, 1], t: [1, 10, 1] }, f: (v) => v.t / Math.sqrt(1 - (v.b / 10) ** 2), u: "a" },
     }),
@@ -154,7 +154,7 @@ export const physics2 = [
       d: [["Bohri kvantimistingimus ja kesktõmbejõud.", r`mvr=n\hbar,\qquad\frac{mv^2}r=\frac{ke^2}{r^2}`], ["Avalda raadius.", r`r_n=\frac{n^2\hbar^2}{mke^2}=0{,}053\ \text{nm}\cdot n^2`], ["Koguenergia on pool potentsiaalsest.", r`E_n=-\frac{ke^2}{2r_n}=-\frac{13{,}6\ \text{eV}}{n^2}`]],
       c: { q: "Vesiniku elektron läheb tasemelt {n} tasemele 2. Leia kiiratud footoni energia (eV).", v: { n: [3, 9, 1] }, f: (v) => 13.6 * (0.25 - 1 / v.n ** 2), u: "eV" },
     }),
-    f("heis", 2, "Heisenbergi määramatuse seos", r`\Delta x\,\Delta p\ge\frac\hbar2,\qquad\Delta E\,\Delta t\ge\frac\hbar2`, r`$\hbar=\frac h{2\pi}$`, "Miks elektron ei kuku tuuma, spektrijoone laius."),
+    f("heis", 1, "Heisenbergi määramatuse seos", r`\Delta x\,\Delta p\ge\frac\hbar2,\qquad\Delta E\,\Delta t\ge\frac\hbar2`, r`$\hbar=\frac h{2\pi}$`, "Miks elektron ei kuku tuuma, spektrijoone laius."),
     f("schr", 3, "Schrödingeri võrrand", r`i\hbar\frac{\partial\Psi}{\partial t}=-\frac{\hbar^2}{2m}\nabla^2\Psi+U\Psi,\qquad\hat H\psi=E\psi`, r`$\Psi$ – lainefunktsioon, $|\Psi|^2$ – tõenäosustihedus`, "Kvantmehaanika põhivõrrand: aatomid, molekulid, pooljuhid."),
     f("kast", 3, "Osake potentsiaaliaugus", r`E_n=\frac{n^2\pi^2\hbar^2}{2mL^2},\qquad\psi_n=\sqrt{\frac2L}\sin\frac{n\pi x}L`, r`$L$ – augu laius, lõpmata kõrged seinad`, "Kvantpunktid, värvainete spektrid.", {
       d: [["Augu sees $U=0$.", r`\psi''=-k^2\psi,\qquad k=\frac{\sqrt{2mE}}\hbar`], ["Servades $\\psi=0$, seega mahub täisarv poollaineid.", r`kL=n\pi`], ["Avalda energia.", r`E_n=\frac{\hbar^2k^2}{2m}=\frac{n^2\pi^2\hbar^2}{2mL^2}`]],
@@ -200,7 +200,7 @@ export const physics2 = [
     f("levik", 2, "Määramatuse levik", r`\Delta y=\sqrt{\sum_i\left(\frac{\partial y}{\partial x_i}\Delta x_i\right)^2}`, r`$\Delta x_i$ – mõõdetud suuruste (sõltumatud) määramatused`, "Laboritööd, katseülesanded olümpiaadil.", {
       d: [["Väike muutus avaldub täisdiferentsiaaliga.", r`dy=\sum\frac{\partial y}{\partial x_i}dx_i`], ["Sõltumatute vigade ristliikmed on keskmiselt nullid, liituvad ruudud."]],
     }),
-    f("suhtl", 1, "Suhteline määramatus astmete korral", r`y=\frac{a^mb^n}{c^k}\;\Rightarrow\;\frac{\Delta y}y=\sqrt{\left(m\frac{\Delta a}a\right)^2+\left(n\frac{\Delta b}b\right)^2+\left(k\frac{\Delta c}c\right)^2}`, r`Lihtsam ülemine hinnang on liikmete summa ilma juureta`, "Kiire hinnang korrutistele ja jagatistele.", {
+    f("suhtl", 2, "Suhteline määramatus astmete korral", r`y=\frac{a^mb^n}{c^k}\;\Rightarrow\;\frac{\Delta y}y=\sqrt{\left(m\frac{\Delta a}a\right)^2+\left(n\frac{\Delta b}b\right)^2+\left(k\frac{\Delta c}c\right)^2}`, r`Lihtsam ülemine hinnang on liikmete summa ilma juureta`, "Kiire hinnang korrutistele ja jagatistele.", {
       c: { q: "g = 4π²l/T². Pikkuse suhteline viga on {a}%, perioodi oma {b}%. Leia g suhteline viga protsentides (ruutkeskmiselt).", v: { a: [1, 5, 0.5], b: [0.5, 4, 0.5] }, f: (v) => Math.hypot(v.a, 2 * v.b), u: "%" },
     }),
   ]),

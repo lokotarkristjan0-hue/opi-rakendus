@@ -1,8 +1,17 @@
 // Valemilehtede andmetüübid.
 export type SheetId = "matemaatika" | "fyysika" | "keemia";
 
-// 1 = gümnaasium, 2 = süvaõpe ja olümpiaad, 3 = ülikool (bakalaureus)
+// 1 = kool (klass on failis content/grades.ts), 2 = süvaõpe ja olümpiaad, 3 = ülikool (bakalaureus)
 export type FormulaLevel = 1 | 2 | 3;
+
+// Klass, kus teemaga algust tehakse. "gümn" = gümnaasium, aga klass sõltub koolist.
+export type FormulaGrade = 7 | 8 | 9 | 10 | 11 | 12 | "gümn";
+
+// Valemi juures näidatav tase: klass või koolist edasi olümpiaad või ülikool.
+export type Stage = FormulaGrade | "olümp" | "ülik";
+
+// Filter valemilehel ja harjutamisel. "põhi" = 7.–9. klass.
+export type StageFilter = "põhi" | "10" | "11" | "12" | "gümn" | "olümp" | "ülik";
 
 // Tuletuse samm: selgitus ja soovi korral valem (LaTeX).
 export type DeriveStep = [text: string, tex?: string];
