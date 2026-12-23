@@ -10,8 +10,11 @@ export type FormulaGrade = 7 | 8 | 9 | 10 | 11 | 12 | "gümn";
 // Valemi juures näidatav tase: klass või koolist edasi olümpiaad või ülikool.
 export type Stage = FormulaGrade | "olümp" | "ülik";
 
-// Filter valemilehel ja harjutamisel. "põhi" = 7.–9. klass.
-export type StageFilter = "põhi" | "10" | "11" | "12" | "gümn" | "olümp" | "ülik";
+// Filter valemilehel ja harjutamisel. "kool" = kõik koolivalemid, "põhi" = 7.–9. klass.
+export type StageFilter = "kool" | "põhi" | "10" | "11" | "12" | "gümn" | "ülik";
+
+// Tavaline valemileht ja olümpiaadi oma on eraldi.
+export type SheetTrack = "tava" | "olump";
 
 // Tuletuse samm: selgitus ja soovi korral valem (LaTeX).
 export type DeriveStep = [text: string, tex?: string];
@@ -37,7 +40,7 @@ export type Formula = {
 
 export type Section = { id: string; name: string; formulas: Formula[] };
 
-export type Source = { title: string; note: string; url: string };
+export type Source = { title: string; note: string; url: string; olympiad?: boolean };
 
 export type Sheet = {
   id: SheetId;

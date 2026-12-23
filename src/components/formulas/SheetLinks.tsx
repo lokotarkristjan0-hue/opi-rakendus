@@ -4,8 +4,9 @@ import { router } from "expo-router";
 import { StyleSheet, View } from "react-native";
 
 import { AppText, Sticker } from "@/components/ui";
-import { formulaCount, SHEET_IDS } from "@/features/formulas/content";
+import { SHEET_IDS } from "@/features/formulas/content";
 import { sheetLook } from "@/features/formulas/look";
+import { formulasIn } from "@/features/formulas/stages";
 import type { SheetId } from "@/features/formulas/types";
 import { t } from "@/i18n";
 import { colors, space } from "@/theme";
@@ -23,7 +24,7 @@ export function SheetLinks() {
             <AppText variant="bodyBold" style={{ fontSize: 14 }}>
               {t.formulas.names[id]}
             </AppText>
-            <AppText variant="small">{t.formulas.count(formulaCount(id))}</AppText>
+            <AppText variant="small">{t.formulas.count(formulasIn(id, "tava").length)}</AppText>
           </Sticker>
         ))}
       </View>
@@ -37,7 +38,26 @@ export function SheetLink({ sheet }: { sheet: SheetId }) {
       <Ionicons name={sheetLook[sheet].icon} size={26} color={sheetLook[sheet].main} />
       <View style={{ flex: 1 }}>
         <AppText variant="bodyBold">{t.formulas.sheet}</AppText>
-        <AppText variant="small">{t.formulas.sheetHint(formulaCount(sheet))}</AppText>
+        <AppText variant="small">{t.formulas.sheetHint(formulasIn(sheet, "tava").length)}</AppText>
+      </View>
+      <Ionicons name="chevron-forward" size={18} color={colors.inkSoft} />
+    </Sticker>
+  );
+}
+
+// Olümpiaadinurgas: olümpiaadi valemid on tavalistest eraldi.
+export function OlympiadSheetLink({ sheet }: { sheet: SheetId }) {
+  return (
+    <Sticker
+      color={sheetLook[sheet].soft}
+      onPress={() => router.push({ pathname: "/valemid/[leht]", params: { leht: sheet, rada: "olump" } })}
+      shadow={3}
+      style={styles.wide}
+    >
+      <Ionicons name={sheetLook[sheet].icon} size={26} color={sheetLook[sheet].main} />
+      <View style={{ flex: 1 }}>
+        <AppText variant="bodyBold">{t.formulas.olympiad.sheet}</AppText>
+        <AppText variant="small">{t.formulas.olympiad.sheetHint(formulasIn(sheet, "olump").length)}</AppText>
       </View>
       <Ionicons name="chevron-forward" size={18} color={colors.inkSoft} />
     </Sticker>
