@@ -480,9 +480,11 @@ export const fyysika: Track = {
     },
   ],
   resources: [
+    { title: "Uus olümpiaadiraamat", by: "fyysika.ee", url: "https://opik.fyysika.ee/index.php/book/view/116", note: "Hea algus: põhikooli tasemelt olümpiaadini, iga lahendus on jagatud etappideks. Võib vajada fyysika.ee kontot." },
     { title: "Füüsika olümpiaadide ülesannete kogumik", by: "Füüsika e-õpiku toimkond", url: "https://opik.fyysika.ee/index.php/book/view/44", note: "Põhikooli ja gümnaasiumi olümpiaadiülesanded teemade kaupa." },
     { title: "200 Eesti füüsikaolümpiaadi ülesannet 2012–2018", by: "koostaja Taavet Kalda", url: "https://teaduskool.ut.ee/sites/default/files/teaduskool/oppetoo/200_fyysikaylesannet.pdf", note: "Vihjete ja lahendustega, iga teema sees raskuse järjekorras." },
     { title: "Füüsikaolümpiaadi temaatika", by: "Tartu Ülikooli teaduskool", url: "https://teaduskool.ut.ee/sites/default/files/2023-01/EFO_temaatika.pdf", note: "Mida võidakse piirkonna- ja lõppvoorus küsida." },
+    { title: "Füüsika põhikursus", by: "Halliday, Resnick, Walker", url: "https://opik.fyysika.ee/index.php/book/view/62", note: "Ülikooli sissejuhatav kursus, millele tugevama taseme sammud toetuvad. Võib vajada fyysika.ee kontot." },
     { title: "Physics olympiad handouts", by: "Kevin Zhou", url: "https://knzhou.github.io/handouts/Syllabus.pdf", note: "Rahvusvahelise taseme treeningkava (inglise keeles)." },
   ],
 };

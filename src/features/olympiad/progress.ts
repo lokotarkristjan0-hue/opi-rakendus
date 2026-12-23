@@ -59,7 +59,7 @@ export const useOlympiad = create<OlympiadState>()(
         const a = get().attempts[problemId] ?? emptyAttempt;
         const earned = Math.max(0, pointsForSolve(level, a) - a.points);
         get().update(problemId, { status: "lahendatud", points: a.points + earned });
-        useStore.getState().addPoints(earned);
+        if (earned > 0) useStore.getState().addPractice(earned);
         return earned;
       },
     }),
