@@ -30,3 +30,6 @@ Põhiplaan: [PLAAN.md](PLAAN.md).
 | Valemite kordamine ka „Täna" lehel koos faktikaartidega | 23.12.2026 | uus |
 | Valemilehe allalaadimine PDF-ina (nt enne tööd välja printimiseks) | 23.12.2026 | uus |
 | AI selgitab valemi tuletuse sammu, millest õpilane aru ei saa | 23.12.2026 | uus |
+| Olümpiaadinurk: arengurada sagedastest võtetest eriteemadeni, vihjed, näidislahendused, lahenduste võrdlemine õpiruumis | 23.12.2026 | tehtud (esimene versioon) |
+| Olümpiaadinurka juurde: eksperimendiülesanded, informaatika ja bioloogia rada | 23.12.2026 | uus |
+| AI annab tagasisidet õpilase olümpiaadilahendusele (kus on põhjenduses auk) | 23.12.2026 | uus |

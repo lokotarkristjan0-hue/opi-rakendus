@@ -10,6 +10,7 @@ import { PlusJakartaSans_500Medium } from "@expo-google-fonts/plus-jakarta-sans/
 import { PlusJakartaSans_700Bold } from "@expo-google-fonts/plus-jakarta-sans/700Bold";
 import { useSession } from "@/features/auth/session";
 import { startFormulas, stopFormulas } from "@/features/formulas/sync";
+import { startOlympiadSync, stopOlympiadSync } from "@/features/olympiad/cloud";
 import { startSync, stopSync } from "@/features/sync/sync";
 import { cloudEnabled } from "@/lib/supabase";
 import { colors } from "@/theme";
@@ -31,7 +32,11 @@ export default function RootLayout() {
     if (!cloudEnabled || loading) return;
     if (userId) {
       startSync();
-      return () => stopSync();
+      startOlympiadSync(userId);
+      return () => {
+        stopSync();
+        stopOlympiadSync();
+      };
     }
   }, [userId, loading]);
 
@@ -70,6 +75,8 @@ export default function RootLayout() {
           <Stack.Screen name="valemid/harjuta/[leht]" options={{ presentation: "fullScreenModal", animation: "slide_from_bottom" }} />
           <Stack.Screen name="ruum/[id]" />
           <Stack.Screen name="ruum/probleem/[id]" />
+          <Stack.Screen name="olumpiaad/samm/[id]" />
+          <Stack.Screen name="olumpiaad/ylesanne/[id]" />
           <Stack.Screen name="kordamine" options={{ presentation: "fullScreenModal", animation: "slide_from_bottom" }} />
         </Stack.Protected>
         <Stack.Protected guard={!loggedIn}>
