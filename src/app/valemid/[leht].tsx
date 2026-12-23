@@ -10,6 +10,7 @@ import { Thoughts } from "@/components/formulas/Thoughts";
 import { AppText, Button, EmptyState, Input, Pill, Screen, Sticker } from "@/components/ui";
 import { useNow } from "@/data/selectors";
 import { isSheetId, sheets } from "@/features/formulas/content";
+import { DEMO_IDS } from "@/features/formulas/demos";
 import { sheetLook } from "@/features/formulas/look";
 import { isFormulaDue } from "@/features/formulas/practice";
 import { useFormulas } from "@/features/formulas/store";
@@ -146,6 +147,7 @@ function FormulaList({ id, track }: { id: SheetId; track: SheetTrack }) {
                       <AppText variant="bodyBold" style={{ flex: 1 }}>
                         {f.name}
                       </AppText>
+                      {DEMO_IDS.includes(f.id) ? <Ionicons name="play-circle" size={18} color={look.main} accessibilityLabel={t.formulas.demo.has} /> : null}
                       {stats[f.id] ? <Ionicons name="checkmark-circle" size={18} color={colors.mint} accessibilityLabel={t.formulas.practiced} /> : null}
                       <AppText variant="small">{t.formulas.stage(stageOf(f, track))}</AppText>
                     </View>
